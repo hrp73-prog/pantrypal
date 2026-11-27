@@ -1,0 +1,25 @@
+{
+  "name": "pantrypal",
+  "version": "1.0.0",
+  "description": "PantryPal — Smart Recipe & Grocery Planner",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "keywords": [
+    "recipes",
+    "grocery-planner",
+    "express",
+    "pantry"
+  ],
+  "author": "hrp73",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
