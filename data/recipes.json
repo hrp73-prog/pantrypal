@@ -1,0 +1,339 @@
+[
+  {
+    "id": "creamy-spinach-pasta",
+    "name": "Creamy Spinach Pasta",
+    "description": "Silky garlic-infused pasta tossed with wilted baby spinach, parmesan, and a splash of cream.",
+    "mealType": "Dinner",
+    "cuisine": "Italian",
+    "dietaryTags": ["Vegetarian", "Quick Meal"],
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 15,
+    "servings": 2,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Creamy_spinach_pasta_%284463852122%29.jpg/960px-Creamy_spinach_pasta_%284463852122%29.jpg",
+    "imageAlt": "Bowl of creamy spinach pasta garnished with grated cheese",
+    "imageCredit": "Karen and Brad Emerson (CC BY 2.0, Wikimedia Commons)",
+    "ingredients": [
+      { "name": "pasta", "displayName": "Pasta", "quantity": "200", "unit": "g", "required": true },
+      { "name": "spinach", "displayName": "Fresh spinach", "quantity": "3", "unit": "cups", "required": true },
+      { "name": "garlic", "displayName": "Garlic cloves", "quantity": "3", "unit": "cloves", "required": true },
+      { "name": "cream", "displayName": "Heavy cream", "quantity": "1/2", "unit": "cup", "required": true },
+      { "name": "parmesan", "displayName": "Parmesan cheese", "quantity": "1/3", "unit": "cup", "required": true },
+      { "name": "butter", "displayName": "Butter", "quantity": "1", "unit": "tbsp", "required": false }
+    ],
+    "instructions": [
+      "Bring a pot of salted water to a boil and cook the pasta until al dente, reserving 1/4 cup of pasta water.",
+      "Warm a skillet over medium heat and saute minced garlic gently for 45 seconds until fragrant.",
+      "Stir in the cream and simmer for 2 minutes until slightly thickened.",
+      "Toss in the spinach until wilted, then fold in cooked pasta, parmesan, and a splash of pasta water.",
+      "Season with black pepper and serve warm."
+    ]
+  },
+  {
+    "id": "tomato-basil-pasta",
+    "name": "Tomato Basil Pasta",
+    "description": "Bright weeknight pasta simmered with ripe tomatoes, sweet basil, garlic, and olive oil.",
+    "mealType": "Dinner",
+    "cuisine": "Italian",
+    "dietaryTags": ["Vegetarian", "Vegan", "Quick Meal"],
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 15,
+    "servings": 2,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Pasta_dishes_of_Turkey.jpg/960px-Pasta_dishes_of_Turkey.jpg",
+    "imageAlt": "Plate of tomato pasta topped with herbs",
+    "imageCredit": "E4024 (CC BY-SA 4.0, Wikimedia Commons)",
+    "ingredients": [
+      { "name": "pasta", "displayName": "Pasta", "quantity": "220", "unit": "g", "required": true },
+      { "name": "tomato", "displayName": "Ripe tomatoes", "quantity": "4", "unit": "medium", "required": true },
+      { "name": "garlic", "displayName": "Garlic cloves", "quantity": "3", "unit": "cloves", "required": true },
+      { "name": "basil", "displayName": "Fresh basil leaves", "quantity": "1/2", "unit": "cup", "required": true },
+      { "name": "olive oil", "displayName": "Olive oil", "quantity": "2", "unit": "tbsp", "required": true }
+    ],
+    "instructions": [
+      "Cook pasta in salted boiling water according to package directions, saving a ladle of cooking water.",
+      "Warm olive oil in a wide pan over medium heat and gently cook sliced garlic until golden at the edges.",
+      "Add chopped tomatoes and simmer for 8 minutes until they break down into a rustic sauce.",
+      "Toss drained pasta into the pan with torn basil leaves and a splash of pasta water.",
+      "Serve immediately with extra basil."
+    ]
+  },
+  {
+    "id": "vegetable-fried-rice",
+    "name": "Vegetable Fried Rice",
+    "description": "Savory wok-seared rice with crisp carrots, peas, green onions, scrambled egg, and soy sauce.",
+    "mealType": "Dinner",
+    "cuisine": "Asian",
+    "dietaryTags": ["Vegetarian", "Quick Meal"],
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 12,
+    "servings": 2,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Malapascua%2C_Vegetable_fried_rice%2C_Philippines.jpg/960px-Malapascua%2C_Vegetable_fried_rice%2C_Philippines.jpg",
+    "imageAlt": "Plate of colorful vegetable fried rice with peas and carrots",
+    "imageCredit": "Vyacheslav Argenberg (CC BY 4.0, Wikimedia Commons)",
+    "ingredients": [
+      { "name": "rice", "displayName": "Cooked chilled rice", "quantity": "2", "unit": "cups", "required": true },
+      { "name": "carrot", "displayName": "Carrot, diced", "quantity": "1", "unit": "medium", "required": true },
+      { "name": "peas", "displayName": "Green peas", "quantity": "1/2", "unit": "cup", "required": true },
+      { "name": "egg", "displayName": "Eggs", "quantity": "2", "unit": "large", "required": true },
+      { "name": "soy sauce", "displayName": "Soy sauce", "quantity": "2", "unit": "tbsp", "required": true },
+      { "name": "green onion", "displayName": "Green onions", "quantity": "2", "unit": "stalks", "required": false }
+    ],
+    "instructions": [
+      "Beat the eggs in a small bowl and scramble them quickly in a hot oiled skillet, then transfer to a plate.",
+      "Stir-fry diced carrots and peas in the same pan for 3 minutes until tender-crisp.",
+      "Add chilled rice, breaking up any clumps, and sear over high heat for 3 minutes.",
+      "Pour soy sauce over the rice, fold in the scrambled eggs, and toss well.",
+      "Top with sliced green onions and serve hot."
+    ]
+  },
+  {
+    "id": "chickpea-curry",
+    "name": "Spiced Chickpea Curry",
+    "description": "Hearty chickpea simmered with onion, garlic, ginger, tomatoes, and warm Indian spices.",
+    "mealType": "Dinner",
+    "cuisine": "Indian",
+    "dietaryTags": ["Vegetarian", "Vegan"],
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 20,
+    "servings": 3,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Chickpea_Curry.jpg/960px-Chickpea_Curry.jpg",
+    "imageAlt": "Bowl of spiced chickpea curry garnished with fresh herbs",
+    "imageCredit": "Gaurav Dhwaj Khadka (CC BY-SA 4.0, Wikimedia Commons)",
+    "ingredients": [
+      { "name": "chickpea", "displayName": "Chickpeas, drained", "quantity": "2", "unit": "cups", "required": true },
+      { "name": "tomato", "displayName": "Tomatoes, finely chopped", "quantity": "2", "unit": "medium", "required": true },
+      { "name": "onion", "displayName": "Onion, diced", "quantity": "1", "unit": "medium", "required": true },
+      { "name": "garlic", "displayName": "Garlic cloves", "quantity": "3", "unit": "cloves", "required": true },
+      { "name": "cumin", "displayName": "Ground cumin", "quantity": "1", "unit": "tsp", "required": true },
+      { "name": "cilantro", "displayName": "Fresh cilantro", "quantity": "2", "unit": "tbsp", "required": false }
+    ],
+    "instructions": [
+      "Saute diced onion in a saucepan over medium heat for 5 minutes until golden brown.",
+      "Stir in minced garlic and ground cumin, cooking for 30 seconds until aromatic.",
+      "Add chopped tomatoes and cook until soft and jammy, about 5 minutes.",
+      "Fold in the chickpeas with 1/2 cup water and simmer gently for 10 minutes.",
+      "Finish with chopped cilantro and serve with rice or flatbread."
+    ]
+  },
+  {
+    "id": "masala-omelette",
+    "name": "Masala Omelette",
+    "description": "Fluffy spiced omelette folded with crisp onions, ripe tomato, green chili, and cilantro.",
+    "mealType": "Breakfast",
+    "cuisine": "Indian",
+    "dietaryTags": ["Vegetarian", "Quick Meal"],
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 6,
+    "servings": 1,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Indian_Omelette_Odisha.jpg/960px-Indian_Omelette_Odisha.jpg",
+    "imageAlt": "Golden pan-cooked Indian masala omelette",
+    "imageCredit": "Saileshpat (CC BY-SA 4.0, Wikimedia Commons)",
+    "ingredients": [
+      { "name": "egg", "displayName": "Eggs", "quantity": "3", "unit": "large", "required": true },
+      { "name": "onion", "displayName": "Onion, finely chopped", "quantity": "1/4", "unit": "cup", "required": true },
+      { "name": "tomato", "displayName": "Tomato, finely diced", "quantity": "1/4", "unit": "cup", "required": true },
+      { "name": "cilantro", "displayName": "Fresh cilantro", "quantity": "2", "unit": "tbsp", "required": true },
+      { "name": "turmeric", "displayName": "Ground turmeric", "quantity": "1/4", "unit": "tsp", "required": false }
+    ],
+    "instructions": [
+      "Whisk eggs with chopped onion, tomato, cilantro, turmeric, and a pinch of salt until frothy.",
+      "Heat a small nonstick skillet over medium heat with a teaspoon of oil or butter.",
+      "Pour in the egg mixture and swirl gently so vegetables distribute evenly.",
+      "Cook 2 to 3 minutes until the edges set, fold in half, and cook 1 minute more before serving."
+    ]
+  },
+  {
+    "id": "aloo-jeera",
+    "name": "Aloo Jeera",
+    "description": "Crisp golden potato cubes tempered with toasted cumin seeds, turmeric, and fresh cilantro.",
+    "mealType": "Dinner",
+    "cuisine": "Indian",
+    "dietaryTags": ["Vegetarian", "Vegan", "Quick Meal"],
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 15,
+    "servings": 2,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Aalu_Jeera_1.jpg/960px-Aalu_Jeera_1.jpg",
+    "imageAlt": "Pan-roasted cumin potatoes topped with green herbs",
+    "imageCredit": "Gaurav Dhwaj Khadka (CC BY-SA 4.0, Wikimedia Commons)",
+    "ingredients": [
+      { "name": "potato", "displayName": "Potatoes, cubed", "quantity": "3", "unit": "medium", "required": true },
+      { "name": "cumin", "displayName": "Cumin seeds", "quantity": "1.5", "unit": "tsp", "required": true },
+      { "name": "turmeric", "displayName": "Ground turmeric", "quantity": "1/2", "unit": "tsp", "required": true },
+      { "name": "olive oil", "displayName": "Cooking oil", "quantity": "2", "unit": "tbsp", "required": true },
+      { "name": "cilantro", "displayName": "Fresh cilantro", "quantity": "2", "unit": "tbsp", "required": false }
+    ],
+    "instructions": [
+      "Boil or steam diced potatoes for 7 minutes until just tender, then drain well.",
+      "Warm oil in a skillet and sizzle cumin seeds for 20 seconds until fragrant.",
+      "Add potatoes and turmeric, tossing gently so every cube is coated.",
+      "Pan-roast over medium heat for 6 to 8 minutes until edges turn crisp and golden.",
+      "Scatter fresh cilantro over the top and serve warm."
+    ]
+  },
+  {
+    "id": "vegetable-quesadilla",
+    "name": "Crispy Vegetable Quesadilla",
+    "description": "Toasted flour tortillas layered with melted cheese, bell peppers, black beans, and onions.",
+    "mealType": "Lunch",
+    "cuisine": "Mexican",
+    "dietaryTags": ["Vegetarian", "Quick Meal"],
+    "prepTimeMinutes": 8,
+    "cookTimeMinutes": 8,
+    "servings": 2,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/At_Long_Island_2023_267.jpg/960px-At_Long_Island_2023_267.jpg",
+    "imageAlt": "Toasted folded quesadillas served on a plate",
+    "imageCredit": "Mike Peel (CC BY-SA 4.0, Wikimedia Commons)",
+    "ingredients": [
+      { "name": "tortilla", "displayName": "Flour tortillas", "quantity": "2", "unit": "large", "required": true },
+      { "name": "cheese", "displayName": "Shredded cheese", "quantity": "1", "unit": "cup", "required": true },
+      { "name": "bell pepper", "displayName": "Bell pepper, sliced", "quantity": "1", "unit": "medium", "required": true },
+      { "name": "black bean", "displayName": "Black beans, rinsed", "quantity": "1/2", "unit": "cup", "required": true },
+      { "name": "onion", "displayName": "Onion, thinly sliced", "quantity": "1/2", "unit": "small", "required": false }
+    ],
+    "instructions": [
+      "Saute sliced bell pepper and onion in a skillet for 4 minutes until tender and lightly charred.",
+      "Wipe the pan, lay one tortilla flat over medium-low heat, and sprinkle half with cheese, vegetables, and black beans.",
+      "Top with remaining cheese, fold the tortilla over, and cook 2 to 3 minutes per side until golden and melted.",
+      "Slice into wedges and serve hot."
+    ]
+  },
+  {
+    "id": "black-bean-tacos",
+    "name": "Spiced Black Bean Tacos",
+    "description": "Warm tortillas filled with cumin-spiced black beans, sweet corn, tomatoes, and bright lime.",
+    "mealType": "Dinner",
+    "cuisine": "Mexican",
+    "dietaryTags": ["Vegetarian", "Vegan", "Quick Meal"],
+    "prepTimeMinutes": 8,
+    "cookTimeMinutes": 10,
+    "servings": 2,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Black_bean_corn_tacos_at_Down_The_Rabbit_Hole_2018.jpg/960px-Black_bean_corn_tacos_at_Down_The_Rabbit_Hole_2018.jpg",
+    "imageAlt": "Soft tacos filled with black beans, corn, and fresh herbs",
+    "imageCredit": "FakirNL (CC BY-SA 4.0, Wikimedia Commons)",
+    "ingredients": [
+      { "name": "tortilla", "displayName": "Corn or flour tortillas", "quantity": "6", "unit": "small", "required": true },
+      { "name": "black bean", "displayName": "Black beans, drained", "quantity": "1.5", "unit": "cups", "required": true },
+      { "name": "corn", "displayName": "Corn kernels", "quantity": "1/2", "unit": "cup", "required": true },
+      { "name": "tomato", "displayName": "Tomato, diced", "quantity": "1", "unit": "medium", "required": true },
+      { "name": "lime", "displayName": "Lime", "quantity": "1", "unit": "whole", "required": true },
+      { "name": "cilantro", "displayName": "Fresh cilantro", "quantity": "2", "unit": "tbsp", "required": false }
+    ],
+    "instructions": [
+      "Warm black beans and corn together in a small saucepan with a pinch of cumin and 2 tablespoons water for 5 minutes.",
+      "Char or warm the tortillas in a dry skillet for 30 seconds per side.",
+      "Spoon warm beans and corn into each tortilla and top with diced tomatoes.",
+      "Squeeze fresh lime juice and scatter cilantro over the tacos before serving."
+    ]
+  },
+  {
+    "id": "mediterranean-chickpea-salad",
+    "name": "Mediterranean Chickpea Salad",
+    "description": "Crisp cucumber, juicy tomatoes, chickpeas, red onion, and lemon-olive oil dressing.",
+    "mealType": "Lunch",
+    "cuisine": "Mediterranean",
+    "dietaryTags": ["Vegetarian", "Vegan", "Quick Meal"],
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 0,
+    "servings": 2,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Chickpea_Chop_Salad_%289484308160%29.jpg/960px-Chickpea_Chop_Salad_%289484308160%29.jpg",
+    "imageAlt": "Chopped chickpea salad with diced tomatoes, cucumber, and herbs",
+    "imageCredit": "Cajsa Lilliehook (CC BY-SA 2.0, Wikimedia Commons)",
+    "ingredients": [
+      { "name": "chickpea", "displayName": "Chickpeas, rinsed", "quantity": "1.5", "unit": "cups", "required": true },
+      { "name": "cucumber", "displayName": "Cucumber, diced", "quantity": "1", "unit": "medium", "required": true },
+      { "name": "tomato", "displayName": "Tomatoes, chopped", "quantity": "2", "unit": "medium", "required": true },
+      { "name": "lemon", "displayName": "Lemon, juiced", "quantity": "1", "unit": "whole", "required": true },
+      { "name": "olive oil", "displayName": "Olive oil", "quantity": "2", "unit": "tbsp", "required": true },
+      { "name": "feta", "displayName": "Crumbled feta", "quantity": "1/3", "unit": "cup", "required": false }
+    ],
+    "instructions": [
+      "Combine drained chickpeas, diced cucumber, and chopped tomatoes in a large mixing bowl.",
+      "Whisk lemon juice, olive oil, salt, and black pepper in a small cup.",
+      "Pour dressing over the salad and toss evenly to coat.",
+      "Top with optional crumbled feta and serve chilled or at room temperature."
+    ]
+  },
+  {
+    "id": "shakshuka",
+    "name": "Classic Skillet Shakshuka",
+    "description": "Eggs gently poached in a spiced tomato, bell pepper, onion, and garlic skillet sauce.",
+    "mealType": "Breakfast",
+    "cuisine": "Mediterranean",
+    "dietaryTags": ["Vegetarian"],
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 20,
+    "servings": 2,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Shakshuka1.jpg/960px-Shakshuka1.jpg",
+    "imageAlt": "Skillet shakshuka with poached eggs in rich tomato sauce",
+    "imageCredit": "Joe Mahoney (CC BY 2.0, Wikimedia Commons)",
+    "ingredients": [
+      { "name": "egg", "displayName": "Eggs", "quantity": "4", "unit": "large", "required": true },
+      { "name": "tomato", "displayName": "Ripe tomatoes, chopped", "quantity": "4", "unit": "medium", "required": true },
+      { "name": "bell pepper", "displayName": "Bell pepper, diced", "quantity": "1", "unit": "medium", "required": true },
+      { "name": "onion", "displayName": "Onion, diced", "quantity": "1", "unit": "small", "required": true },
+      { "name": "garlic", "displayName": "Garlic cloves", "quantity": "2", "unit": "cloves", "required": true },
+      { "name": "parsley", "displayName": "Fresh parsley", "quantity": "2", "unit": "tbsp", "required": false }
+    ],
+    "instructions": [
+      "Cook diced onion and bell pepper in olive oil over medium heat for 6 minutes until soft.",
+      "Stir in minced garlic and chopped tomatoes, simmering 10 minutes until thick and saucy.",
+      "Use a spoon to make 4 shallow wells in the sauce and crack an egg into each well.",
+      "Cover the skillet and cook 5 to 6 minutes until whites are set and yolks remain tender.",
+      "Garnish with parsley and serve with crusty bread."
+    ]
+  },
+  {
+    "id": "tomato-grilled-cheese",
+    "name": "Tomato & Herb Grilled Cheese",
+    "description": "Crisp golden sourdough packed with melted cheddar and sliced ripe tomato.",
+    "mealType": "Lunch",
+    "cuisine": "American",
+    "dietaryTags": ["Vegetarian", "Quick Meal"],
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 8,
+    "servings": 1,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Grilled_Cheese_and_Tomato_Soup_%285899244194%29.jpg/960px-Grilled_Cheese_and_Tomato_Soup_%285899244194%29.jpg",
+    "imageAlt": "Golden toasted grilled cheese sandwich beside tomato soup",
+    "imageCredit": "Neil Conway (CC BY 2.0, Wikimedia Commons)",
+    "ingredients": [
+      { "name": "bread", "displayName": "Bread slices", "quantity": "2", "unit": "slices", "required": true },
+      { "name": "cheese", "displayName": "Sliced cheddar or cheese", "quantity": "1/2", "unit": "cup", "required": true },
+      { "name": "tomato", "displayName": "Tomato, thinly sliced", "quantity": "1/2", "unit": "medium", "required": true },
+      { "name": "butter", "displayName": "Butter", "quantity": "1", "unit": "tbsp", "required": true }
+    ],
+    "instructions": [
+      "Spread butter lightly on the outside face of both bread slices.",
+      "Layer cheese, thin tomato slices, and another layer of cheese inside the sandwich.",
+      "Toast in a skillet over medium-low heat for 3 to 4 minutes per side until crisp and deeply melted.",
+      "Let rest 1 minute, slice diagonally, and serve."
+    ]
+  },
+  {
+    "id": "lentil-soup",
+    "name": "Hearty Vegetable Lentil Soup",
+    "description": "Warming pot of brown lentils simmered with carrots, onion, garlic, tomatoes, and broth.",
+    "mealType": "Dinner",
+    "cuisine": "Mediterranean",
+    "dietaryTags": ["Vegetarian", "Vegan"],
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 30,
+    "servings": 4,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Homemade_Lentil_Soup_-_Lavash_2025-02-10.jpg/960px-Homemade_Lentil_Soup_-_Lavash_2025-02-10.jpg",
+    "imageAlt": "Bowl of hearty homemade lentil soup",
+    "imageCredit": "Andy Li (CC0, Wikimedia Commons)",
+    "ingredients": [
+      { "name": "lentil", "displayName": "Dried lentils, rinsed", "quantity": "1", "unit": "cup", "required": true },
+      { "name": "carrot", "displayName": "Carrots, diced", "quantity": "2", "unit": "medium", "required": true },
+      { "name": "onion", "displayName": "Onion, diced", "quantity": "1", "unit": "medium", "required": true },
+      { "name": "garlic", "displayName": "Garlic cloves", "quantity": "3", "unit": "cloves", "required": true },
+      { "name": "tomato", "displayName": "Tomatoes, diced", "quantity": "2", "unit": "medium", "required": true },
+      { "name": "broth", "displayName": "Vegetable broth", "quantity": "4", "unit": "cups", "required": true }
+    ],
+    "instructions": [
+      "Saute diced onion and carrots in olive oil over medium heat for 6 minutes until softened.",
+      "Add minced garlic and diced tomatoes, stirring for 2 minutes.",
+      "Pour in vegetable broth and rinsed lentils, then bring to a gentle boil.",
+      "Reduce heat to low, cover partially, and simmer 25 minutes until lentils are tender.",
+      "Season with salt and pepper before ladling into warm bowls."
+    ]
+  }
+]

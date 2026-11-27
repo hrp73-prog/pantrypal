@@ -7,22 +7,73 @@
   <meta name="description" content="PantryPal helps you discover practical recipes using ingredients already in your kitchen and plan grocery runs for anything missing.">
   <title>PantryPal — Smart Recipe &amp; Grocery Planner</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
-  <main class="boot-shell">
-    <div class="boot-card">
-      <div class="boot-brand">
-        <img src="/favicon.svg" alt="" width="36" height="36">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/favicon.svg" alt="" width="32" height="32">
         <span>PantryPal</span>
-      </div>
-      <h1>Good food starts here.</h1>
-      <p>Discover practical recipes with what you already have at home, then build a clean grocery list for anything missing.</p>
-      <div class="status-box" id="server-status" role="status" aria-live="polite">
-        Checking Express server status...
-      </div>
+      </a>
+      <p class="header-tagline">Smart Recipe &amp; Grocery Planner</p>
     </div>
+  </header>
+
+  <main id="main-content" class="container page-main">
+    <section class="hero-panel">
+      <h1>Good food starts here.</h1>
+      <p>Discover something delicious with what you already have in your kitchen.</p>
+    </section>
+
+    <section class="workbench-card" aria-labelledby="pantry-heading">
+      <div class="workbench-head">
+        <div>
+          <h2 id="pantry-heading">My Ingredients</h2>
+          <p class="muted-copy">Type ingredients separated by commas or pick suggestions below.</p>
+        </div>
+        <button type="button" class="btn btn-secondary" id="try-example-btn">Try an example</button>
+      </div>
+
+      <form id="pantry-form" class="pantry-form" novalidate>
+        <label class="sr-only" for="ingredient-input">Add ingredients you have at home</label>
+        <div class="input-row">
+          <input
+            id="ingredient-input"
+            type="text"
+            maxlength="120"
+            autocomplete="off"
+            placeholder="e.g. pasta, tomatoes, garlic, spinach"
+          >
+          <button type="button" class="btn btn-secondary" id="add-ingredient-btn">Add</button>
+          <button type="submit" class="btn btn-primary" id="find-recipes-btn">Find Recipes</button>
+        </div>
+      </form>
+
+      <div id="match-error" class="alert-banner" role="alert" hidden></div>
+
+      <div id="pantry-chips" class="chips-wrap" aria-live="polite"></div>
+
+      <div class="suggestions-wrap">
+        <span class="suggestions-label">Quick add:</span>
+        <div id="ingredient-suggestions" class="suggestions-list"></div>
+      </div>
+    </section>
+
+    <section class="results-section" aria-labelledby="results-heading">
+      <div class="results-head">
+        <h2 id="results-heading">Matching Recipes</h2>
+        <p id="match-status" class="muted-copy" role="status" aria-live="polite"></p>
+      </div>
+      <div id="recipe-results" class="recipe-grid"></div>
+    </section>
   </main>
-  <script src="/js/app.js" defer></script>
+
+  <script type="module" src="/js/app.js"></script>
 </body>
 </html>
