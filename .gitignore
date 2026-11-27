@@ -1,0 +1,25 @@
+# Dependencies & build output
+node_modules/
+npm-debug.log*
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Deployment & local tool state
+.vercel/
+.vibebreaker/
+
+# OS & editor metadata
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Private academic evidence, PDFs & logs
+docs-private/
+00. Provided/
+01. Research/
+02. Private Deliverables/
+*.pdf
