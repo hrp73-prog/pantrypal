@@ -163,6 +163,7 @@ img {
   color: var(--text-muted);
   font-weight: 600;
   font-size: 0.9375rem;
+  white-space: nowrap;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -740,8 +741,12 @@ a:focus-visible {
 
 .filter-row {
   display: grid;
-  grid-template-columns: minmax(180px, 1.4fr) repeat(4, minmax(120px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(185px, 1.35fr);
   gap: 8px;
+}
+
+.filter-search {
+  grid-column: 1 / -1;
 }
 
 .filter-field {
@@ -1582,6 +1587,18 @@ a:focus-visible {
 
   .filter-search {
     grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 960px) {
+  .brand-wordmark small {
+    display: none;
+  }
+
+  .nav-tab {
+    padding: 8px 11px;
+    font-size: 0.875rem;
+    gap: 6px;
   }
 }
 
