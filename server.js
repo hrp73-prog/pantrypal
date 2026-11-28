@@ -4,7 +4,13 @@ const express = require('express');
 const fs = require('fs');
 const path = require('path');
 
-const { DEFAULT_SUGGESTIONS, extractIngredientVocabulary, normalizeIngredient } = require('./lib/ingredients');
+const {
+  CATEGORY_BY_INGREDIENT,
+  DEFAULT_SUGGESTIONS,
+  INGREDIENT_ALIASES,
+  extractIngredientVocabulary,
+  normalizeIngredient,
+} = require('./lib/ingredients');
 const { formatRecipeDetail, matchRecipes } = require('./lib/matching');
 const { MAX_BODY_BYTES, validateMatchRequest } = require('./lib/validation');
 
@@ -44,6 +50,8 @@ app.get('/api/ingredients', (req, res) => {
   res.status(200).json({
     suggestions: DEFAULT_SUGGESTIONS,
     vocabulary: ingredientVocabulary,
+    aliases: INGREDIENT_ALIASES,
+    categories: CATEGORY_BY_INGREDIENT,
   });
 });
 

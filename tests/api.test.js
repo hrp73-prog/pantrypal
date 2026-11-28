@@ -93,3 +93,13 @@ test('GET /api/recipes/:id returns recipe or 404', async () => {
   const missingRes = await fetch(`${baseUrl}/api/recipes/nonexistent-dish`);
   assert.equal(missingRes.status, 404);
 });
+
+test('GET /api/ingredients returns suggestions, vocabulary, aliases, and categories', async () => {
+  const res = await fetch(`${baseUrl}/api/ingredients`);
+  assert.equal(res.status, 200);
+  const data = await res.json();
+  assert.ok(Array.isArray(data.suggestions) && data.suggestions.length >= 8);
+  assert.ok(Array.isArray(data.vocabulary) && data.vocabulary.includes('tomato'));
+  assert.equal(data.aliases.tomatoes, 'tomato');
+  assert.equal(data.categories.spinach, 'Produce');
+});
