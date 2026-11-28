@@ -1349,12 +1349,12 @@
   {
     "id": "peanut-banana-oat-snack",
     "name": "Peanut Butter Oat Cookies",
-    "description": "No-bake snack rolled from rolled oats, creamy peanut butter, mashed banana, and cinnamon.",
+    "description": "Soft baked cookies made with rolled oats, creamy peanut butter, mashed banana, and cinnamon.",
     "mealType": "Snack",
     "cuisine": "American",
     "dietaryTags": ["Vegetarian", "Vegan", "Quick Meal"],
     "prepTimeMinutes": 8,
-    "cookTimeMinutes": 0,
+    "cookTimeMinutes": 10,
     "servings": 4,
     "imageUrl": "https://www.themealdb.com/images/media/meals/1544384070.jpg",
     "imageAlt": "Golden baked peanut butter and oat cookies stacked on parchment paper",
@@ -1366,9 +1366,9 @@
       {"name": "cinnamon", "displayName": "Ground cinnamon", "quantity": "1/2", "unit": "tsp", "required": false}
     ],
     "instructions": [
-      "Mash ripe banana in a bowl and stir in peanut butter and cinnamon until smooth.",
-      "Fold in rolled oats until a thick dough forms.",
-      "Roll into bite-sized rounds and chill 10 minutes or enjoy immediately."
+      "Preheat oven to 350°F (175°C) and line a baking sheet with parchment paper.",
+      "Mash ripe banana in a bowl and stir in peanut butter and cinnamon until smooth, then fold in rolled oats.",
+      "Scoop rounded tablespoons onto the sheet, flatten gently, and bake 10 minutes until golden at the edges."
     ]
   },
   {
