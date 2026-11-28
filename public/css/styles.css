@@ -558,6 +558,41 @@ a:focus-visible {
   display: none;
 }
 
+.storage-banner {
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background: #FDF6E7;
+  color: #633D0A;
+  border: 1px solid #EAD19E;
+  font-size: 0.92rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.storage-banner[hidden] {
+  display: none;
+}
+
+.storage-banner-dismiss {
+  flex-shrink: 0;
+  min-width: 32px;
+  min-height: 32px;
+  border: 1px solid rgba(99, 61, 10, 0.25);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.65);
+  color: #633D0A;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.storage-banner-dismiss:hover {
+  background: #FFFFFF;
+}
+
 /* Ingredient Chips & Suggestions */
 .chips-wrap {
   display: flex;

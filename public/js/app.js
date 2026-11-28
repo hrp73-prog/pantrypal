@@ -7,6 +7,10 @@ import {
   matchRecipesOnServer,
 } from './api.js';
 import {
+  loadAppState,
+  saveAppState,
+} from './storage.js';
+import {
   buildRecipeCard,
   createAlertIcon,
   createCheckIcon,
@@ -83,6 +87,7 @@ const els = {
     mobileFavorites: document.getElementById('mobile-count-favorites'),
   },
   catalogCountLabel: document.getElementById('catalog-count-label'),
+  storageWarning: document.getElementById('storage-warning'),
   pantryForm: document.getElementById('pantry-form'),
   input: document.getElementById('ingredient-input'),
   listbox: document.getElementById('ingredient-listbox'),
@@ -192,6 +197,84 @@ function setInlineError(el, message) {
   }
   el.hidden = false;
   el.textContent = message;
+}
+
+function showStorageWarning(message) {
+  if (!els.storageWarning || !message) return;
+  els.storageWarning.hidden = false;
+  els.storageWarning.textContent = '';
+
+  const textSpan = document.createElement('span');
+  textSpan.textContent = message;
+
+  const dismissBtn = document.createElement('button');
+  dismissBtn.type = 'button';
+  dismissBtn.className = 'storage-banner-dismiss';
+  dismissBtn.setAttribute('aria-label', 'Dismiss storage notice');
+  dismissBtn.textContent = '×';
+  dismissBtn.addEventListener('click', () => {
+    els.storageWarning.hidden = true;
+  });
+
+  els.storageWarning.append(textSpan, dismissBtn);
+}
+
+function persistState() {
+  const checkedSteps = {};
+  state.checkedStepsByRecipe.forEach((stepSet, recipeId) => {
+    if (stepSet && stepSet.size > 0) {
+      checkedSteps[recipeId] = Array.from(stepSet).sort((a, b) => a - b);
+    }
+  });
+
+  const res = saveAppState({
+    pantry: state.pantry,
+    grocery: state.grocery,
+    favoriteIds: state.favoriteIds,
+    filters: {
+      sortBy: state.filters.sortBy,
+      vegetarianOnly: state.filters.vegetarianOnly,
+      veganOnly: state.filters.veganOnly,
+      exactOnly: state.filters.exactOnly,
+    },
+    checkedSteps,
+  });
+
+  if (!res.ok && res.available && res.errorCode === 'QuotaExceededError') {
+    showStorageWarning('Browser storage limit reached; recent changes could not be saved.');
+  }
+}
+
+function hydrateStateFromStorage() {
+  const loaded = loadAppState();
+  if (loaded.warning) {
+    showStorageWarning(loaded.warning);
+  }
+  const saved = loaded.state;
+  state.pantry = Array.isArray(saved.pantry) ? saved.pantry : [];
+  state.grocery = Array.isArray(saved.grocery) ? saved.grocery : [];
+  state.favoriteIds = Array.isArray(saved.favoriteIds) ? saved.favoriteIds : [];
+
+  if (saved.filters) {
+    state.filters.sortBy = saved.filters.sortBy || 'best-match';
+    state.filters.vegetarianOnly = Boolean(saved.filters.vegetarianOnly);
+    state.filters.veganOnly = Boolean(saved.filters.veganOnly);
+    state.filters.exactOnly = Boolean(saved.filters.exactOnly);
+  }
+
+  state.checkedStepsByRecipe = new Map();
+  if (saved.checkedSteps && typeof saved.checkedSteps === 'object') {
+    Object.entries(saved.checkedSteps).forEach(([recipeId, stepIndices]) => {
+      if (Array.isArray(stepIndices) && stepIndices.length > 0) {
+        state.checkedStepsByRecipe.set(recipeId, new Set(stepIndices));
+      }
+    });
+  }
+
+  els.sortRecipes.value = state.filters.sortBy;
+  els.toggleVeg.setAttribute('aria-pressed', String(state.filters.vegetarianOnly));
+  els.toggleVegan.setAttribute('aria-pressed', String(state.filters.veganOnly));
+  els.toggleExact.setAttribute('aria-pressed', String(state.filters.exactOnly));
 }
 
 function updateBadges() {
@@ -411,12 +494,18 @@ function addIngredientsFromText(rawText, errorTarget = null, isMatchBanner = fal
     addedCount += 1;
   }
 
+  if (addedCount > 0) {
+    persistState();
+  }
   renderPantryEverywhere();
   return addedCount > 0 || parts.length > 0;
 }
 
 function removePantryIndex(index) {
   const removed = state.pantry.splice(index, 1)[0];
+  if (removed) {
+    persistState();
+  }
   renderPantryEverywhere();
   if (removed) {
     showToast(`Removed ${removed} from pantry.`);
@@ -589,6 +678,7 @@ function resetAllFilters() {
   els.toggleVeg.setAttribute('aria-pressed', 'false');
   els.toggleVegan.setAttribute('aria-pressed', 'false');
   els.toggleExact.setAttribute('aria-pressed', 'false');
+  persistState();
   renderRecipesGrid();
 }
 
@@ -818,6 +908,9 @@ function addMissingIngredientsFromRecipe(recipe) {
     else if (res.merged) mergedExisting += 1;
   });
 
+  if (newlyAdded > 0 || mergedExisting > 0) {
+    persistState();
+  }
   renderGroceryEverywhere();
   renderRecipesGrid();
   if (state.activeRecipeDetail && state.activeRecipeDetail.id === recipe.id) {
@@ -850,6 +943,7 @@ function handleManualGrocerySubmit(inputEl, errorEl) {
   }
   setInlineError(errorEl, '');
   inputEl.value = '';
+  persistState();
   renderGroceryEverywhere();
   renderRecipesGrid();
   showToast(`Added "${cleanText(value)}" to grocery list.`);
@@ -859,6 +953,7 @@ function toggleGroceryItemPurchased(itemId) {
   const target = state.grocery.find((entry) => entry.id === itemId);
   if (!target) return;
   target.purchased = !target.purchased;
+  persistState();
   renderGroceryEverywhere();
 }
 
@@ -866,6 +961,7 @@ function removeGroceryItem(itemId) {
   const index = state.grocery.findIndex((entry) => entry.id === itemId);
   if (index === -1) return;
   const [removed] = state.grocery.splice(index, 1);
+  persistState();
   renderGroceryEverywhere();
   renderRecipesGrid();
   if (state.activeRecipeDetail) {
@@ -1033,6 +1129,7 @@ function handleToggleFavorite(recipe, buttonEl) {
     buttonEl.classList.add('is-popping');
   }
 
+  persistState();
   updateBadges();
   renderRecipesGrid();
   if (state.activeRecipeDetail && state.activeRecipeDetail.id === recipe.id) {
@@ -1284,6 +1381,7 @@ function renderRecipeDetailBody(recipe) {
       if (cb.checked) checkedSet.add(idx);
       else checkedSet.delete(idx);
       li.classList.toggle('is-done', cb.checked);
+      persistState();
     });
 
     const textSpan = document.createElement('span');
@@ -1357,10 +1455,13 @@ function handleFilterUpdate() {
   state.filters.cuisine = els.filterCuisine.value;
   state.filters.maxTime = els.filterTime.value;
   state.filters.sortBy = els.sortRecipes.value;
+  persistState();
   renderRecipesGrid();
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
+  hydrateStateFromStorage();
+
   // Navigation listeners (top tabs, mobile bottom tabs, CTA links)
   els.navButtons.forEach((btn) => {
     btn.addEventListener('click', (event) => {
@@ -1442,6 +1543,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     state.pantry = ['Pasta', 'Tomatoes', 'Garlic', 'Spinach'];
     els.input.value = '';
     clearMatchError();
+    persistState();
     renderPantryEverywhere();
     runMatch();
   });
@@ -1457,6 +1559,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         state.recipes = [];
         state.hasSearched = false;
         els.statusBox.textContent = 'Pantry cleared. Add ingredients above to search again.';
+        persistState();
         renderPantryEverywhere();
         renderRecipesGrid();
         showToast('Cleared pantry ingredients.');
@@ -1493,6 +1596,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     btn.addEventListener('click', () => {
       state.filters[key] = !state.filters[key];
       btn.setAttribute('aria-pressed', String(state.filters[key]));
+      persistState();
       renderRecipesGrid();
     });
   };
@@ -1513,6 +1617,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   els.clearPurchasedBtn.addEventListener('click', () => {
     state.grocery = state.grocery.filter((item) => !item.purchased);
+    persistState();
     renderGroceryEverywhere();
     renderRecipesGrid();
     showToast('Cleared purchased items.');
@@ -1526,6 +1631,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       triggerEl: els.clearGroceryBtn,
       onConfirm: () => {
         state.grocery = [];
+        persistState();
         renderGroceryEverywhere();
         renderRecipesGrid();
         showToast('Cleared grocery list.');
@@ -1533,7 +1639,17 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
   });
 
-  // Modals: close, backdrop, focus trap
+  // Modals: close, backdrop, focus trap, and document-level Escape fallback
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    if (!els.confirmModalBackdrop.hidden) {
+      event.preventDefault();
+      closeConfirmDialog();
+    } else if (!els.recipeModalBackdrop.hidden) {
+      event.preventDefault();
+      closeRecipeDetailModal();
+    }
+  });
   els.detailCloseBtn.addEventListener('click', closeRecipeDetailModal);
   els.recipeModalBackdrop.addEventListener('click', (event) => {
     if (event.target === els.recipeModalBackdrop) closeRecipeDetailModal();
@@ -1560,7 +1676,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   renderRecipesGrid();
   renderGroceryEverywhere();
 
-  // Fetch curated server vocabulary & recipe count
+  // Fetch curated server vocabulary & recipe count, then restore saved search results
   try {
     const [catalog, healthRes] = await Promise.all([
       fetchIngredientsCatalog(),
@@ -1578,5 +1694,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   } catch {
     // Graceful fallback to built-in suggestions if metadata fetch fails.
+  }
+
+  if (state.pantry.length > 0) {
+    await runMatch();
   }
 });
