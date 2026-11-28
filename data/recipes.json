@@ -9,16 +9,16 @@
     "prepTimeMinutes": 5,
     "cookTimeMinutes": 15,
     "servings": 2,
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Creamy_spinach_pasta_%284463852122%29.jpg/960px-Creamy_spinach_pasta_%284463852122%29.jpg",
-    "imageAlt": "Bowl of creamy spinach pasta garnished with grated cheese",
-    "imageCredit": "Karen and Brad Emerson (CC BY 2.0, Wikimedia Commons)",
+    "imageUrl": "https://www.themealdb.com/images/media/meals/wspuvp1511303478.jpg",
+    "imageAlt": "Spinach and creamy cheese pasta baked in tomato and garlic sauce",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
     "ingredients": [
-      { "name": "pasta", "displayName": "Pasta", "quantity": "200", "unit": "g", "required": true },
-      { "name": "spinach", "displayName": "Fresh spinach", "quantity": "3", "unit": "cups", "required": true },
-      { "name": "garlic", "displayName": "Garlic cloves", "quantity": "3", "unit": "cloves", "required": true },
-      { "name": "cream", "displayName": "Heavy cream", "quantity": "1/2", "unit": "cup", "required": true },
-      { "name": "parmesan", "displayName": "Parmesan cheese", "quantity": "1/3", "unit": "cup", "required": true },
-      { "name": "butter", "displayName": "Butter", "quantity": "1", "unit": "tbsp", "required": false }
+      {"name": "pasta", "displayName": "Pasta", "quantity": "200", "unit": "g", "required": true},
+      {"name": "spinach", "displayName": "Fresh spinach", "quantity": "3", "unit": "cups", "required": true},
+      {"name": "garlic", "displayName": "Garlic cloves", "quantity": "3", "unit": "cloves", "required": true},
+      {"name": "cream", "displayName": "Heavy cream", "quantity": "1/2", "unit": "cup", "required": true},
+      {"name": "parmesan", "displayName": "Parmesan cheese", "quantity": "1/3", "unit": "cup", "required": true},
+      {"name": "butter", "displayName": "Butter", "quantity": "1", "unit": "tbsp", "required": false}
     ],
     "instructions": [
       "Bring a pot of salted water to a boil and cook the pasta until al dente, reserving 1/4 cup of pasta water.",
@@ -30,7 +30,7 @@
   },
   {
     "id": "tomato-basil-pasta",
-    "name": "Tomato Basil Pasta",
+    "name": "Tomato Basil Penne",
     "description": "Bright weeknight pasta simmered with ripe tomatoes, sweet basil, garlic, and olive oil.",
     "mealType": "Dinner",
     "cuisine": "Italian",
@@ -38,15 +38,15 @@
     "prepTimeMinutes": 5,
     "cookTimeMinutes": 15,
     "servings": 2,
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Pasta_dishes_of_Turkey.jpg/960px-Pasta_dishes_of_Turkey.jpg",
-    "imageAlt": "Plate of tomato pasta topped with herbs",
-    "imageCredit": "E4024 (CC BY-SA 4.0, Wikimedia Commons)",
+    "imageUrl": "https://www.themealdb.com/images/media/meals/ustsqw1468250014.jpg",
+    "imageAlt": "Penne pasta coated in bright tomato, garlic, and basil sauce",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
     "ingredients": [
-      { "name": "pasta", "displayName": "Pasta", "quantity": "220", "unit": "g", "required": true },
-      { "name": "tomato", "displayName": "Ripe tomatoes", "quantity": "4", "unit": "medium", "required": true },
-      { "name": "garlic", "displayName": "Garlic cloves", "quantity": "3", "unit": "cloves", "required": true },
-      { "name": "basil", "displayName": "Fresh basil leaves", "quantity": "1/2", "unit": "cup", "required": true },
-      { "name": "olive oil", "displayName": "Olive oil", "quantity": "2", "unit": "tbsp", "required": true }
+      {"name": "pasta", "displayName": "Pasta", "quantity": "220", "unit": "g", "required": true},
+      {"name": "tomato", "displayName": "Ripe tomatoes", "quantity": "4", "unit": "medium", "required": true},
+      {"name": "garlic", "displayName": "Garlic cloves", "quantity": "3", "unit": "cloves", "required": true},
+      {"name": "basil", "displayName": "Fresh basil leaves", "quantity": "1/2", "unit": "cup", "required": true},
+      {"name": "olive oil", "displayName": "Olive oil", "quantity": "2", "unit": "tbsp", "required": true}
     ],
     "instructions": [
       "Cook pasta in salted boiling water according to package directions, saving a ladle of cooking water.",
@@ -57,82 +57,470 @@
     ]
   },
   {
-    "id": "vegetable-fried-rice",
-    "name": "Vegetable Fried Rice",
-    "description": "Savory wok-seared rice with crisp carrots, peas, green onions, scrambled egg, and soy sauce.",
+    "id": "garlic-butter-noodles",
+    "name": "Garlic Butter Fettuccine",
+    "description": "Quick comfort pasta coated in browned garlic butter, parmesan, and cracked black pepper.",
+    "mealType": "Dinner",
+    "cuisine": "Italian",
+    "dietaryTags": ["Vegetarian", "Quick Meal"],
+    "prepTimeMinutes": 4,
+    "cookTimeMinutes": 12,
+    "servings": 2,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/0jv5gx1661040802.jpg",
+    "imageAlt": "Plate of silky garlic butter and parmesan fettuccine noodles",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
+    "ingredients": [
+      {"name": "pasta", "displayName": "Spaghetti or pasta", "quantity": "200", "unit": "g", "required": true},
+      {"name": "butter", "displayName": "Unsalted butter", "quantity": "3", "unit": "tbsp", "required": true},
+      {"name": "garlic", "displayName": "Garlic cloves, minced", "quantity": "4", "unit": "cloves", "required": true},
+      {"name": "parmesan", "displayName": "Grated parmesan", "quantity": "1/3", "unit": "cup", "required": true},
+      {"name": "parsley", "displayName": "Fresh parsley", "quantity": "2", "unit": "tbsp", "required": false}
+    ],
+    "instructions": [
+      "Boil pasta in salted water until al dente and reserve 1/3 cup of starchy pasta water.",
+      "Melt butter over medium-low heat and saute garlic for 60 seconds without browning.",
+      "Add pasta, parmesan, and splashes of pasta water, tossing vigorously until a glossy glaze forms.",
+      "Finish with chopped parsley and black pepper."
+    ]
+  },
+  {
+    "id": "pesto-pasta",
+    "name": "Mediterranean Herb Pasta Salad",
+    "description": "Warm pasta tossed with vibrant basil pesto, sweet cherry tomatoes, and shaved parmesan.",
+    "mealType": "Dinner",
+    "cuisine": "Italian",
+    "dietaryTags": ["Vegetarian", "Quick Meal"],
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 12,
+    "servings": 2,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/wvqpwt1468339226.jpg",
+    "imageAlt": "Herb pasta bowl tossed with ripe tomatoes, greens, and parmesan",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
+    "ingredients": [
+      {"name": "pasta", "displayName": "Pasta", "quantity": "200", "unit": "g", "required": true},
+      {"name": "pesto", "displayName": "Basil pesto", "quantity": "1/3", "unit": "cup", "required": true},
+      {"name": "tomato", "displayName": "Tomatoes, halved or diced", "quantity": "1", "unit": "cup", "required": true},
+      {"name": "parmesan", "displayName": "Parmesan cheese", "quantity": "1/4", "unit": "cup", "required": true},
+      {"name": "spinach", "displayName": "Baby spinach", "quantity": "1", "unit": "cup", "required": false}
+    ],
+    "instructions": [
+      "Cook pasta in salted boiling water until tender, reserving 1/4 cup cooking water.",
+      "Place pesto in a warm serving bowl and loosen with 2 tablespoons hot pasta water.",
+      "Toss hot drained pasta, tomatoes, and optional spinach into the bowl until evenly coated.",
+      "Top with grated parmesan and serve right away."
+    ]
+  },
+  {
+    "id": "spaghetti-carbonara",
+    "name": "Classic Pantry Carbonara",
+    "description": "Velvety spaghetti tossed with silky egg, parmesan, butter, and cracked black pepper.",
+    "mealType": "Dinner",
+    "cuisine": "Italian",
+    "dietaryTags": ["Vegetarian", "Quick Meal"],
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 15,
+    "servings": 2,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/llcbn01574260722.jpg",
+    "imageAlt": "Plate of creamy golden spaghetti carbonara finished with cheese and black pepper",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
+    "ingredients": [
+      {"name": "pasta", "displayName": "Spaghetti or pasta", "quantity": "220", "unit": "g", "required": true},
+      {"name": "egg", "displayName": "Eggs", "quantity": "2", "unit": "large", "required": true},
+      {"name": "parmesan", "displayName": "Grated parmesan", "quantity": "1/2", "unit": "cup", "required": true},
+      {"name": "butter", "displayName": "Unsalted butter", "quantity": "1", "unit": "tbsp", "required": true},
+      {"name": "garlic", "displayName": "Garlic cloves", "quantity": "2", "unit": "cloves", "required": false}
+    ],
+    "instructions": [
+      "Boil spaghetti in lightly salted water until al dente, reserving 1/2 cup cooking water.",
+      "Whisk eggs and grated parmesan together in a small bowl with plenty of black pepper.",
+      "Warm butter and minced garlic gently in a large skillet over low heat for 1 minute.",
+      "Toss hot drained pasta in the pan off the heat, then pour in the egg mixture and splashes of pasta water while stirring briskly until glossy.",
+      "Serve warm with extra parmesan."
+    ]
+  },
+  {
+    "id": "pan-tomate-toast",
+    "name": "Garlic Tomato Olive Oil Bread",
+    "description": "Crisp toasted country bread rubbed with sweet garlic, crushed ripe tomatoes, and basil.",
+    "mealType": "Snack",
+    "cuisine": "Italian",
+    "dietaryTags": ["Vegetarian", "Vegan", "Quick Meal"],
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 5,
+    "servings": 2,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/lz9rw91779733434.jpg",
+    "imageAlt": "Toasted bread topped with crushed fresh tomato, garlic, and olive oil",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
+    "ingredients": [
+      {"name": "bread", "displayName": "Crusty bread slices", "quantity": "4", "unit": "slices", "required": true},
+      {"name": "tomato", "displayName": "Ripe tomatoes", "quantity": "2", "unit": "medium", "required": true},
+      {"name": "garlic", "displayName": "Garlic clove", "quantity": "1", "unit": "clove", "required": true},
+      {"name": "olive oil", "displayName": "Olive oil", "quantity": "2", "unit": "tbsp", "required": true},
+      {"name": "basil", "displayName": "Fresh basil leaves", "quantity": "2", "unit": "tbsp", "required": false}
+    ],
+    "instructions": [
+      "Toast thick slices of bread until crisp and golden around the edges.",
+      "Rub each warm slice lightly with the cut side of a peeled garlic clove.",
+      "Grate or finely crush the ripe tomatoes, spoon generously over the toast, and drizzle with olive oil.",
+      "Season with salt and torn basil leaves before serving."
+    ]
+  },
+  {
+    "id": "baked-veggie-lasagna",
+    "name": "Roasted Zucchini & Spinach Lasagna",
+    "description": "Layers of tender pasta, spinach, zucchini, and rich garlic tomato sauce.",
+    "mealType": "Dinner",
+    "cuisine": "Italian",
+    "dietaryTags": ["Vegetarian", "Vegan"],
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 25,
+    "servings": 4,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/rvxxuy1468312893.jpg",
+    "imageAlt": "Golden baked vegetable and spinach lasagna in tomato sauce",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
+    "ingredients": [
+      {"name": "pasta", "displayName": "Pasta sheets or wide noodles", "quantity": "250", "unit": "g", "required": true},
+      {"name": "tomato sauce", "displayName": "Marinara tomato sauce", "quantity": "2", "unit": "cups", "required": true},
+      {"name": "zucchini", "displayName": "Zucchini, sliced", "quantity": "1", "unit": "medium", "required": true},
+      {"name": "spinach", "displayName": "Fresh spinach", "quantity": "2", "unit": "cups", "required": true},
+      {"name": "garlic", "displayName": "Garlic cloves", "quantity": "3", "unit": "cloves", "required": true},
+      {"name": "olive oil", "displayName": "Olive oil", "quantity": "1", "unit": "tbsp", "required": true}
+    ],
+    "instructions": [
+      "Saute sliced zucchini, minced garlic, and spinach in olive oil for 5 minutes.",
+      "Spread a thin layer of tomato sauce across a small baking dish.",
+      "Alternate layers of tender pasta, sauteed vegetables, and tomato sauce.",
+      "Bake covered at 375 F for 20 minutes until bubbling and tender."
+    ]
+  },
+  {
+    "id": "garlic-shrimp-pasta",
+    "name": "Garlic Chili Shrimp Linguine",
+    "description": "Juicy shrimp and tender broccoli tossed with garlic, lemon zest, olive oil, and pasta.",
+    "mealType": "Dinner",
+    "cuisine": "Italian",
+    "dietaryTags": ["Quick Meal"],
+    "prepTimeMinutes": 8,
+    "cookTimeMinutes": 12,
+    "servings": 2,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/usywpp1511189717.jpg",
+    "imageAlt": "Chili garlic shrimp linguine garnished with herbs and lemon",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
+    "ingredients": [
+      {"name": "pasta", "displayName": "Pasta", "quantity": "200", "unit": "g", "required": true},
+      {"name": "shrimp", "displayName": "Peeled shrimp", "quantity": "225", "unit": "g", "required": true},
+      {"name": "broccoli", "displayName": "Broccoli florets", "quantity": "1.5", "unit": "cups", "required": true},
+      {"name": "garlic", "displayName": "Garlic cloves", "quantity": "3", "unit": "cloves", "required": true},
+      {"name": "lemon", "displayName": "Lemon, juiced", "quantity": "1", "unit": "whole", "required": true},
+      {"name": "olive oil", "displayName": "Olive oil", "quantity": "2", "unit": "tbsp", "required": true}
+    ],
+    "instructions": [
+      "Cook pasta in boiling salted water, adding broccoli florets during the final 3 minutes of boiling.",
+      "In a skillet, warm olive oil and sear shrimp with minced garlic for 3 minutes until pink.",
+      "Drain pasta and broccoli, add to the skillet with lemon juice and a splash of cooking water, and toss well."
+    ]
+  },
+  {
+    "id": "chicken-fried-rice",
+    "name": "Skillet Chicken & Pea Fried Rice",
+    "description": "Wok-seared chicken, fluffy rice, sweet peas, carrots, eggs, and savory soy sauce.",
     "mealType": "Dinner",
     "cuisine": "Asian",
-    "dietaryTags": ["Vegetarian", "Quick Meal"],
+    "dietaryTags": ["Quick Meal"],
     "prepTimeMinutes": 10,
     "cookTimeMinutes": 12,
     "servings": 2,
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Malapascua%2C_Vegetable_fried_rice%2C_Philippines.jpg/960px-Malapascua%2C_Vegetable_fried_rice%2C_Philippines.jpg",
-    "imageAlt": "Plate of colorful vegetable fried rice with peas and carrots",
-    "imageCredit": "Vyacheslav Argenberg (CC BY 4.0, Wikimedia Commons)",
+    "imageUrl": "https://www.themealdb.com/images/media/meals/wuyd2h1765655837.jpg",
+    "imageAlt": "Skillet chicken fried rice with vegetables, peas, and green onions",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
     "ingredients": [
-      { "name": "rice", "displayName": "Cooked chilled rice", "quantity": "2", "unit": "cups", "required": true },
-      { "name": "carrot", "displayName": "Carrot, diced", "quantity": "1", "unit": "medium", "required": true },
-      { "name": "peas", "displayName": "Green peas", "quantity": "1/2", "unit": "cup", "required": true },
-      { "name": "egg", "displayName": "Eggs", "quantity": "2", "unit": "large", "required": true },
-      { "name": "soy sauce", "displayName": "Soy sauce", "quantity": "2", "unit": "tbsp", "required": true },
-      { "name": "green onion", "displayName": "Green onions", "quantity": "2", "unit": "stalks", "required": false }
+      {"name": "rice", "displayName": "Cooked cold rice", "quantity": "3", "unit": "cups", "required": true},
+      {"name": "chicken", "displayName": "Diced chicken breast", "quantity": "220", "unit": "g", "required": true},
+      {"name": "egg", "displayName": "Eggs", "quantity": "2", "unit": "large", "required": true},
+      {"name": "peas", "displayName": "Sweet peas", "quantity": "1/2", "unit": "cup", "required": true},
+      {"name": "carrot", "displayName": "Diced carrot", "quantity": "1", "unit": "medium", "required": true},
+      {"name": "soy sauce", "displayName": "Soy sauce", "quantity": "2", "unit": "tbsp", "required": true},
+      {"name": "green onion", "displayName": "Green onions", "quantity": "2", "unit": "stalks", "required": false}
     ],
     "instructions": [
-      "Beat the eggs in a small bowl and scramble them quickly in a hot oiled skillet, then transfer to a plate.",
-      "Stir-fry diced carrots and peas in the same pan for 3 minutes until tender-crisp.",
-      "Add chilled rice, breaking up any clumps, and sear over high heat for 3 minutes.",
-      "Pour soy sauce over the rice, fold in the scrambled eggs, and toss well.",
+      "Stir-fry diced chicken over high heat until golden and cooked through, then push aside.",
+      "Scramble beaten eggs briefly in the pan, then add diced carrots and peas for 2 minutes.",
+      "Toss in cold rice and soy sauce, stirring briskly over high heat for 4 minutes.",
       "Top with sliced green onions and serve hot."
     ]
   },
   {
-    "id": "chickpea-curry",
-    "name": "Spiced Chickpea Curry",
-    "description": "Hearty chickpea simmered with onion, garlic, ginger, tomatoes, and warm Indian spices.",
+    "id": "vegetable-stir-fry",
+    "name": "Tofu, Greens & Cashew Stir-Fry",
+    "description": "High-heat skillet medley of crispy tofu cubes, broccoli, bell pepper, and garlic glazed in soy and sesame.",
+    "mealType": "Dinner",
+    "cuisine": "Asian",
+    "dietaryTags": ["Vegetarian", "Vegan", "Quick Meal"],
+    "prepTimeMinutes": 8,
+    "cookTimeMinutes": 10,
+    "servings": 2,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/minfsc1763766806.jpg",
+    "imageAlt": "Tofu, crisp greens, and cashew stir-fry tossed in glossy ginger soy sauce",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
+    "ingredients": [
+      {"name": "tofu", "displayName": "Firm tofu, cubed", "quantity": "250", "unit": "g", "required": true},
+      {"name": "broccoli", "displayName": "Broccoli florets", "quantity": "2", "unit": "cups", "required": true},
+      {"name": "bell pepper", "displayName": "Bell pepper, sliced", "quantity": "1", "unit": "medium", "required": true},
+      {"name": "garlic", "displayName": "Garlic cloves", "quantity": "2", "unit": "cloves", "required": true},
+      {"name": "soy sauce", "displayName": "Soy sauce", "quantity": "2", "unit": "tbsp", "required": true},
+      {"name": "sesame oil", "displayName": "Sesame oil", "quantity": "1", "unit": "tbsp", "required": true},
+      {"name": "cashew", "displayName": "Toasted cashews", "quantity": "1/3", "unit": "cup", "required": false}
+    ],
+    "instructions": [
+      "Sear cubed tofu in a hot oiled skillet until crisp on two sides, then set aside.",
+      "Stir-fry broccoli florets, bell pepper, and garlic for 4 minutes until crisp-tender.",
+      "Return tofu with soy sauce and sesame oil, tossing to glaze.",
+      "Scatter toasted cashews on top and serve immediately."
+    ]
+  },
+  {
+    "id": "yaki-udon-noodles",
+    "name": "Savory Garlic Soy Udon Noodles",
+    "description": "Chewy stir-fried noodles tossed with crisp vegetables, mushroom, garlic, and sesame oil.",
+    "mealType": "Dinner",
+    "cuisine": "Asian",
+    "dietaryTags": ["Vegetarian", "Vegan", "Quick Meal"],
+    "prepTimeMinutes": 8,
+    "cookTimeMinutes": 10,
+    "servings": 2,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/wrustq1511475474.jpg",
+    "imageAlt": "Bowl of glazed yaki udon stir-fry noodles with green onions and vegetables",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
+    "ingredients": [
+      {"name": "noodles", "displayName": "Udon or thick noodles", "quantity": "250", "unit": "g", "required": true},
+      {"name": "mushroom", "displayName": "Sliced mushrooms", "quantity": "1", "unit": "cup", "required": true},
+      {"name": "green onion", "displayName": "Green onions", "quantity": "3", "unit": "stalks", "required": true},
+      {"name": "garlic", "displayName": "Garlic cloves", "quantity": "2", "unit": "cloves", "required": true},
+      {"name": "soy sauce", "displayName": "Soy sauce", "quantity": "2", "unit": "tbsp", "required": true},
+      {"name": "sesame oil", "displayName": "Sesame oil", "quantity": "1", "unit": "tbsp", "required": true}
+    ],
+    "instructions": [
+      "Warm noodles according to package instructions and drain well.",
+      "Sear mushrooms and minced garlic in sesame oil for 3 minutes until browned.",
+      "Toss in noodles, soy sauce, and sliced green onions over high heat for 2 minutes.",
+      "Serve warm with cracked black pepper."
+    ]
+  },
+  {
+    "id": "sesame-peanut-noodles",
+    "name": "Sesame Peanut Noodle Salad",
+    "description": "Springy noodles coated in creamy peanut butter, soy sauce, garlic, and crisp cucumber.",
+    "mealType": "Lunch",
+    "cuisine": "Asian",
+    "dietaryTags": ["Vegetarian", "Vegan", "Quick Meal"],
+    "prepTimeMinutes": 7,
+    "cookTimeMinutes": 8,
+    "servings": 2,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/6g3rso1763486069.jpg",
+    "imageAlt": "Chilled rice noodles tossed with cucumber, peanuts, herbs, and sesame dressing",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
+    "ingredients": [
+      {"name": "noodles", "displayName": "Noodles", "quantity": "200", "unit": "g", "required": true},
+      {"name": "peanut butter", "displayName": "Creamy peanut butter", "quantity": "3", "unit": "tbsp", "required": true},
+      {"name": "soy sauce", "displayName": "Soy sauce", "quantity": "2", "unit": "tbsp", "required": true},
+      {"name": "garlic", "displayName": "Garlic clove, grated", "quantity": "1", "unit": "clove", "required": true},
+      {"name": "cucumber", "displayName": "Cucumber, julienned", "quantity": "1/2", "unit": "medium", "required": true},
+      {"name": "sesame oil", "displayName": "Sesame oil", "quantity": "1", "unit": "tsp", "required": false}
+    ],
+    "instructions": [
+      "Cook noodles according to package directions, saving 1/4 cup warm cooking water.",
+      "Whisk peanut butter, soy sauce, grated garlic, sesame oil, and 3 tablespoons warm noodle water into a smooth sauce.",
+      "Toss drained noodles with the sauce and top with crisp cucumber strips."
+    ]
+  },
+  {
+    "id": "tofu-broccoli-bowl",
+    "name": "Sesame Soy Tofu & Rice Bowl",
+    "description": "Pan-seared tofu cubes and steamed broccoli served over warm rice with savory soy-ginger glaze.",
+    "mealType": "Dinner",
+    "cuisine": "Asian",
+    "dietaryTags": ["Vegetarian", "Vegan"],
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 15,
+    "servings": 2,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/j9nray1765657692.jpg",
+    "imageAlt": "Tender tofu squares drizzled with sesame soy glaze and crisp green onions",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
+    "ingredients": [
+      {"name": "tofu", "displayName": "Firm tofu, cubed", "quantity": "250", "unit": "g", "required": true},
+      {"name": "broccoli", "displayName": "Broccoli florets", "quantity": "2", "unit": "cups", "required": true},
+      {"name": "rice", "displayName": "Cooked rice", "quantity": "2", "unit": "cups", "required": true},
+      {"name": "soy sauce", "displayName": "Soy sauce", "quantity": "2", "unit": "tbsp", "required": true},
+      {"name": "garlic", "displayName": "Garlic cloves", "quantity": "2", "unit": "cloves", "required": true},
+      {"name": "ginger", "displayName": "Fresh ginger", "quantity": "1", "unit": "tsp", "required": false}
+    ],
+    "instructions": [
+      "Pat tofu dry, cut into bite-sized cubes, and sear in a lightly oiled skillet for 8 minutes until golden.",
+      "Add broccoli florets with 2 tablespoons water, cover for 3 minutes until bright green and tender.",
+      "Stir in garlic, ginger, and soy sauce, tossing 1 minute to glaze, then serve over warm rice."
+    ]
+  },
+  {
+    "id": "egg-drop-soup",
+    "name": "Scallion Ginger Egg Drop Soup",
+    "description": "Comforting golden broth swirled with silky egg ribbons, fresh ginger, and green onions.",
+    "mealType": "Lunch",
+    "cuisine": "Asian",
+    "dietaryTags": ["Quick Meal"],
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 10,
+    "servings": 2,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/1529446137.jpg",
+    "imageAlt": "Bowl of silky golden egg drop soup garnished with sliced scallions",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
+    "ingredients": [
+      {"name": "broth", "displayName": "Vegetable or chicken broth", "quantity": "4", "unit": "cups", "required": true},
+      {"name": "egg", "displayName": "Eggs, beaten", "quantity": "3", "unit": "large", "required": true},
+      {"name": "ginger", "displayName": "Fresh ginger, sliced", "quantity": "2", "unit": "slices", "required": true},
+      {"name": "green onion", "displayName": "Green onions, sliced", "quantity": "2", "unit": "stalks", "required": true},
+      {"name": "sesame oil", "displayName": "Sesame oil", "quantity": "1/2", "unit": "tsp", "required": false}
+    ],
+    "instructions": [
+      "Simmer broth with ginger slices in a saucepan for 5 minutes to infuse flavor.",
+      "Stir the simmering broth in a slow circular motion and drizzle beaten eggs in a thin stream.",
+      "Remove from heat, top with sliced green onions and a drop of sesame oil, and serve warm."
+    ]
+  },
+  {
+    "id": "soy-glazed-salmon",
+    "name": "Honey Soy Glazed Salmon",
+    "description": "Tender roasted salmon fillets brushed with a sweet-savory glaze of soy sauce, honey, and garlic.",
+    "mealType": "Dinner",
+    "cuisine": "Asian",
+    "dietaryTags": ["Quick Meal"],
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 14,
+    "servings": 2,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/xxyupu1468262513.jpg",
+    "imageAlt": "Honey soy glazed salmon fillets served in a rich glossy glaze",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
+    "ingredients": [
+      {"name": "salmon", "displayName": "Salmon fillets", "quantity": "2", "unit": "fillets", "required": true},
+      {"name": "soy sauce", "displayName": "Soy sauce", "quantity": "2", "unit": "tbsp", "required": true},
+      {"name": "honey", "displayName": "Honey", "quantity": "1.5", "unit": "tbsp", "required": true},
+      {"name": "garlic", "displayName": "Garlic clove, minced", "quantity": "2", "unit": "cloves", "required": true},
+      {"name": "lemon", "displayName": "Lemon wedge", "quantity": "1/2", "unit": "whole", "required": false}
+    ],
+    "instructions": [
+      "Whisk soy sauce, honey, and minced garlic in a small bowl.",
+      "Place salmon fillets in a lined baking dish or skillet and brush generously with half the glaze.",
+      "Bake at 400F (205C) for 12 to 14 minutes, brushing once more halfway through until flaky.",
+      "Finish with a squeeze of fresh lemon."
+    ]
+  },
+  {
+    "id": "chinese-tomato-egg",
+    "name": "Silky Tomato & Egg Rice Bowl",
+    "description": "Home-style fluffy scrambled eggs folded with sweet tomato wedges, scallion, and garlic over steamed rice.",
+    "mealType": "Lunch",
+    "cuisine": "Asian",
+    "dietaryTags": ["Vegetarian", "Quick Meal"],
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 10,
+    "servings": 2,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/rwvw8q1765660071.jpg",
+    "imageAlt": "Fluffy Chinese tomato and egg stir-fry topped with fresh green onions",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
+    "ingredients": [
+      {"name": "egg", "displayName": "Eggs", "quantity": "4", "unit": "large", "required": true},
+      {"name": "tomato", "displayName": "Ripe tomatoes, wedged", "quantity": "3", "unit": "medium", "required": true},
+      {"name": "green onion", "displayName": "Green onions", "quantity": "2", "unit": "stalks", "required": true},
+      {"name": "garlic", "displayName": "Garlic clove", "quantity": "1", "unit": "clove", "required": true},
+      {"name": "rice", "displayName": "Cooked jasmine rice", "quantity": "2", "unit": "cups", "required": true},
+      {"name": "sugar", "displayName": "Pinch of sugar", "quantity": "1", "unit": "tsp", "required": false},
+      {"name": "sesame oil", "displayName": "Sesame oil", "quantity": "1", "unit": "tsp", "required": false}
+    ],
+    "instructions": [
+      "Scramble whisked eggs in a warm skillet until softly set, then transfer to a plate.",
+      "Saute garlic and tomato wedges until juicy and saucy, seasoning with salt and a pinch of sugar.",
+      "Fold the eggs gently back into the tomato glaze and finish with green onions and sesame oil.",
+      "Spoon over warm steamed rice."
+    ]
+  },
+  {
+    "id": "ramen-egg-bowl",
+    "name": "Garlicky Spinach Ramen Bowl",
+    "description": "Cozy noodle soup simmered with garlic, wilted spinach, green onions, and a jammy boiled egg.",
+    "mealType": "Lunch",
+    "cuisine": "Asian",
+    "dietaryTags": ["Quick Meal"],
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 12,
+    "servings": 1,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/ip5xtp1769779958.jpg",
+    "imageAlt": "Steaming ramen noodle bowl topped with halved boiled eggs and greens",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
+    "ingredients": [
+      {"name": "noodles", "displayName": "Ramen noodles", "quantity": "120", "unit": "g", "required": true},
+      {"name": "broth", "displayName": "Vegetable or chicken broth", "quantity": "2", "unit": "cups", "required": true},
+      {"name": "egg", "displayName": "Eggs", "quantity": "2", "unit": "large", "required": true},
+      {"name": "spinach", "displayName": "Fresh spinach", "quantity": "1", "unit": "cup", "required": true},
+      {"name": "garlic", "displayName": "Garlic cloves", "quantity": "2", "unit": "cloves", "required": true},
+      {"name": "soy sauce", "displayName": "Soy sauce", "quantity": "1", "unit": "tbsp", "required": true},
+      {"name": "green onion", "displayName": "Green onion", "quantity": "1", "unit": "stalk", "required": false}
+    ],
+    "instructions": [
+      "Soft-boil eggs for 7 minutes, cool in cold water, peel, and halve.",
+      "Simmer broth with crushed garlic and soy sauce for 4 minutes, then cook noodles inside.",
+      "Stir in fresh spinach to wilt, ladle into a bowl, and top with halved eggs and green onion."
+    ]
+  },
+  {
+    "id": "kidney-bean-curry",
+    "name": "Spiced Kidney Bean Curry (Rajma)",
+    "description": "Slow-simmered kidney beans cooked in aromatic tomato, onion, ginger, cumin, and garam masala gravy.",
     "mealType": "Dinner",
     "cuisine": "Indian",
     "dietaryTags": ["Vegetarian", "Vegan"],
     "prepTimeMinutes": 10,
     "cookTimeMinutes": 20,
-    "servings": 3,
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Chickpea_Curry.jpg/960px-Chickpea_Curry.jpg",
-    "imageAlt": "Bowl of spiced chickpea curry garnished with fresh herbs",
-    "imageCredit": "Gaurav Dhwaj Khadka (CC BY-SA 4.0, Wikimedia Commons)",
+    "servings": 4,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/sywrsu1511463066.jpg",
+    "imageAlt": "Rich Indian rajma kidney bean curry topped with fresh cilantro and served with rice",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
     "ingredients": [
-      { "name": "chickpea", "displayName": "Chickpeas, drained", "quantity": "2", "unit": "cups", "required": true },
-      { "name": "tomato", "displayName": "Tomatoes, finely chopped", "quantity": "2", "unit": "medium", "required": true },
-      { "name": "onion", "displayName": "Onion, diced", "quantity": "1", "unit": "medium", "required": true },
-      { "name": "garlic", "displayName": "Garlic cloves", "quantity": "3", "unit": "cloves", "required": true },
-      { "name": "cumin", "displayName": "Ground cumin", "quantity": "1", "unit": "tsp", "required": true },
-      { "name": "cilantro", "displayName": "Fresh cilantro", "quantity": "2", "unit": "tbsp", "required": false }
+      {"name": "kidney bean", "displayName": "Cooked red kidney beans", "quantity": "2", "unit": "cups", "required": true},
+      {"name": "tomato", "displayName": "Ripe tomatoes, chopped", "quantity": "3", "unit": "medium", "required": true},
+      {"name": "onion", "displayName": "Yellow onion", "quantity": "1", "unit": "medium", "required": true},
+      {"name": "garlic", "displayName": "Garlic cloves", "quantity": "3", "unit": "cloves", "required": true},
+      {"name": "ginger", "displayName": "Fresh ginger", "quantity": "1", "unit": "tbsp", "required": true},
+      {"name": "cumin", "displayName": "Ground cumin", "quantity": "1", "unit": "tsp", "required": true},
+      {"name": "garam masala", "displayName": "Garam masala", "quantity": "1", "unit": "tsp", "required": true},
+      {"name": "cilantro", "displayName": "Fresh cilantro", "quantity": "2", "unit": "tbsp", "required": false}
     ],
     "instructions": [
-      "Saute diced onion in a saucepan over medium heat for 5 minutes until golden brown.",
-      "Stir in minced garlic and ground cumin, cooking for 30 seconds until aromatic.",
-      "Add chopped tomatoes and cook until soft and jammy, about 5 minutes.",
-      "Fold in the chickpeas with 1/2 cup water and simmer gently for 10 minutes.",
-      "Finish with chopped cilantro and serve with rice or flatbread."
+      "Saute finely chopped onion in oil for 6 minutes until deeply golden.",
+      "Add minced garlic, ginger, cumin, and chopped tomatoes; cook until a thick masala forms.",
+      "Stir in drained kidney beans, 1 cup water, and garam masala, simmering 12 minutes.",
+      "Garnish with fresh cilantro and serve warm over rice."
     ]
   },
   {
     "id": "masala-omelette",
-    "name": "Masala Omelette",
-    "description": "Fluffy spiced omelette folded with crisp onions, ripe tomato, green chili, and cilantro.",
+    "name": "Street-Style Masala Bread Omelette",
+    "description": "Fluffy spiced omelette folded with crisp onions, ripe tomato, turmeric, and cilantro.",
     "mealType": "Breakfast",
     "cuisine": "Indian",
     "dietaryTags": ["Vegetarian", "Quick Meal"],
     "prepTimeMinutes": 5,
     "cookTimeMinutes": 6,
     "servings": 1,
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Indian_Omelette_Odisha.jpg/960px-Indian_Omelette_Odisha.jpg",
-    "imageAlt": "Golden pan-cooked Indian masala omelette",
-    "imageCredit": "Saileshpat (CC BY-SA 4.0, Wikimedia Commons)",
+    "imageUrl": "https://www.themealdb.com/images/media/meals/hqaejl1695738653.jpg",
+    "imageAlt": "Spiced Indian bread masala omelette folded golden in a skillet",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
     "ingredients": [
-      { "name": "egg", "displayName": "Eggs", "quantity": "3", "unit": "large", "required": true },
-      { "name": "onion", "displayName": "Onion, finely chopped", "quantity": "1/4", "unit": "cup", "required": true },
-      { "name": "tomato", "displayName": "Tomato, finely diced", "quantity": "1/4", "unit": "cup", "required": true },
-      { "name": "cilantro", "displayName": "Fresh cilantro", "quantity": "2", "unit": "tbsp", "required": true },
-      { "name": "turmeric", "displayName": "Ground turmeric", "quantity": "1/4", "unit": "tsp", "required": false }
+      {"name": "egg", "displayName": "Eggs", "quantity": "3", "unit": "large", "required": true},
+      {"name": "bread", "displayName": "Sandwich bread slices", "quantity": "2", "unit": "slices", "required": true},
+      {"name": "onion", "displayName": "Finely diced onion", "quantity": "1/4", "unit": "cup", "required": true},
+      {"name": "tomato", "displayName": "Finely diced tomato", "quantity": "1/4", "unit": "cup", "required": true},
+      {"name": "cilantro", "displayName": "Fresh cilantro", "quantity": "2", "unit": "tbsp", "required": true},
+      {"name": "turmeric", "displayName": "Turmeric", "quantity": "1/4", "unit": "tsp", "required": true},
+      {"name": "butter", "displayName": "Butter", "quantity": "1", "unit": "tbsp", "required": false}
     ],
     "instructions": [
       "Whisk eggs with chopped onion, tomato, cilantro, turmeric, and a pinch of salt until frothy.",
@@ -147,19 +535,19 @@
     "description": "Crisp golden potato cubes tempered with toasted cumin seeds, turmeric, and fresh cilantro.",
     "mealType": "Dinner",
     "cuisine": "Indian",
-    "dietaryTags": ["Vegetarian", "Vegan", "Quick Meal"],
+    "dietaryTags": ["Vegetarian", "Vegan"],
     "prepTimeMinutes": 10,
     "cookTimeMinutes": 15,
     "servings": 2,
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Aalu_Jeera_1.jpg/960px-Aalu_Jeera_1.jpg",
-    "imageAlt": "Pan-roasted cumin potatoes topped with green herbs",
-    "imageCredit": "Gaurav Dhwaj Khadka (CC BY-SA 4.0, Wikimedia Commons)",
+    "imageUrl": "https://www.themealdb.com/images/media/meals/1550441882.jpg",
+    "imageAlt": "Golden pan-roasted spiced cumin potatoes garnished with fresh herbs",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
     "ingredients": [
-      { "name": "potato", "displayName": "Potatoes, cubed", "quantity": "3", "unit": "medium", "required": true },
-      { "name": "cumin", "displayName": "Cumin seeds", "quantity": "1.5", "unit": "tsp", "required": true },
-      { "name": "turmeric", "displayName": "Ground turmeric", "quantity": "1/2", "unit": "tsp", "required": true },
-      { "name": "olive oil", "displayName": "Cooking oil", "quantity": "2", "unit": "tbsp", "required": true },
-      { "name": "cilantro", "displayName": "Fresh cilantro", "quantity": "2", "unit": "tbsp", "required": false }
+      {"name": "potato", "displayName": "Potatoes, cubed", "quantity": "3", "unit": "medium", "required": true},
+      {"name": "cumin", "displayName": "Cumin seeds", "quantity": "1.5", "unit": "tsp", "required": true},
+      {"name": "turmeric", "displayName": "Ground turmeric", "quantity": "1/2", "unit": "tsp", "required": true},
+      {"name": "olive oil", "displayName": "Cooking oil", "quantity": "2", "unit": "tbsp", "required": true},
+      {"name": "cilantro", "displayName": "Fresh cilantro", "quantity": "2", "unit": "tbsp", "required": false}
     ],
     "instructions": [
       "Boil or steam diced potatoes for 7 minutes until just tender, then drain well.",
@@ -170,86 +558,308 @@
     ]
   },
   {
-    "id": "vegetable-quesadilla",
-    "name": "Crispy Vegetable Quesadilla",
-    "description": "Toasted flour tortillas layered with melted cheese, bell peppers, black beans, and onions.",
-    "mealType": "Lunch",
-    "cuisine": "Mexican",
-    "dietaryTags": ["Vegetarian", "Quick Meal"],
+    "id": "dal-tadka",
+    "name": "Comforting Dal Tadka",
+    "description": "Velvety spiced lentils finished with a fragrant tempering of cumin, garlic, onion, and tomatoes.",
+    "mealType": "Dinner",
+    "cuisine": "Indian",
+    "dietaryTags": ["Vegetarian", "Vegan"],
     "prepTimeMinutes": 8,
-    "cookTimeMinutes": 8,
-    "servings": 2,
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/At_Long_Island_2023_267.jpg/960px-At_Long_Island_2023_267.jpg",
-    "imageAlt": "Toasted folded quesadillas served on a plate",
-    "imageCredit": "Mike Peel (CC BY-SA 4.0, Wikimedia Commons)",
+    "cookTimeMinutes": 24,
+    "servings": 3,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/wuxrtu1483564410.jpg",
+    "imageAlt": "Bowl of golden tempered dal fry garnished with herbs and spices",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
     "ingredients": [
-      { "name": "tortilla", "displayName": "Flour tortillas", "quantity": "2", "unit": "large", "required": true },
-      { "name": "cheese", "displayName": "Shredded cheese", "quantity": "1", "unit": "cup", "required": true },
-      { "name": "bell pepper", "displayName": "Bell pepper, sliced", "quantity": "1", "unit": "medium", "required": true },
-      { "name": "black bean", "displayName": "Black beans, rinsed", "quantity": "1/2", "unit": "cup", "required": true },
-      { "name": "onion", "displayName": "Onion, thinly sliced", "quantity": "1/2", "unit": "small", "required": false }
+      {"name": "lentil", "displayName": "Red or yellow lentils", "quantity": "1", "unit": "cup", "required": true},
+      {"name": "tomato", "displayName": "Tomatoes, diced", "quantity": "2", "unit": "medium", "required": true},
+      {"name": "onion", "displayName": "Onion, finely chopped", "quantity": "1", "unit": "medium", "required": true},
+      {"name": "garlic", "displayName": "Garlic cloves", "quantity": "3", "unit": "cloves", "required": true},
+      {"name": "cumin", "displayName": "Cumin seeds", "quantity": "1", "unit": "tsp", "required": true},
+      {"name": "turmeric", "displayName": "Ground turmeric", "quantity": "1/2", "unit": "tsp", "required": true},
+      {"name": "cilantro", "displayName": "Fresh cilantro", "quantity": "2", "unit": "tbsp", "required": false}
     ],
     "instructions": [
-      "Saute sliced bell pepper and onion in a skillet for 4 minutes until tender and lightly charred.",
-      "Wipe the pan, lay one tortilla flat over medium-low heat, and sprinkle half with cheese, vegetables, and black beans.",
-      "Top with remaining cheese, fold the tortilla over, and cook 2 to 3 minutes per side until golden and melted.",
-      "Slice into wedges and serve hot."
+      "Rinse lentils and simmer in 3 cups water with turmeric for 18 minutes until creamy.",
+      "In a small skillet, sizzle cumin seeds, chopped onion, and sliced garlic until golden.",
+      "Add diced tomatoes and cook 4 minutes until softened, then pour the spiced tempering into the lentils.",
+      "Simmer 3 minutes together and garnish with cilantro."
     ]
   },
   {
-    "id": "black-bean-tacos",
-    "name": "Spiced Black Bean Tacos",
-    "description": "Warm tortillas filled with cumin-spiced black beans, sweet corn, tomatoes, and bright lime.",
+    "id": "matar-paneer",
+    "name": "Matar Paneer & Spinach Skillet",
+    "description": "Soft cubes of paneer cheese and sweet green peas simmered in creamy spiced tomato-onion sauce.",
+    "mealType": "Dinner",
+    "cuisine": "Indian",
+    "dietaryTags": ["Vegetarian"],
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 18,
+    "servings": 3,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/xxpqsy1511452222.jpg",
+    "imageAlt": "Bowl of spiced matar paneer curry with peas and golden paneer cubes",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
+    "ingredients": [
+      {"name": "paneer", "displayName": "Paneer cheese, cubed", "quantity": "200", "unit": "g", "required": true},
+      {"name": "peas", "displayName": "Sweet green peas", "quantity": "1", "unit": "cup", "required": true},
+      {"name": "tomato", "displayName": "Ripe tomatoes", "quantity": "3", "unit": "medium", "required": true},
+      {"name": "onion", "displayName": "Onion, finely chopped", "quantity": "1", "unit": "medium", "required": true},
+      {"name": "garlic", "displayName": "Garlic cloves", "quantity": "3", "unit": "cloves", "required": true},
+      {"name": "cumin", "displayName": "Ground cumin", "quantity": "1", "unit": "tsp", "required": true},
+      {"name": "spinach", "displayName": "Handful of fresh spinach", "quantity": "1", "unit": "cup", "required": false}
+    ],
+    "instructions": [
+      "Pan-sear cubed paneer in a spoonful of oil until lightly golden, then set aside.",
+      "Cook onion, garlic, cumin, and chopped tomatoes until soft and thick.",
+      "Add green peas, optional spinach, and a splash of water; simmer 5 minutes.",
+      "Fold in paneer cubes for 2 minutes until heated through and serve warm."
+    ]
+  },
+  {
+    "id": "baingan-bharta",
+    "name": "Roasted Eggplant Bharta Curry",
+    "description": "Smoky mashed roasted eggplant simmered with tomatoes, onion, garlic, ginger, and aromatic spices.",
+    "mealType": "Dinner",
+    "cuisine": "Indian",
+    "dietaryTags": ["Vegetarian", "Vegan"],
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 25,
+    "servings": 3,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/urtpqw1487341253.jpg",
+    "imageAlt": "Bowl of smoky Indian spiced roasted eggplant curry garnished with cilantro",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
+    "ingredients": [
+      {"name": "eggplant", "displayName": "Whole eggplants", "quantity": "2", "unit": "medium", "required": true},
+      {"name": "tomato", "displayName": "Tomatoes, diced", "quantity": "2", "unit": "medium", "required": true},
+      {"name": "onion", "displayName": "Onion, chopped", "quantity": "1", "unit": "medium", "required": true},
+      {"name": "garlic", "displayName": "Garlic cloves", "quantity": "3", "unit": "cloves", "required": true},
+      {"name": "ginger", "displayName": "Fresh ginger", "quantity": "1", "unit": "tbsp", "required": true},
+      {"name": "cumin", "displayName": "Ground cumin", "quantity": "1", "unit": "tsp", "required": true},
+      {"name": "cilantro", "displayName": "Fresh cilantro", "quantity": "2", "unit": "tbsp", "required": false}
+    ],
+    "instructions": [
+      "Roast pierced eggplants under the broiler or in a hot oven until collapsed and soft, then scoop and mash the flesh.",
+      "Saute onion, garlic, ginger, and cumin in oil until fragrant.",
+      "Add chopped tomatoes and cook 6 minutes into a thick sauce.",
+      "Stir in roasted eggplant and simmer 6 minutes, finishing with cilantro."
+    ]
+  },
+  {
+    "id": "tandoori-chicken-plate",
+    "name": "Yogurt-Marinated Tandoori Chicken",
+    "description": "Juicy roasted chicken spiced with yogurt, cumin, garlic, ginger, turmeric, and bright lemon.",
+    "mealType": "Dinner",
+    "cuisine": "Indian",
+    "dietaryTags": [],
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 22,
+    "servings": 2,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/qptpvt1487339892.jpg",
+    "imageAlt": "Roasted spiced tandoori chicken pieces served with lemon wedges",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
+    "ingredients": [
+      {"name": "chicken", "displayName": "Chicken thighs or breasts", "quantity": "400", "unit": "g", "required": true},
+      {"name": "yogurt", "displayName": "Plain yogurt", "quantity": "1/2", "unit": "cup", "required": true},
+      {"name": "garlic", "displayName": "Garlic cloves, minced", "quantity": "3", "unit": "cloves", "required": true},
+      {"name": "ginger", "displayName": "Grated ginger", "quantity": "1", "unit": "tbsp", "required": true},
+      {"name": "cumin", "displayName": "Ground cumin", "quantity": "1", "unit": "tsp", "required": true},
+      {"name": "paprika", "displayName": "Sweet paprika", "quantity": "1", "unit": "tsp", "required": true},
+      {"name": "lemon", "displayName": "Lemon", "quantity": "1", "unit": "medium", "required": false}
+    ],
+    "instructions": [
+      "Whisk yogurt, garlic, ginger, cumin, paprika, salt, and lemon juice in a bowl.",
+      "Coat chicken thoroughly and let rest 15 minutes while preheating oven or skillet.",
+      "Roast at 425 F (or sear in a hot grill pan) for 20 to 22 minutes until charred in spots and cooked through.",
+      "Serve warm with extra lemon wedges."
+    ]
+  },
+  {
+    "id": "vegetable-quesadilla",
+    "name": "Spiced Chickpea & Pepper Fajitas",
+    "description": "Warm tortillas filled with cumin-spiced chickpeas, blistered bell peppers, sweet onions, and lime.",
+    "mealType": "Lunch",
+    "cuisine": "Mexican",
+    "dietaryTags": ["Vegetarian", "Vegan", "Quick Meal"],
+    "prepTimeMinutes": 8,
+    "cookTimeMinutes": 8,
+    "servings": 2,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/tvtxpq1511464705.jpg",
+    "imageAlt": "Warm tortillas filled with spiced chickpeas, sauteed peppers, and onion",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
+    "ingredients": [
+      {"name": "tortilla", "displayName": "Flour or corn tortillas", "quantity": "4", "unit": "medium", "required": true},
+      {"name": "chickpea", "displayName": "Chickpeas", "quantity": "1", "unit": "cup", "required": true},
+      {"name": "bell pepper", "displayName": "Bell pepper, sliced", "quantity": "1", "unit": "large", "required": true},
+      {"name": "onion", "displayName": "Onion, sliced", "quantity": "1", "unit": "medium", "required": true},
+      {"name": "cumin", "displayName": "Ground cumin", "quantity": "1", "unit": "tsp", "required": true},
+      {"name": "lime", "displayName": "Fresh lime", "quantity": "1", "unit": "medium", "required": false}
+    ],
+    "instructions": [
+      "Saute sliced bell pepper and onion in olive oil for 4 minutes until tender and lightly charred.",
+      "Toss in chickpeas and ground cumin, cooking 3 minutes until warm and fragrant.",
+      "Spoon filling into warm tortillas, squeeze fresh lime over top, and fold to serve."
+    ]
+  },
+  {
+    "id": "stuffed-quinoa-peppers",
+    "name": "Quinoa & Black Bean Stuffed Peppers",
+    "description": "Roasted bell peppers packed with fluffy quinoa, black beans, sweet corn, and bright lime.",
+    "mealType": "Dinner",
+    "cuisine": "Mexican",
+    "dietaryTags": ["Vegetarian", "Vegan"],
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 25,
+    "servings": 2,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/b66myb1683207208.jpg",
+    "imageAlt": "Roasted bell peppers stuffed with black beans, quinoa, corn, and herbs",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
+    "ingredients": [
+      {"name": "bell pepper", "displayName": "Bell peppers, halved", "quantity": "2", "unit": "large", "required": true},
+      {"name": "quinoa", "displayName": "Cooked quinoa", "quantity": "1", "unit": "cup", "required": true},
+      {"name": "black bean", "displayName": "Black beans, rinsed", "quantity": "1", "unit": "cup", "required": true},
+      {"name": "corn", "displayName": "Sweet corn kernels", "quantity": "1/2", "unit": "cup", "required": true},
+      {"name": "tomato", "displayName": "Diced tomato", "quantity": "1", "unit": "medium", "required": true},
+      {"name": "lime", "displayName": "Fresh lime", "quantity": "1", "unit": "medium", "required": false}
+    ],
+    "instructions": [
+      "Mix cooked quinoa, black beans, corn, tomato, and lime juice in a mixing bowl.",
+      "Pack the filling generously into halved, seeded bell peppers.",
+      "Bake at 400 F for 25 minutes until peppers are tender around the edges."
+    ]
+  },
+  {
+    "id": "rice-black-bean-bowl",
+    "name": "Gallo Pinto Rice & Black Beans",
+    "description": "Seasoned rice bowl topped with warm black beans, sweet corn, tomatoes, avocado, and lime.",
     "mealType": "Dinner",
     "cuisine": "Mexican",
     "dietaryTags": ["Vegetarian", "Vegan", "Quick Meal"],
     "prepTimeMinutes": 8,
     "cookTimeMinutes": 10,
     "servings": 2,
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Black_bean_corn_tacos_at_Down_The_Rabbit_Hole_2018.jpg/960px-Black_bean_corn_tacos_at_Down_The_Rabbit_Hole_2018.jpg",
-    "imageAlt": "Soft tacos filled with black beans, corn, and fresh herbs",
-    "imageCredit": "FakirNL (CC BY-SA 4.0, Wikimedia Commons)",
+    "imageUrl": "https://www.themealdb.com/images/media/meals/ytogg31784397116.jpg",
+    "imageAlt": "Skillet rice and black beans (Gallo Pinto) garnished with fresh cilantro",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
     "ingredients": [
-      { "name": "tortilla", "displayName": "Corn or flour tortillas", "quantity": "6", "unit": "small", "required": true },
-      { "name": "black bean", "displayName": "Black beans, drained", "quantity": "1.5", "unit": "cups", "required": true },
-      { "name": "corn", "displayName": "Corn kernels", "quantity": "1/2", "unit": "cup", "required": true },
-      { "name": "tomato", "displayName": "Tomato, diced", "quantity": "1", "unit": "medium", "required": true },
-      { "name": "lime", "displayName": "Lime", "quantity": "1", "unit": "whole", "required": true },
-      { "name": "cilantro", "displayName": "Fresh cilantro", "quantity": "2", "unit": "tbsp", "required": false }
+      {"name": "rice", "displayName": "Cooked rice", "quantity": "2", "unit": "cups", "required": true},
+      {"name": "black bean", "displayName": "Black beans, drained", "quantity": "1", "unit": "cup", "required": true},
+      {"name": "corn", "displayName": "Sweet corn", "quantity": "1/2", "unit": "cup", "required": true},
+      {"name": "tomato", "displayName": "Tomato, diced", "quantity": "1", "unit": "medium", "required": true},
+      {"name": "lime", "displayName": "Lime, juiced", "quantity": "1", "unit": "whole", "required": true},
+      {"name": "avocado", "displayName": "Sliced avocado", "quantity": "1/2", "unit": "whole", "required": false}
     ],
     "instructions": [
-      "Warm black beans and corn together in a small saucepan with a pinch of cumin and 2 tablespoons water for 5 minutes.",
-      "Char or warm the tortillas in a dry skillet for 30 seconds per side.",
-      "Spoon warm beans and corn into each tortilla and top with diced tomatoes.",
-      "Squeeze fresh lime juice and scatter cilantro over the tacos before serving."
+      "Toss warm cooked rice with half the lime juice and chopped cilantro if available.",
+      "Warm black beans and corn together with a pinch of cumin for 4 minutes.",
+      "Assemble bowls with rice, warm beans, corn, diced tomato, and sliced avocado."
     ]
   },
   {
-    "id": "mediterranean-chickpea-salad",
-    "name": "Mediterranean Chickpea Salad",
-    "description": "Crisp cucumber, juicy tomatoes, chickpeas, red onion, and lemon-olive oil dressing.",
+    "id": "black-bean-soup",
+    "name": "Smoky Tomato & Black Bean Soup",
+    "description": "Hearty black bean soup simmered with tomatoes, onion, garlic, cumin, and fresh lime.",
     "mealType": "Lunch",
-    "cuisine": "Mediterranean",
+    "cuisine": "Mexican",
     "dietaryTags": ["Vegetarian", "Vegan", "Quick Meal"],
-    "prepTimeMinutes": 10,
-    "cookTimeMinutes": 0,
-    "servings": 2,
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Chickpea_Chop_Salad_%289484308160%29.jpg/960px-Chickpea_Chop_Salad_%289484308160%29.jpg",
-    "imageAlt": "Chopped chickpea salad with diced tomatoes, cucumber, and herbs",
-    "imageCredit": "Cajsa Lilliehook (CC BY-SA 2.0, Wikimedia Commons)",
+    "prepTimeMinutes": 8,
+    "cookTimeMinutes": 18,
+    "servings": 3,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/x0mreq1784577446.jpg",
+    "imageAlt": "Warm bowl of black bean soup finished with fresh herbs",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
     "ingredients": [
-      { "name": "chickpea", "displayName": "Chickpeas, rinsed", "quantity": "1.5", "unit": "cups", "required": true },
-      { "name": "cucumber", "displayName": "Cucumber, diced", "quantity": "1", "unit": "medium", "required": true },
-      { "name": "tomato", "displayName": "Tomatoes, chopped", "quantity": "2", "unit": "medium", "required": true },
-      { "name": "lemon", "displayName": "Lemon, juiced", "quantity": "1", "unit": "whole", "required": true },
-      { "name": "olive oil", "displayName": "Olive oil", "quantity": "2", "unit": "tbsp", "required": true },
-      { "name": "feta", "displayName": "Crumbled feta", "quantity": "1/3", "unit": "cup", "required": false }
+      {"name": "black bean", "displayName": "Black beans, drained", "quantity": "2", "unit": "cups", "required": true},
+      {"name": "tomato", "displayName": "Diced tomatoes", "quantity": "2", "unit": "medium", "required": true},
+      {"name": "onion", "displayName": "Yellow onion", "quantity": "1", "unit": "medium", "required": true},
+      {"name": "garlic", "displayName": "Garlic cloves", "quantity": "2", "unit": "cloves", "required": true},
+      {"name": "broth", "displayName": "Vegetable broth", "quantity": "2", "unit": "cups", "required": true},
+      {"name": "cumin", "displayName": "Ground cumin", "quantity": "1", "unit": "tsp", "required": true},
+      {"name": "lime", "displayName": "Lime wedges", "quantity": "1", "unit": "medium", "required": false}
     ],
     "instructions": [
-      "Combine drained chickpeas, diced cucumber, and chopped tomatoes in a large mixing bowl.",
-      "Whisk lemon juice, olive oil, salt, and black pepper in a small cup.",
-      "Pour dressing over the salad and toss evenly to coat.",
-      "Top with optional crumbled feta and serve chilled or at room temperature."
+      "Saute diced onion and garlic in olive oil for 5 minutes until softened.",
+      "Stir in cumin, diced tomatoes, black beans, and vegetable broth.",
+      "Simmer 12 minutes, lightly mash a third of the beans for body, and finish with lime."
+    ]
+  },
+  {
+    "id": "mexican-street-corn",
+    "name": "Garlic Cheese Grilled Corn",
+    "description": "Sweet charred corn brushed with garlicky mayonnaise, lime, chili powder, and crumbly cheese.",
+    "mealType": "Snack",
+    "cuisine": "Mexican",
+    "dietaryTags": ["Vegetarian", "Quick Meal"],
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 10,
+    "servings": 2,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/k1if4d1782589892.jpg",
+    "imageAlt": "Charred sweet corn topped with creamy garlic sauce and grated cheese",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
+    "ingredients": [
+      {"name": "corn", "displayName": "Sweet corn cobs or kernels", "quantity": "2", "unit": "ears", "required": true},
+      {"name": "mayonnaise", "displayName": "Mayonnaise", "quantity": "2", "unit": "tbsp", "required": true},
+      {"name": "cheese", "displayName": "Crumbled feta or cotija cheese", "quantity": "1/3", "unit": "cup", "required": true},
+      {"name": "garlic", "displayName": "Garlic clove, minced", "quantity": "1", "unit": "clove", "required": true},
+      {"name": "lime", "displayName": "Fresh lime", "quantity": "1", "unit": "medium", "required": true},
+      {"name": "chili powder", "displayName": "Chili powder", "quantity": "1/2", "unit": "tsp", "required": false}
+    ],
+    "instructions": [
+      "Sear sweet corn in a hot dry skillet or grill pan until blistered in spots.",
+      "Whisk mayonnaise, minced garlic, and a squeeze of lime together.",
+      "Coat warm corn with the sauce, sprinkle with cheese and chili powder, and serve."
+    ]
+  },
+  {
+    "id": "chicken-enchilada-bake",
+    "name": "Cheesy Chicken Enchilada Casserole",
+    "description": "Layered tortillas with tender chicken, black beans, tomato sauce, and melted cheddar cheese.",
+    "mealType": "Dinner",
+    "cuisine": "Mexican",
+    "dietaryTags": [],
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 20,
+    "servings": 4,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/qtuwxu1468233098.jpg",
+    "imageAlt": "Golden baked chicken enchilada casserole topped with melted cheese",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
+    "ingredients": [
+      {"name": "chicken", "displayName": "Shredded cooked chicken", "quantity": "250", "unit": "g", "required": true},
+      {"name": "tortilla", "displayName": "Corn tortillas", "quantity": "6", "unit": "small", "required": true},
+      {"name": "tomato sauce", "displayName": "Spiced tomato sauce", "quantity": "1.5", "unit": "cups", "required": true},
+      {"name": "black bean", "displayName": "Black beans", "quantity": "1", "unit": "cup", "required": true},
+      {"name": "cheese", "displayName": "Shredded cheese", "quantity": "1", "unit": "cup", "required": true},
+      {"name": "cumin", "displayName": "Ground cumin", "quantity": "1", "unit": "tsp", "required": false}
+    ],
+    "instructions": [
+      "Stir shredded chicken with tomato sauce, black beans, and cumin.",
+      "Layer tortillas, chicken mixture, and cheese in a baking dish twice.",
+      "Bake at 375 F for 18 to 20 minutes until bubbling and golden."
+    ]
+  },
+  {
+    "id": "cheese-empanadas",
+    "name": "Crisp Skillet Cheese Empanadas",
+    "description": "Flaky golden folded turnovers stuffed with melted cheese, onion, and warm cumin.",
+    "mealType": "Snack",
+    "cuisine": "Mexican",
+    "dietaryTags": ["Vegetarian", "Quick Meal"],
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 10,
+    "servings": 2,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/9tllzd1782853513.jpg",
+    "imageAlt": "Golden folded crispy cheese turnovers plated warm",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
+    "ingredients": [
+      {"name": "tortilla", "displayName": "Flour tortillas", "quantity": "4", "unit": "medium", "required": true},
+      {"name": "cheese", "displayName": "Shredded melting cheese", "quantity": "1", "unit": "cup", "required": true},
+      {"name": "onion", "displayName": "Finely diced onion", "quantity": "1/4", "unit": "cup", "required": true},
+      {"name": "cumin", "displayName": "Pinch of cumin", "quantity": "1/2", "unit": "tsp", "required": false},
+      {"name": "butter", "displayName": "Butter or oil for skillet", "quantity": "1", "unit": "tbsp", "required": false}
+    ],
+    "instructions": [
+      "Toss shredded cheese with finely diced onion and a pinch of cumin.",
+      "Spoon filling onto one half of each warm tortilla, fold tight, and press edges.",
+      "Toast in a greased skillet over medium heat for 3 minutes per side until crisp."
     ]
   },
   {
@@ -262,28 +872,247 @@
     "prepTimeMinutes": 10,
     "cookTimeMinutes": 20,
     "servings": 2,
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Shakshuka1.jpg/960px-Shakshuka1.jpg",
-    "imageAlt": "Skillet shakshuka with poached eggs in rich tomato sauce",
-    "imageCredit": "Joe Mahoney (CC BY 2.0, Wikimedia Commons)",
+    "imageUrl": "https://www.themealdb.com/images/media/meals/g373701551450225.jpg",
+    "imageAlt": "Skillet poached eggs nestled in spiced tomato and bell pepper sauce",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
     "ingredients": [
-      { "name": "egg", "displayName": "Eggs", "quantity": "4", "unit": "large", "required": true },
-      { "name": "tomato", "displayName": "Ripe tomatoes, chopped", "quantity": "4", "unit": "medium", "required": true },
-      { "name": "bell pepper", "displayName": "Bell pepper, diced", "quantity": "1", "unit": "medium", "required": true },
-      { "name": "onion", "displayName": "Onion, diced", "quantity": "1", "unit": "small", "required": true },
-      { "name": "garlic", "displayName": "Garlic cloves", "quantity": "2", "unit": "cloves", "required": true },
-      { "name": "parsley", "displayName": "Fresh parsley", "quantity": "2", "unit": "tbsp", "required": false }
+      {"name": "egg", "displayName": "Eggs", "quantity": "4", "unit": "large", "required": true},
+      {"name": "tomato", "displayName": "Ripe tomatoes, chopped", "quantity": "4", "unit": "medium", "required": true},
+      {"name": "bell pepper", "displayName": "Bell pepper, diced", "quantity": "1", "unit": "medium", "required": true},
+      {"name": "onion", "displayName": "Onion, diced", "quantity": "1", "unit": "small", "required": true},
+      {"name": "garlic", "displayName": "Garlic cloves", "quantity": "2", "unit": "cloves", "required": true},
+      {"name": "parsley", "displayName": "Fresh parsley", "quantity": "2", "unit": "tbsp", "required": false}
     ],
     "instructions": [
       "Cook diced onion and bell pepper in olive oil over medium heat for 6 minutes until soft.",
       "Stir in minced garlic and chopped tomatoes, simmering 10 minutes until thick and saucy.",
-      "Use a spoon to make 4 shallow wells in the sauce and crack an egg into each well.",
+      "Make 4 shallow wells in the sauce and crack an egg into each well.",
       "Cover the skillet and cook 5 to 6 minutes until whites are set and yolks remain tender.",
       "Garnish with parsley and serve with crusty bread."
     ]
   },
   {
+    "id": "lentil-soup",
+    "name": "Garlic & Thyme Vegetable Lentils",
+    "description": "Warming pot of brown lentils simmered with carrots, onion, garlic, tomatoes, and broth.",
+    "mealType": "Dinner",
+    "cuisine": "Mediterranean",
+    "dietaryTags": ["Vegetarian", "Vegan"],
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 30,
+    "servings": 4,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/vwwspt1487394060.jpg",
+    "imageAlt": "Warm bowl of garlic and thyme simmered French lentils",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
+    "ingredients": [
+      {"name": "lentil", "displayName": "Dry brown or green lentils", "quantity": "1", "unit": "cup", "required": true},
+      {"name": "carrot", "displayName": "Diced carrots", "quantity": "2", "unit": "medium", "required": true},
+      {"name": "onion", "displayName": "Yellow onion", "quantity": "1", "unit": "medium", "required": true},
+      {"name": "garlic", "displayName": "Garlic cloves", "quantity": "3", "unit": "cloves", "required": true},
+      {"name": "broth", "displayName": "Vegetable broth", "quantity": "4", "unit": "cups", "required": true},
+      {"name": "thyme", "displayName": "Fresh thyme sprigs", "quantity": "1", "unit": "tbsp", "required": false}
+    ],
+    "instructions": [
+      "Saute diced onion and carrots in olive oil over medium heat for 6 minutes until softened.",
+      "Add minced garlic and diced tomatoes, stirring for 2 minutes.",
+      "Pour in vegetable broth and rinsed lentils, then bring to a gentle boil.",
+      "Reduce heat to low, cover partially, and simmer 25 minutes until lentils are tender.",
+      "Season with salt and pepper before ladling into warm bowls."
+    ]
+  },
+  {
+    "id": "hummus-plate",
+    "name": "Lemon Garlic Chickpea Hummus Plate",
+    "description": "Creamy whipped chickpea hummus drizzled with olive oil and served with warm pita triangles.",
+    "mealType": "Snack",
+    "cuisine": "Mediterranean",
+    "dietaryTags": ["Vegetarian", "Vegan", "Quick Meal"],
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 0,
+    "servings": 3,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/gpon5u1763801180.jpg",
+    "imageAlt": "Smooth chickpea hummus drizzled with olive oil beside warm flatbread",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
+    "ingredients": [
+      {"name": "chickpea", "displayName": "Chickpeas, drained", "quantity": "1.5", "unit": "cups", "required": true},
+      {"name": "tahini", "displayName": "Tahini", "quantity": "3", "unit": "tbsp", "required": true},
+      {"name": "lemon", "displayName": "Lemon, juiced", "quantity": "1", "unit": "whole", "required": true},
+      {"name": "garlic", "displayName": "Garlic clove", "quantity": "1", "unit": "clove", "required": true},
+      {"name": "olive oil", "displayName": "Olive oil", "quantity": "2", "unit": "tbsp", "required": true},
+      {"name": "pita", "displayName": "Pita bread", "quantity": "2", "unit": "rounds", "required": false}
+    ],
+    "instructions": [
+      "Blend chickpeas, tahini, lemon juice, garlic, 1 tablespoon olive oil, and 2 tablespoons cold water until smooth.",
+      "Swirl onto a shallow plate and drizzle with remaining olive oil.",
+      "Serve with warm pita wedges or fresh vegetables."
+    ]
+  },
+  {
+    "id": "falafel-wrap",
+    "name": "Crispy Falafel Pita Sandwich",
+    "description": "Warm pita pockets stuffed with spiced crispy chickpeas, cucumber, tomatoes, and creamy tahini.",
+    "mealType": "Lunch",
+    "cuisine": "Mediterranean",
+    "dietaryTags": ["Vegetarian", "Vegan", "Quick Meal"],
+    "prepTimeMinutes": 8,
+    "cookTimeMinutes": 8,
+    "servings": 2,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/ae6clc1760524712.jpg",
+    "imageAlt": "Crispy falafel stuffed into warm pita with tomato, greens, and tahini sauce",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
+    "ingredients": [
+      {"name": "pita", "displayName": "Pita bread rounds", "quantity": "2", "unit": "rounds", "required": true},
+      {"name": "chickpea", "displayName": "Chickpeas, drained", "quantity": "1.5", "unit": "cups", "required": true},
+      {"name": "cucumber", "displayName": "Cucumber, diced", "quantity": "1/2", "unit": "medium", "required": true},
+      {"name": "tomato", "displayName": "Tomato, diced", "quantity": "1", "unit": "medium", "required": true},
+      {"name": "cumin", "displayName": "Ground cumin", "quantity": "1", "unit": "tsp", "required": true},
+      {"name": "tahini", "displayName": "Tahini sauce", "quantity": "2", "unit": "tbsp", "required": false}
+    ],
+    "instructions": [
+      "Pan-sear chickpeas with cumin, garlic powder, and olive oil for 6 minutes until lightly crisp and golden.",
+      "Warm pita pockets briefly and open carefully.",
+      "Fill each pita with spiced chickpeas, cucumber, tomato, and a drizzle of tahini."
+    ]
+  },
+  {
+    "id": "quinoa-bowl",
+    "name": "Mediterranean Quinoa & Chicken Salad",
+    "description": "Fluffy quinoa tossed with crisp cucumber, tomatoes, tender chicken, and bright lemon-herb dressing.",
+    "mealType": "Lunch",
+    "cuisine": "Mediterranean",
+    "dietaryTags": ["Quick Meal"],
+    "prepTimeMinutes": 8,
+    "cookTimeMinutes": 15,
+    "servings": 2,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/k29viq1585565980.jpg",
+    "imageAlt": "Bright Mediterranean quinoa salad with cucumber, tomatoes, herbs, and chicken",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
+    "ingredients": [
+      {"name": "quinoa", "displayName": "Cooked quinoa", "quantity": "1.5", "unit": "cups", "required": true},
+      {"name": "chicken", "displayName": "Sliced cooked chicken", "quantity": "180", "unit": "g", "required": true},
+      {"name": "cucumber", "displayName": "Diced cucumber", "quantity": "1", "unit": "medium", "required": true},
+      {"name": "tomato", "displayName": "Halved tomatoes", "quantity": "2", "unit": "medium", "required": true},
+      {"name": "feta", "displayName": "Crumbled feta cheese", "quantity": "1/3", "unit": "cup", "required": true},
+      {"name": "olive oil", "displayName": "Olive oil", "quantity": "2", "unit": "tbsp", "required": true},
+      {"name": "lemon", "displayName": "Lemon juice", "quantity": "1", "unit": "medium", "required": true}
+    ],
+    "instructions": [
+      "Fluff cooked quinoa in a wide serving bowl and let cool slightly.",
+      "Fold in sliced chicken, diced cucumber, halved tomatoes, and crumbled feta.",
+      "Whisk lemon juice with olive oil and toss evenly through the salad."
+    ]
+  },
+  {
+    "id": "tuscan-white-bean-soup",
+    "name": "Tuscan White Bean & Spinach Soup",
+    "description": "Creamy white beans simmered in savory broth with wilted spinach, garlic, carrots, and tomatoes.",
+    "mealType": "Dinner",
+    "cuisine": "Mediterranean",
+    "dietaryTags": ["Vegetarian", "Vegan"],
+    "prepTimeMinutes": 8,
+    "cookTimeMinutes": 20,
+    "servings": 3,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/p5nzbk1782680889.jpg",
+    "imageAlt": "Comforting white bean and herb soup served in a ceramic bowl",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
+    "ingredients": [
+      {"name": "cannellini bean", "displayName": "Cannellini beans, rinsed", "quantity": "2", "unit": "cups", "required": true},
+      {"name": "spinach", "displayName": "Fresh spinach", "quantity": "2", "unit": "cups", "required": true},
+      {"name": "broth", "displayName": "Vegetable broth", "quantity": "3.5", "unit": "cups", "required": true},
+      {"name": "garlic", "displayName": "Garlic cloves", "quantity": "3", "unit": "cloves", "required": true},
+      {"name": "carrot", "displayName": "Carrot, diced", "quantity": "1", "unit": "medium", "required": true},
+      {"name": "tomato", "displayName": "Tomato, diced", "quantity": "1", "unit": "medium", "required": false}
+    ],
+    "instructions": [
+      "Saute diced carrot and garlic in olive oil for 4 minutes until fragrant.",
+      "Add broth, tomato, and cannellini beans; lightly mash 1/4 of the beans in the pot for body.",
+      "Simmer 14 minutes, then stir in fresh spinach until wilted before serving."
+    ]
+  },
+  {
+    "id": "cucumber-tomato-feta-salad",
+    "name": "Crisp Cucumber & Tomato Feta Salad",
+    "description": "Refreshing Greek-style chopped salad with juicy tomatoes, cucumber, red onion, and feta.",
+    "mealType": "Lunch",
+    "cuisine": "Mediterranean",
+    "dietaryTags": ["Vegetarian", "Quick Meal"],
+    "prepTimeMinutes": 8,
+    "cookTimeMinutes": 0,
+    "servings": 2,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/bqx8mc1782684286.jpg",
+    "imageAlt": "Fresh chopped cucumber and ripe tomatoes topped generously with grated feta cheese",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
+    "ingredients": [
+      {"name": "cucumber", "displayName": "Cucumber, chopped", "quantity": "1", "unit": "large", "required": true},
+      {"name": "tomato", "displayName": "Tomatoes, chopped", "quantity": "2", "unit": "medium", "required": true},
+      {"name": "feta", "displayName": "Feta cheese", "quantity": "1/2", "unit": "cup", "required": true},
+      {"name": "olive oil", "displayName": "Olive oil", "quantity": "2", "unit": "tbsp", "required": true},
+      {"name": "lemon", "displayName": "Lemon, juiced", "quantity": "1/2", "unit": "whole", "required": true},
+      {"name": "oregano", "displayName": "Dried oregano", "quantity": "1/2", "unit": "tsp", "required": false}
+    ],
+    "instructions": [
+      "Toss chopped cucumber and tomatoes in a bowl with olive oil, lemon juice, and oregano.",
+      "Scatter crumbled feta over the top and serve crisp."
+    ]
+  },
+  {
+    "id": "ratatouille",
+    "name": "Classic Skillet Ratatouille",
+    "description": "Sun-ripened zucchini, eggplant, bell pepper, garlic, and tomatoes simmered slowly with olive oil.",
+    "mealType": "Dinner",
+    "cuisine": "Mediterranean",
+    "dietaryTags": ["Vegetarian", "Vegan"],
+    "prepTimeMinutes": 12,
+    "cookTimeMinutes": 25,
+    "servings": 3,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/wrpwuu1511786491.jpg",
+    "imageAlt": "Colorful French Mediterranean ratatouille vegetable stew in a pan",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
+    "ingredients": [
+      {"name": "eggplant", "displayName": "Cubed eggplant", "quantity": "1", "unit": "medium", "required": true},
+      {"name": "zucchini", "displayName": "Sliced zucchini", "quantity": "1", "unit": "medium", "required": true},
+      {"name": "bell pepper", "displayName": "Bell pepper, chopped", "quantity": "1", "unit": "medium", "required": true},
+      {"name": "tomato", "displayName": "Ripe tomatoes", "quantity": "3", "unit": "medium", "required": true},
+      {"name": "garlic", "displayName": "Garlic cloves", "quantity": "3", "unit": "cloves", "required": true},
+      {"name": "olive oil", "displayName": "Olive oil", "quantity": "2", "unit": "tbsp", "required": true},
+      {"name": "thyme", "displayName": "Fresh thyme or oregano", "quantity": "1", "unit": "tsp", "required": false}
+    ],
+    "instructions": [
+      "Heat olive oil in a wide Dutch oven and saute chopped eggplant and bell pepper for 6 minutes.",
+      "Add zucchini slices, minced garlic, and thyme, cooking 4 minutes more.",
+      "Stir in chopped tomatoes, cover partially, and simmer gently for 15 minutes until rich and tender."
+    ]
+  },
+  {
+    "id": "eggplant-chickpea-skillet",
+    "name": "Spiced Chickpea & Eggplant Skillet",
+    "description": "Roasted eggplant, chickpeas, garlic, and cumin yogurt spooned warm over fluffy couscous or rice.",
+    "mealType": "Dinner",
+    "cuisine": "Mediterranean",
+    "dietaryTags": ["Vegetarian"],
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 20,
+    "servings": 2,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/yqwtvu1487426027.jpg",
+    "imageAlt": "Warm eggplant and chickpeas topped with creamy cumin yogurt sauce",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
+    "ingredients": [
+      {"name": "eggplant", "displayName": "Eggplant, sliced", "quantity": "1", "unit": "large", "required": true},
+      {"name": "chickpea", "displayName": "Chickpeas", "quantity": "1.5", "unit": "cups", "required": true},
+      {"name": "yogurt", "displayName": "Plain yogurt", "quantity": "1/3", "unit": "cup", "required": true},
+      {"name": "cumin", "displayName": "Ground cumin", "quantity": "1", "unit": "tsp", "required": true},
+      {"name": "garlic", "displayName": "Garlic cloves", "quantity": "2", "unit": "cloves", "required": true},
+      {"name": "olive oil", "displayName": "Olive oil", "quantity": "2", "unit": "tbsp", "required": true}
+    ],
+    "instructions": [
+      "Brush eggplant slices with olive oil and pan-sear until tender and golden.",
+      "Warm chickpeas in the same skillet with minced garlic and half the cumin.",
+      "Whisk yogurt with remaining cumin and a pinch of salt; drizzle over the warm platter."
+    ]
+  },
+  {
     "id": "tomato-grilled-cheese",
-    "name": "Tomato & Herb Grilled Cheese",
+    "name": "Skillet Triple Cheese Melt",
     "description": "Crisp golden sourdough packed with melted cheddar and sliced ripe tomato.",
     "mealType": "Lunch",
     "cuisine": "American",
@@ -291,14 +1120,14 @@
     "prepTimeMinutes": 5,
     "cookTimeMinutes": 8,
     "servings": 1,
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Grilled_Cheese_and_Tomato_Soup_%285899244194%29.jpg/960px-Grilled_Cheese_and_Tomato_Soup_%285899244194%29.jpg",
-    "imageAlt": "Golden toasted grilled cheese sandwich beside tomato soup",
-    "imageCredit": "Neil Conway (CC BY 2.0, Wikimedia Commons)",
+    "imageUrl": "https://www.themealdb.com/images/media/meals/xutquv1505330523.jpg",
+    "imageAlt": "Golden toasted skillet cheese melt sliced open to show gooey melted cheddar",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
     "ingredients": [
-      { "name": "bread", "displayName": "Bread slices", "quantity": "2", "unit": "slices", "required": true },
-      { "name": "cheese", "displayName": "Sliced cheddar or cheese", "quantity": "1/2", "unit": "cup", "required": true },
-      { "name": "tomato", "displayName": "Tomato, thinly sliced", "quantity": "1/2", "unit": "medium", "required": true },
-      { "name": "butter", "displayName": "Butter", "quantity": "1", "unit": "tbsp", "required": true }
+      {"name": "bread", "displayName": "Bread slices", "quantity": "2", "unit": "slices", "required": true},
+      {"name": "cheese", "displayName": "Sliced cheese", "quantity": "1/2", "unit": "cup", "required": true},
+      {"name": "tomato", "displayName": "Tomato, thinly sliced", "quantity": "1/2", "unit": "medium", "required": true},
+      {"name": "butter", "displayName": "Butter", "quantity": "1", "unit": "tbsp", "required": true}
     ],
     "instructions": [
       "Spread butter lightly on the outside face of both bread slices.",
@@ -308,32 +1137,373 @@
     ]
   },
   {
-    "id": "lentil-soup",
-    "name": "Hearty Vegetable Lentil Soup",
-    "description": "Warming pot of brown lentils simmered with carrots, onion, garlic, tomatoes, and broth.",
-    "mealType": "Dinner",
-    "cuisine": "Mediterranean",
-    "dietaryTags": ["Vegetarian", "Vegan"],
-    "prepTimeMinutes": 10,
-    "cookTimeMinutes": 30,
-    "servings": 4,
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Homemade_Lentil_Soup_-_Lavash_2025-02-10.jpg/960px-Homemade_Lentil_Soup_-_Lavash_2025-02-10.jpg",
-    "imageAlt": "Bowl of hearty homemade lentil soup",
-    "imageCredit": "Andy Li (CC0, Wikimedia Commons)",
+    "id": "creamy-tomato-soup",
+    "name": "Creamy Garden Tomato Soup",
+    "description": "Velvety simmered tomato soup enriched with onion, garlic, broth, and a swirl of cream.",
+    "mealType": "Lunch",
+    "cuisine": "American",
+    "dietaryTags": ["Vegetarian"],
+    "prepTimeMinutes": 8,
+    "cookTimeMinutes": 20,
+    "servings": 3,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/stpuws1511191310.jpg",
+    "imageAlt": "Bowl of velvety roasted tomato soup swirled with cream and crusty bread",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
     "ingredients": [
-      { "name": "lentil", "displayName": "Dried lentils, rinsed", "quantity": "1", "unit": "cup", "required": true },
-      { "name": "carrot", "displayName": "Carrots, diced", "quantity": "2", "unit": "medium", "required": true },
-      { "name": "onion", "displayName": "Onion, diced", "quantity": "1", "unit": "medium", "required": true },
-      { "name": "garlic", "displayName": "Garlic cloves", "quantity": "3", "unit": "cloves", "required": true },
-      { "name": "tomato", "displayName": "Tomatoes, diced", "quantity": "2", "unit": "medium", "required": true },
-      { "name": "broth", "displayName": "Vegetable broth", "quantity": "4", "unit": "cups", "required": true }
+      {"name": "tomato", "displayName": "Ripe tomatoes, chopped", "quantity": "5", "unit": "medium", "required": true},
+      {"name": "onion", "displayName": "Onion, chopped", "quantity": "1", "unit": "medium", "required": true},
+      {"name": "garlic", "displayName": "Garlic cloves", "quantity": "3", "unit": "cloves", "required": true},
+      {"name": "broth", "displayName": "Vegetable broth", "quantity": "2", "unit": "cups", "required": true},
+      {"name": "cream", "displayName": "Cream or milk", "quantity": "1/3", "unit": "cup", "required": true},
+      {"name": "basil", "displayName": "Fresh basil", "quantity": "4", "unit": "leaves", "required": false}
     ],
     "instructions": [
-      "Saute diced onion and carrots in olive oil over medium heat for 6 minutes until softened.",
-      "Add minced garlic and diced tomatoes, stirring for 2 minutes.",
-      "Pour in vegetable broth and rinsed lentils, then bring to a gentle boil.",
-      "Reduce heat to low, cover partially, and simmer 25 minutes until lentils are tender.",
-      "Season with salt and pepper before ladling into warm bowls."
+      "Saute chopped onion and garlic in butter or olive oil for 5 minutes until soft.",
+      "Add chopped tomatoes and vegetable broth, simmering 15 minutes until tomatoes collapse.",
+      "Blend until velvety smooth, stir in cream over low heat, and garnish with basil."
+    ]
+  },
+  {
+    "id": "banana-pancakes",
+    "name": "Fluffy Banana Oat Pancakes",
+    "description": "Naturally sweet pancakes blended from ripe bananas, oats, eggs, and warm cinnamon.",
+    "mealType": "Breakfast",
+    "cuisine": "American",
+    "dietaryTags": ["Vegetarian", "Quick Meal"],
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 10,
+    "servings": 2,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/sywswr1511383814.jpg",
+    "imageAlt": "Warm stack of golden banana pancakes plated for breakfast",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
+    "ingredients": [
+      {"name": "banana", "displayName": "Ripe bananas", "quantity": "2", "unit": "medium", "required": true},
+      {"name": "egg", "displayName": "Eggs", "quantity": "2", "unit": "large", "required": true},
+      {"name": "oats", "displayName": "Rolled oats", "quantity": "1", "unit": "cup", "required": true},
+      {"name": "milk", "displayName": "Milk", "quantity": "1/4", "unit": "cup", "required": true},
+      {"name": "cinnamon", "displayName": "Ground cinnamon", "quantity": "1/2", "unit": "tsp", "required": false}
+    ],
+    "instructions": [
+      "Blend or mash bananas with eggs, oats, milk, and cinnamon until a smooth batter forms.",
+      "Heat a lightly greased skillet over medium-low heat and pour 1/4 cup batter per pancake.",
+      "Cook 2 to 3 minutes until bubbles form on top, flip, and cook 1 to 2 minutes more until golden."
+    ]
+  },
+  {
+    "id": "oatmeal-pancakes",
+    "name": "Cinnamon Oatmeal Pancakes",
+    "description": "Hearty whole-grain pancakes blended from rolled oats, warm cinnamon, milk, egg, and honey.",
+    "mealType": "Breakfast",
+    "cuisine": "American",
+    "dietaryTags": ["Vegetarian", "Quick Meal"],
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 10,
+    "servings": 2,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/c400ok1764439058.jpg",
+    "imageAlt": "Golden oatmeal pancakes topped with warm honey drizzle",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
+    "ingredients": [
+      {"name": "oats", "displayName": "Rolled oats", "quantity": "1", "unit": "cup", "required": true},
+      {"name": "milk", "displayName": "Milk", "quantity": "3/4", "unit": "cup", "required": true},
+      {"name": "egg", "displayName": "Egg", "quantity": "1", "unit": "large", "required": true},
+      {"name": "cinnamon", "displayName": "Ground cinnamon", "quantity": "1/2", "unit": "tsp", "required": true},
+      {"name": "honey", "displayName": "Honey", "quantity": "1", "unit": "tbsp", "required": true},
+      {"name": "butter", "displayName": "Butter for griddle", "quantity": "1", "unit": "tbsp", "required": false}
+    ],
+    "instructions": [
+      "Whisk rolled oats, milk, egg, cinnamon, and honey; let sit 4 minutes to soften.",
+      "Ladle batter onto a buttered skillet over medium heat and cook 2 minutes per side until golden.",
+      "Serve warm with extra honey."
+    ]
+  },
+  {
+    "id": "french-omelette",
+    "name": "Herb & Cheese French Omelette",
+    "description": "Soft, tender folded omelette filled with melted cheddar cheese and fresh parsley.",
+    "mealType": "Breakfast",
+    "cuisine": "American",
+    "dietaryTags": ["Vegetarian", "Quick Meal"],
+    "prepTimeMinutes": 4,
+    "cookTimeMinutes": 5,
+    "servings": 1,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/yvpuuy1511797244.jpg",
+    "imageAlt": "Golden folded classic omelette garnished with chopped fresh herbs",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
+    "ingredients": [
+      {"name": "egg", "displayName": "Eggs", "quantity": "3", "unit": "large", "required": true},
+      {"name": "butter", "displayName": "Unsalted butter", "quantity": "1", "unit": "tbsp", "required": true},
+      {"name": "cheese", "displayName": "Grated cheddar cheese", "quantity": "1/4", "unit": "cup", "required": true},
+      {"name": "parsley", "displayName": "Chopped parsley", "quantity": "1", "unit": "tbsp", "required": false}
+    ],
+    "instructions": [
+      "Beat eggs smoothly with a pinch of salt and water until uniform.",
+      "Melt butter in an 8-inch nonstick pan over medium-low heat and pour in eggs.",
+      "Stir gently while shaking the pan until softly set on top, add cheese, fold cleanly onto a plate, and top with parsley."
+    ]
+  },
+  {
+    "id": "spanish-potato-tortilla",
+    "name": "Skillet Potato & Onion Frittata",
+    "description": "Golden pan-baked potato, sweet onion, spinach, and egg slice perfect for breakfast or lunch.",
+    "mealType": "Breakfast",
+    "cuisine": "American",
+    "dietaryTags": ["Vegetarian"],
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 18,
+    "servings": 3,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/quuxsx1511476154.jpg",
+    "imageAlt": "Thick wedge of golden potato and onion omelette frittata",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
+    "ingredients": [
+      {"name": "potato", "displayName": "Thinly sliced potatoes", "quantity": "2", "unit": "medium", "required": true},
+      {"name": "egg", "displayName": "Eggs", "quantity": "5", "unit": "large", "required": true},
+      {"name": "onion", "displayName": "Thinly sliced onion", "quantity": "1", "unit": "medium", "required": true},
+      {"name": "olive oil", "displayName": "Olive oil", "quantity": "2", "unit": "tbsp", "required": true},
+      {"name": "spinach", "displayName": "Chopped spinach", "quantity": "1", "unit": "cup", "required": false}
+    ],
+    "instructions": [
+      "Cook sliced potatoes and onion gently in olive oil over medium-low heat for 12 minutes until tender.",
+      "Beat eggs in a large bowl, fold in warm potatoes and optional spinach, and let rest 3 minutes.",
+      "Pour back into the skillet, cook until set at edges, flip onto a plate, and slide back to finish the underside."
+    ]
+  },
+  {
+    "id": "garlic-chicken-skillet",
+    "name": "Garlic Herb Pan-Seared Chicken",
+    "description": "Tender chicken breasts pan-seared in garlic butter and simmered briefly with lemon and herbs.",
+    "mealType": "Dinner",
+    "cuisine": "American",
+    "dietaryTags": ["Quick Meal"],
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 15,
+    "servings": 2,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/b5ft861583188991.jpg",
+    "imageAlt": "Pan-seared chicken breast served beside roasted carrots and garlic potato mash",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
+    "ingredients": [
+      {"name": "chicken", "displayName": "Chicken breasts", "quantity": "2", "unit": "pieces", "required": true},
+      {"name": "garlic", "displayName": "Garlic cloves, minced", "quantity": "4", "unit": "cloves", "required": true},
+      {"name": "butter", "displayName": "Butter", "quantity": "2", "unit": "tbsp", "required": true},
+      {"name": "lemon", "displayName": "Lemon, juiced", "quantity": "1/2", "unit": "whole", "required": true},
+      {"name": "parsley", "displayName": "Fresh parsley", "quantity": "2", "unit": "tbsp", "required": false}
+    ],
+    "instructions": [
+      "Season chicken breasts with salt and black pepper and sear in olive oil 5 minutes per side until golden.",
+      "Reduce heat, add butter and minced garlic, and baste chicken for 2 minutes until cooked through.",
+      "Finish with lemon juice and chopped parsley before slicing."
+    ]
+  },
+  {
+    "id": "chicken-broccoli-rice-bowl",
+    "name": "Honey Garlic Chicken & Broccoli Plate",
+    "description": "Pan-seared chicken strips and tender broccoli over fluffy rice with savory garlic-soy glaze.",
+    "mealType": "Dinner",
+    "cuisine": "Asian",
+    "dietaryTags": ["Quick Meal"],
+    "prepTimeMinutes": 8,
+    "cookTimeMinutes": 12,
+    "servings": 2,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/kvbotn1581012881.jpg",
+    "imageAlt": "Honey glazed roasted chicken plated with crisp green broccoli and baby potatoes",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
+    "ingredients": [
+      {"name": "chicken", "displayName": "Chicken breast, sliced", "quantity": "250", "unit": "g", "required": true},
+      {"name": "broccoli", "displayName": "Broccoli florets", "quantity": "2", "unit": "cups", "required": true},
+      {"name": "rice", "displayName": "Cooked rice", "quantity": "2", "unit": "cups", "required": true},
+      {"name": "soy sauce", "displayName": "Soy sauce", "quantity": "2", "unit": "tbsp", "required": true},
+      {"name": "garlic", "displayName": "Garlic cloves", "quantity": "2", "unit": "cloves", "required": true}
+    ],
+    "instructions": [
+      "Sear sliced chicken in a hot oiled skillet for 5 minutes until golden and cooked through.",
+      "Add broccoli florets with 2 tablespoons water and steam-saute 3 minutes until bright green.",
+      "Stir in garlic and soy sauce for 1 minute and serve over warm rice."
+    ]
+  },
+  {
+    "id": "tuna-nicoise",
+    "name": "Classic Tuna, Egg & Potato Bowl",
+    "description": "Protein-packed pantry bowl with flaky tuna, boiled potatoes, eggs, tomatoes, and lemon olive oil.",
+    "mealType": "Lunch",
+    "cuisine": "American",
+    "dietaryTags": ["Quick Meal"],
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 12,
+    "servings": 2,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/yypwwq1511304979.jpg",
+    "imageAlt": "Tuna Nicoise salad bowl arranged with halved eggs, potatoes, and tomatoes",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
+    "ingredients": [
+      {"name": "tuna", "displayName": "Canned tuna, drained", "quantity": "170", "unit": "g", "required": true},
+      {"name": "potato", "displayName": "Baby potatoes", "quantity": "2", "unit": "medium", "required": true},
+      {"name": "egg", "displayName": "Hard-boiled eggs", "quantity": "2", "unit": "large", "required": true},
+      {"name": "tomato", "displayName": "Tomato wedges", "quantity": "2", "unit": "medium", "required": true},
+      {"name": "olive oil", "displayName": "Olive oil", "quantity": "2", "unit": "tbsp", "required": true},
+      {"name": "lemon", "displayName": "Lemon juice", "quantity": "1", "unit": "tbsp", "required": true}
+    ],
+    "instructions": [
+      "Simmer halved potatoes until fork-tender, and hard-boil the eggs for 9 minutes.",
+      "Arrange warm or chilled potatoes, sliced eggs, tomato wedges, and flaked tuna in wide bowls.",
+      "Whisk olive oil, lemon juice, and black pepper together and drizzle over top."
+    ]
+  },
+  {
+    "id": "peanut-banana-oat-snack",
+    "name": "Peanut Butter Oat Cookies",
+    "description": "No-bake snack rolled from rolled oats, creamy peanut butter, mashed banana, and cinnamon.",
+    "mealType": "Snack",
+    "cuisine": "American",
+    "dietaryTags": ["Vegetarian", "Vegan", "Quick Meal"],
+    "prepTimeMinutes": 8,
+    "cookTimeMinutes": 0,
+    "servings": 4,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/1544384070.jpg",
+    "imageAlt": "Golden baked peanut butter and oat cookies stacked on parchment paper",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
+    "ingredients": [
+      {"name": "oats", "displayName": "Rolled oats", "quantity": "1", "unit": "cup", "required": true},
+      {"name": "peanut butter", "displayName": "Peanut butter", "quantity": "1/3", "unit": "cup", "required": true},
+      {"name": "banana", "displayName": "Ripe banana, mashed", "quantity": "1", "unit": "medium", "required": true},
+      {"name": "cinnamon", "displayName": "Ground cinnamon", "quantity": "1/2", "unit": "tsp", "required": false}
+    ],
+    "instructions": [
+      "Mash ripe banana in a bowl and stir in peanut butter and cinnamon until smooth.",
+      "Fold in rolled oats until a thick dough forms.",
+      "Roll into bite-sized rounds and chill 10 minutes or enjoy immediately."
+    ]
+  },
+  {
+    "id": "french-onion-soup",
+    "name": "Caramelized Onion & Melted Cheese Soup",
+    "description": "Deeply sweet slow-browned onions in savory broth topped with toasted cheesy bread.",
+    "mealType": "Lunch",
+    "cuisine": "American",
+    "dietaryTags": ["Vegetarian"],
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 28,
+    "servings": 2,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/xvrrux1511783685.jpg",
+    "imageAlt": "Crock of rich onion soup topped with melted golden cheese toast",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
+    "ingredients": [
+      {"name": "onion", "displayName": "Sweet onions, thinly sliced", "quantity": "3", "unit": "large", "required": true},
+      {"name": "butter", "displayName": "Butter", "quantity": "2", "unit": "tbsp", "required": true},
+      {"name": "broth", "displayName": "Vegetable broth", "quantity": "3", "unit": "cups", "required": true},
+      {"name": "bread", "displayName": "Crusty bread slices", "quantity": "2", "unit": "slices", "required": true},
+      {"name": "cheese", "displayName": "Melting shredded cheese", "quantity": "1/2", "unit": "cup", "required": true},
+      {"name": "thyme", "displayName": "Thyme sprigs", "quantity": "1", "unit": "tsp", "required": false}
+    ],
+    "instructions": [
+      "Cook sliced onions slowly in butter with a pinch of salt for 18 to 20 minutes until rich golden brown.",
+      "Pour in vegetable broth and thyme and simmer 8 minutes.",
+      "Ladle into oven-safe bowls, float toasted cheesy bread on top, and broil 2 minutes until bubbly."
+    ]
+  },
+  {
+    "id": "broccoli-cheddar-soup",
+    "name": "Creamy Broccoli & Cheese Soup",
+    "description": "Velvety pot of tender broccoli florets simmered with onion, broth, milk, and sharp cheddar.",
+    "mealType": "Lunch",
+    "cuisine": "American",
+    "dietaryTags": ["Vegetarian", "Quick Meal"],
+    "prepTimeMinutes": 8,
+    "cookTimeMinutes": 18,
+    "servings": 3,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/tvvxpv1511191952.jpg",
+    "imageAlt": "Creamy bowl of broccoli cheese soup garnished with herbs",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
+    "ingredients": [
+      {"name": "broccoli", "displayName": "Broccoli florets", "quantity": "3", "unit": "cups", "required": true},
+      {"name": "cheddar", "displayName": "Grated cheddar cheese", "quantity": "1", "unit": "cup", "required": true},
+      {"name": "onion", "displayName": "Onion, chopped", "quantity": "1", "unit": "small", "required": true},
+      {"name": "broth", "displayName": "Vegetable broth", "quantity": "2", "unit": "cups", "required": true},
+      {"name": "milk", "displayName": "Milk", "quantity": "1", "unit": "cup", "required": true},
+      {"name": "butter", "displayName": "Butter", "quantity": "1", "unit": "tbsp", "required": true}
+    ],
+    "instructions": [
+      "Soften chopped onion in melted butter for 4 minutes, then add broccoli and vegetable broth.",
+      "Simmer 10 minutes until broccoli is tender; mash lightly or blend half for creaminess.",
+      "Turn heat to low, stir in milk and grated cheddar until smooth and velvety."
+    ]
+  },
+  {
+    "id": "baked-salmon-tomato",
+    "name": "Sheet-Pan Salmon, Fennel & Tomatoes",
+    "description": "Tender oven-roasted salmon fillet baked with juicy tomatoes, shaved fennel, garlic, and lemon.",
+    "mealType": "Dinner",
+    "cuisine": "Mediterranean",
+    "dietaryTags": ["Quick Meal"],
+    "prepTimeMinutes": 8,
+    "cookTimeMinutes": 16,
+    "servings": 2,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/1548772327.jpg",
+    "imageAlt": "Baked salmon fillets roasted alongside cherry tomatoes and herbs",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
+    "ingredients": [
+      {"name": "salmon", "displayName": "Salmon fillets", "quantity": "300", "unit": "g", "required": true},
+      {"name": "tomato", "displayName": "Cherry or diced tomatoes", "quantity": "2", "unit": "medium", "required": true},
+      {"name": "fennel", "displayName": "Sliced fennel or onion", "quantity": "1", "unit": "small", "required": true},
+      {"name": "garlic", "displayName": "Garlic cloves", "quantity": "2", "unit": "cloves", "required": true},
+      {"name": "lemon", "displayName": "Lemon slices", "quantity": "1", "unit": "medium", "required": true},
+      {"name": "olive oil", "displayName": "Olive oil", "quantity": "1", "unit": "tbsp", "required": true}
+    ],
+    "instructions": [
+      "Toss tomatoes, sliced fennel, and garlic in olive oil inside a baking dish.",
+      "Nestle salmon fillets on top with lemon slices and black pepper.",
+      "Bake at 400 F for 14 to 16 minutes until salmon flakes easily."
+    ]
+  },
+  {
+    "id": "avocado-potato-dip",
+    "name": "Crispy Potatoes with Avocado Dip",
+    "description": "Golden roasted baby potatoes served alongside creamy whipped avocado, garlic, lime, and cilantro.",
+    "mealType": "Snack",
+    "cuisine": "American",
+    "dietaryTags": ["Vegetarian", "Vegan"],
+    "prepTimeMinutes": 8,
+    "cookTimeMinutes": 22,
+    "servings": 2,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/flrajf1762341295.jpg",
+    "imageAlt": "Golden baby potatoes arranged beside creamy green avocado lime dip",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
+    "ingredients": [
+      {"name": "potato", "displayName": "Baby potatoes", "quantity": "400", "unit": "g", "required": true},
+      {"name": "avocado", "displayName": "Ripe avocado", "quantity": "1", "unit": "large", "required": true},
+      {"name": "lime", "displayName": "Fresh lime juice", "quantity": "1", "unit": "medium", "required": true},
+      {"name": "garlic", "displayName": "Garlic clove", "quantity": "1", "unit": "clove", "required": true},
+      {"name": "olive oil", "displayName": "Olive oil", "quantity": "2", "unit": "tbsp", "required": true},
+      {"name": "cilantro", "displayName": "Fresh cilantro", "quantity": "2", "unit": "tbsp", "required": false}
+    ],
+    "instructions": [
+      "Toss halved baby potatoes with olive oil and salt; roast at 425 F for 22 minutes until crisp.",
+      "Mash ripe avocado with lime juice, grated garlic, and cilantro until smooth.",
+      "Serve warm crispy potatoes with the chilled avocado dip."
+    ]
+  },
+  {
+    "id": "cajun-fish-tacos",
+    "name": "Zesty Lime & Cabbage Tacos",
+    "description": "Warm tortillas piled with spiced fish or black beans, crisp slaw, tomato, and bright lime.",
+    "mealType": "Dinner",
+    "cuisine": "Mexican",
+    "dietaryTags": ["Quick Meal"],
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 10,
+    "servings": 2,
+    "imageUrl": "https://www.themealdb.com/images/media/meals/uvuyxu1503067369.jpg",
+    "imageAlt": "Warm soft tortillas filled with spiced fish, tomato salsa, and fresh lime",
+    "imageCredit": "TheMealDB (https://www.themealdb.com/)",
+    "ingredients": [
+      {"name": "tortilla", "displayName": "Warm corn tortillas", "quantity": "4", "unit": "small", "required": true},
+      {"name": "tomato", "displayName": "Diced tomato", "quantity": "2", "unit": "medium", "required": true},
+      {"name": "lime", "displayName": "Fresh lime", "quantity": "1", "unit": "medium", "required": true},
+      {"name": "cilantro", "displayName": "Fresh cilantro", "quantity": "2", "unit": "tbsp", "required": true},
+      {"name": "onion", "displayName": "Finely diced onion", "quantity": "1/4", "unit": "cup", "required": true},
+      {"name": "paprika", "displayName": "Smoked paprika", "quantity": "1", "unit": "tsp", "required": false}
+    ],
+    "instructions": [
+      "Toss diced tomato, onion, cilantro, and lime juice into a fresh pico de gallo.",
+      "Warm tortillas in a dry skillet until pliable.",
+      "Fill tortillas with warm spiced protein or beans and spoon fresh tomato lime salsa on top."
     ]
   }
 ]
