@@ -2,14 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="author" content="hrp73">
-  <meta name="description" content="PantryPal helps you discover practical recipes using ingredients already in your kitchen and plan grocery runs for anything missing.">
+  <meta name="theme-color" content="#214C3B">
+  <meta name="description" content="PantryPal helps you discover recipes with ingredients you already have at home and organize missing items into a clean grocery list.">
   <title>PantryPal — Smart Recipe &amp; Grocery Planner</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
@@ -17,62 +18,381 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="/">
-        <img src="/favicon.svg" alt="" width="32" height="32">
-        <span>PantryPal</span>
+      <a class="brand" href="#discover" data-nav="discover" aria-label="PantryPal home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+            <rect width="36" height="36" rx="10" fill="#214C3B"/>
+            <path d="M9.5 19.5c0 4.8 3.8 8.5 8.5 8.5s8.5-3.7 8.5-8.5h-17Z" fill="#F7F5EF"/>
+            <path d="M18 17c0-5.4 3.7-8.8 8-9.7-.7 4.7-3.5 8-8 9.7Z" fill="#DDE6D8"/>
+            <path d="M18 17c-1.3-3.6-4-6-7.4-6.7.6 3.5 3.1 6 7.4 6.7Z" fill="#BF6445"/>
+          </svg>
+        </span>
+        <span class="brand-wordmark">
+          <strong>PantryPal</strong>
+          <small>Smart Recipe &amp; Grocery Planner</small>
+        </span>
       </a>
-      <p class="header-tagline">Smart Recipe &amp; Grocery Planner</p>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <button type="button" class="nav-tab is-active" data-view-target="discover" aria-current="page">
+          <span>Discover</span>
+        </button>
+        <button type="button" class="nav-tab" data-view-target="pantry">
+          <span>My Pantry</span>
+          <span class="nav-count" id="nav-count-pantry">0</span>
+        </button>
+        <button type="button" class="nav-tab" data-view-target="grocery">
+          <span>Grocery List</span>
+          <span class="nav-count" id="nav-count-grocery">0</span>
+        </button>
+        <button type="button" class="nav-tab" data-view-target="favorites">
+          <span>Favorites</span>
+          <span class="nav-count" id="nav-count-favorites">0</span>
+        </button>
+      </nav>
     </div>
   </header>
 
-  <main id="main-content" class="container page-main">
-    <section class="hero-panel">
-      <h1>Good food starts here.</h1>
-      <p>Discover something delicious with what you already have in your kitchen.</p>
-    </section>
-
-    <section class="workbench-card" aria-labelledby="pantry-heading">
-      <div class="workbench-head">
-        <div>
-          <h2 id="pantry-heading">My Ingredients</h2>
-          <p class="muted-copy">Type ingredients separated by commas or pick suggestions below.</p>
+  <main id="main-content" class="container page-main" tabindex="-1">
+    <!-- VIEW 1: DISCOVER -->
+    <section id="view-discover" class="app-view is-active" aria-labelledby="hero-heading">
+      <div class="hero-card">
+        <div class="hero-copy">
+          <p class="eyebrow">Kitchen-first meal planner</p>
+          <h1 id="hero-heading">Good food starts here.</h1>
+          <p class="hero-lead">Discover something delicious with what you already have, then send missing items straight to your grocery list.</p>
+          <div class="hero-meta-row">
+            <span class="hero-stat" id="catalog-count-label">Curated server recipe collection</span>
+            <span class="hero-dot" aria-hidden="true">·</span>
+            <span class="hero-stat">No account needed</span>
+          </div>
         </div>
-        <button type="button" class="btn btn-secondary" id="try-example-btn">Try an example</button>
-      </div>
-
-      <form id="pantry-form" class="pantry-form" novalidate>
-        <label class="sr-only" for="ingredient-input">Add ingredients you have at home</label>
-        <div class="input-row">
-          <input
-            id="ingredient-input"
-            type="text"
-            maxlength="120"
-            autocomplete="off"
-            placeholder="e.g. pasta, tomatoes, garlic, spinach"
+        <div class="hero-media">
+          <img
+            src="https://www.themealdb.com/images/media/meals/rqtxvr1511792990.jpg"
+            alt="Summer vegetable soup garnished with basil, garlic, and olive oil beside toasted bread"
+            loading="eager"
           >
-          <button type="button" class="btn btn-secondary" id="add-ingredient-btn">Add</button>
-          <button type="submit" class="btn btn-primary" id="find-recipes-btn">Find Recipes</button>
         </div>
-      </form>
+      </div>
 
-      <div id="match-error" class="alert-banner" role="alert" hidden></div>
+      <section class="workbench-card" aria-labelledby="pantry-heading">
+        <div class="workbench-head">
+          <div>
+            <h2 id="pantry-heading">My Ingredients</h2>
+            <p class="muted-copy">Add ingredients individually or paste a comma-separated list (up to 50 items).</p>
+          </div>
+          <div class="workbench-actions">
+            <button type="button" class="btn btn-ghost" id="try-example-btn">Try an example</button>
+            <button type="button" class="btn btn-ghost-danger" id="clear-pantry-btn" disabled>Clear pantry</button>
+          </div>
+        </div>
 
-      <div id="pantry-chips" class="chips-wrap" aria-live="polite"></div>
+        <form id="pantry-form" class="pantry-form" novalidate>
+          <label class="sr-only" for="ingredient-input">Add ingredients you have at home</label>
+          <div class="combobox-wrap">
+            <div class="input-row">
+              <div class="input-field-wrap">
+                <input
+                  id="ingredient-input"
+                  type="text"
+                  role="combobox"
+                  aria-autocomplete="list"
+                  aria-expanded="false"
+                  aria-controls="ingredient-listbox"
+                  aria-activedescendant=""
+                  maxlength="120"
+                  autocomplete="off"
+                  placeholder="e.g. pasta, tomatoes, garlic, spinach"
+                >
+                <ul id="ingredient-listbox" class="autocomplete-list" role="listbox" aria-label="Ingredient suggestions" hidden></ul>
+              </div>
+              <button type="button" class="btn btn-secondary" id="add-ingredient-btn">Add</button>
+              <button type="submit" class="btn btn-primary" id="find-recipes-btn">
+                <span class="btn-label">Find Recipes</span>
+              </button>
+            </div>
+          </div>
+        </form>
 
-      <div class="suggestions-wrap">
-        <span class="suggestions-label">Quick add:</span>
-        <div id="ingredient-suggestions" class="suggestions-list"></div>
+        <div id="match-error" class="alert-banner" role="alert" hidden></div>
+
+        <div id="pantry-chips" class="chips-wrap" aria-live="polite"></div>
+
+        <div class="suggestions-wrap">
+          <span class="suggestions-label">Quick add:</span>
+          <div id="ingredient-suggestions" class="suggestions-list"></div>
+        </div>
+      </section>
+
+      <div class="discover-workspace">
+        <section class="results-column" aria-labelledby="results-heading">
+          <div class="results-head">
+            <div>
+              <h2 id="results-heading">Matching Recipes</h2>
+              <p id="match-status" class="muted-copy" role="status" aria-live="polite">
+                Add ingredients above and select Find Recipes to query the server.
+              </p>
+            </div>
+          </div>
+
+          <div id="filter-toolbar" class="filter-toolbar" aria-label="Recipe filters and sorting" hidden>
+            <div class="filter-row">
+              <div class="filter-field filter-search">
+                <label class="sr-only" for="filter-search-input">Search matching recipe names</label>
+                <input id="filter-search-input" type="search" placeholder="Search recipe names..." autocomplete="off">
+              </div>
+
+              <div class="filter-field">
+                <label class="sr-only" for="filter-meal">Meal type</label>
+                <select id="filter-meal">
+                  <option value="all">All meals</option>
+                </select>
+              </div>
+
+              <div class="filter-field">
+                <label class="sr-only" for="filter-cuisine">Cuisine</label>
+                <select id="filter-cuisine">
+                  <option value="all">All cuisines</option>
+                </select>
+              </div>
+
+              <div class="filter-field">
+                <label class="sr-only" for="filter-time">Max time</label>
+                <select id="filter-time">
+                  <option value="all">Any time</option>
+                  <option value="15">15 min or less</option>
+                  <option value="25">25 min or less</option>
+                  <option value="40">40 min or less</option>
+                </select>
+              </div>
+
+              <div class="filter-field">
+                <label class="sr-only" for="sort-recipes">Sort recipes</label>
+                <select id="sort-recipes">
+                  <option value="best-match">Sort: Best match</option>
+                  <option value="quickest">Sort: Quickest meals</option>
+                  <option value="fewest-missing">Sort: Fewest missing</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="filter-toggles-row">
+              <div class="filter-pills">
+                <button type="button" class="toggle-pill" id="toggle-vegetarian" aria-pressed="false">Vegetarian</button>
+                <button type="button" class="toggle-pill" id="toggle-vegan" aria-pressed="false">Vegan</button>
+                <button type="button" class="toggle-pill" id="toggle-exact" aria-pressed="false">Exact matches only</button>
+              </div>
+              <div class="filter-active-meta" id="filter-active-meta" hidden>
+                <span id="filter-active-count"></span>
+                <button type="button" class="btn-link" id="reset-filters-btn">Reset filters</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="recipe-results" class="recipe-grid"></div>
+        </section>
+
+        <aside class="grocery-rail" aria-labelledby="rail-grocery-heading">
+          <div class="rail-card">
+            <div class="rail-head">
+              <div>
+                <h2 id="rail-grocery-heading">Grocery List</h2>
+                <p class="muted-copy" id="rail-grocery-summary">0 items</p>
+              </div>
+              <button type="button" class="btn-link" data-view-target="grocery">Open list</button>
+            </div>
+
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="rail-progress-fill" style="width: 0%"></div>
+            </div>
+
+            <form id="rail-grocery-form" class="rail-add-form" novalidate>
+              <label class="sr-only" for="rail-grocery-input">Add item to grocery list</label>
+              <input id="rail-grocery-input" type="text" maxlength="60" placeholder="Add grocery item...">
+              <button type="submit" class="btn btn-secondary btn-compact" aria-label="Add grocery item">Add</button>
+            </form>
+            <p id="rail-grocery-error" class="inline-error" role="alert" hidden></p>
+
+            <div id="rail-grocery-items" class="rail-items"></div>
+          </div>
+        </aside>
       </div>
     </section>
 
-    <section class="results-section" aria-labelledby="results-heading">
-      <div class="results-head">
-        <h2 id="results-heading">Matching Recipes</h2>
-        <p id="match-status" class="muted-copy" role="status" aria-live="polite"></p>
+    <!-- VIEW 2: MY PANTRY -->
+    <section id="view-pantry" class="app-view" aria-labelledby="pantry-view-heading" hidden>
+      <div class="view-header">
+        <div>
+          <p class="eyebrow">Kitchen inventory</p>
+          <h1 id="pantry-view-heading">My Pantry</h1>
+          <p class="muted-copy">Manage everything you have on hand. Updates stay ready for your next recipe search.</p>
+        </div>
+        <div class="view-header-actions">
+          <button type="button" class="btn btn-primary" id="pantry-find-btn">Find Matching Recipes</button>
+          <button type="button" class="btn btn-ghost-danger" id="pantry-view-clear-btn" disabled>Clear all</button>
+        </div>
       </div>
-      <div id="recipe-results" class="recipe-grid"></div>
+
+      <div class="panel-card">
+        <form id="pantry-view-form" class="pantry-form" novalidate>
+          <label class="field-label" for="pantry-view-input">Add ingredients (comma-separated supported)</label>
+          <div class="input-row">
+            <input id="pantry-view-input" type="text" maxlength="120" autocomplete="off" placeholder="e.g. chickpeas, cumin, onion, tomatoes">
+            <button type="submit" class="btn btn-primary">Add to Pantry</button>
+          </div>
+        </form>
+        <p id="pantry-view-error" class="inline-error" role="alert" hidden></p>
+
+        <div class="pantry-section-block">
+          <div class="section-subhead">
+            <h2>Current Pantry Items</h2>
+            <span class="count-pill" id="pantry-view-count">0 items</span>
+          </div>
+          <div id="pantry-view-list" class="chips-wrap"></div>
+        </div>
+
+        <div class="pantry-section-block">
+          <h2>Browse Common Staples</h2>
+          <div id="pantry-staple-groups" class="staple-groups"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: GROCERY LIST -->
+    <section id="view-grocery" class="app-view" aria-labelledby="grocery-view-heading" hidden>
+      <div class="view-header">
+        <div>
+          <p class="eyebrow">Market checklist</p>
+          <h1 id="grocery-view-heading">Grocery List</h1>
+          <p class="muted-copy" id="grocery-progress-text">0 of 0 items purchased</p>
+        </div>
+        <div class="view-header-actions">
+          <button type="button" class="btn btn-secondary" id="clear-purchased-btn" disabled>Clear purchased</button>
+          <button type="button" class="btn btn-ghost-danger" id="clear-grocery-btn" disabled>Clear all</button>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="progress-track progress-track-lg" aria-hidden="true">
+          <div class="progress-fill" id="grocery-progress-fill" style="width: 0%"></div>
+        </div>
+
+        <form id="grocery-add-form" class="pantry-form" novalidate>
+          <label class="field-label" for="grocery-add-input">Add an item manually</label>
+          <div class="input-row">
+            <input id="grocery-add-input" type="text" maxlength="80" autocomplete="off" placeholder="e.g. olive oil, parmesan, cilantro">
+            <button type="submit" class="btn btn-primary">Add Item</button>
+          </div>
+        </form>
+        <p id="grocery-add-error" class="inline-error" role="alert" hidden></p>
+
+        <div id="grocery-categories-container" class="grocery-groups"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: FAVORITES -->
+    <section id="view-favorites" class="app-view" aria-labelledby="favorites-view-heading" hidden>
+      <div class="view-header">
+        <div>
+          <p class="eyebrow">Saved cookbook</p>
+          <h1 id="favorites-view-heading">Favorite Recipes</h1>
+          <p class="muted-copy" id="favorites-subtitle">Recipes you save stay accessible here even as your pantry changes.</p>
+        </div>
+        <div class="view-header-actions">
+          <button type="button" class="btn btn-secondary" data-view-target="discover">Back to Discover</button>
+        </div>
+      </div>
+
+      <div id="favorites-grid" class="recipe-grid"></div>
     </section>
   </main>
+
+  <!-- MOBILE BOTTOM NAVIGATION -->
+  <nav class="mobile-tab-bar" aria-label="Mobile navigation">
+    <button type="button" class="mobile-tab is-active" data-view-target="discover" aria-current="page">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="m20 20-3.5-3.5"/>
+      </svg>
+      <span>Discover</span>
+    </button>
+    <button type="button" class="mobile-tab" data-view-target="pantry">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 7h16M5 7v11a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7"/>
+        <path d="M9 11h6"/>
+      </svg>
+      <span>Pantry</span>
+      <span class="tab-badge" id="mobile-count-pantry" hidden>0</span>
+    </button>
+    <button type="button" class="mobile-tab" data-view-target="grocery">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>
+      </svg>
+      <span>Grocery</span>
+      <span class="tab-badge" id="mobile-count-grocery" hidden>0</span>
+    </button>
+    <button type="button" class="mobile-tab" data-view-target="favorites">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 20.5s-7-4.5-9-8.8A5.2 5.2 0 0 1 12 6.5a5.2 5.2 0 0 1 9 5.2c-2 4.3-9 8.8-9 8.8Z"/>
+      </svg>
+      <span>Favorites</span>
+      <span class="tab-badge" id="mobile-count-favorites" hidden>0</span>
+    </button>
+  </nav>
+
+  <!-- RECIPE DETAILS DIALOG / MOBILE SHEET -->
+  <div id="recipe-modal-backdrop" class="modal-backdrop" hidden>
+    <div
+      id="recipe-dialog"
+      class="recipe-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="detail-title"
+      tabindex="-1"
+    >
+      <div class="sheet-grabber" aria-hidden="true"></div>
+      <div class="modal-topbar">
+        <span class="modal-kicker" id="detail-kicker">Recipe details</span>
+        <button type="button" class="icon-close-btn" id="detail-close-btn" aria-label="Close recipe details">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div id="detail-body" class="modal-scroll-body"></div>
+    </div>
+  </div>
+
+  <!-- CONFIRMATION DIALOG -->
+  <div id="confirm-modal-backdrop" class="modal-backdrop" hidden>
+    <div
+      id="confirm-dialog"
+      class="confirm-modal"
+      role="alertdialog"
+      aria-modal="true"
+      aria-labelledby="confirm-title"
+      aria-describedby="confirm-message"
+      tabindex="-1"
+    >
+      <h2 id="confirm-title">Confirm action</h2>
+      <p id="confirm-message" class="muted-copy"></p>
+      <div class="confirm-actions">
+        <button type="button" class="btn btn-secondary" id="confirm-cancel-btn">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirm-accept-btn">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST LIVE REGION -->
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>PantryPal — Smart Recipe &amp; Grocery Planner</span>
+      <span>Built by hrp73 · Server-backed recipe matching &amp; local browser storage</span>
+    </div>
+  </footer>
 
   <script type="module" src="/js/app.js"></script>
 </body>
