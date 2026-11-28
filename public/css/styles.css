@@ -641,8 +641,8 @@ a:focus-visible {
 }
 
 .chip-remove {
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   flex-shrink: 0;
   border: 0;
   border-radius: 50%;
@@ -679,7 +679,7 @@ a:focus-visible {
 }
 
 .suggestion-btn {
-  min-height: 36px;
+  min-height: 40px;
   padding: 6px 12px;
   border-radius: 999px;
   border: 1px solid var(--border-subtle);
@@ -770,7 +770,7 @@ a:focus-visible {
 }
 
 .toggle-pill {
-  min-height: 36px;
+  min-height: 40px;
   padding: 6px 13px;
   border-radius: 999px;
   border: 1px solid var(--border-strong);
@@ -888,8 +888,8 @@ a:focus-visible {
   position: absolute;
   top: 10px;
   right: 10px;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   border: 1px solid rgba(32, 38, 32, 0.12);
   background: rgba(255, 255, 255, 0.94);
@@ -1205,8 +1205,8 @@ a:focus-visible {
 }
 
 .icon-delete-btn {
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   flex-shrink: 0;
   border: 0;
   border-radius: 8px;
@@ -1324,8 +1324,8 @@ a:focus-visible {
 }
 
 .icon-close-btn {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border: 1px solid var(--border-subtle);
   border-radius: 50%;
   background: #FFFFFF;
@@ -1512,12 +1512,15 @@ a:focus-visible {
 /* Toast Notification */
 .toast-region {
   position: fixed;
-  right: 20px;
+  left: 50%;
   bottom: 24px;
+  transform: translateX(-50%);
   z-index: 600;
   display: grid;
   gap: 8px;
-  max-width: min(360px, calc(100vw - 32px));
+  width: max-content;
+  max-width: min(400px, calc(100vw - 32px));
+  pointer-events: none;
 }
 
 .toast {
@@ -1716,11 +1719,23 @@ a:focus-visible {
     padding: 16px 16px calc(24px + env(safe-area-inset-bottom));
   }
 
+  .suggestion-btn,
+  .toggle-pill {
+    min-height: 44px;
+  }
+
+  .icon-delete-btn {
+    width: 44px;
+    height: 44px;
+  }
+
   .toast-region {
     bottom: calc(82px + env(safe-area-inset-bottom));
     right: 16px;
     left: 16px;
+    width: auto;
     max-width: none;
+    transform: none;
   }
 }
 

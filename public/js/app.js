@@ -165,14 +165,24 @@ function categorizeIngredientName(raw) {
   return state.categories[canonical] || 'Other';
 }
 
+let activeToastTimer = null;
+
 function showToast(message) {
+  if (activeToastTimer) {
+    clearTimeout(activeToastTimer);
+    activeToastTimer = null;
+  }
+  els.toastRegion.textContent = '';
+
   const toast = document.createElement('div');
   toast.className = 'toast';
   toast.textContent = message;
   els.toastRegion.appendChild(toast);
-  setTimeout(() => {
+
+  activeToastTimer = setTimeout(() => {
     toast.remove();
-  }, 3200);
+    activeToastTimer = null;
+  }, 3000);
 }
 
 function clearMatchError() {
@@ -373,15 +383,16 @@ function updateAutocomplete(queryText) {
     }
   }
 
+  const seenTerms = new Set();
   const seenCanonical = new Set();
   const ranked = [];
   for (const term of [...startsWith, ...contains]) {
+    if (seenTerms.has(term)) continue;
     const canonical = normalizeIngredientName(term);
-    const key = term === canonical ? canonical : `${term}->${canonical}`;
-    if (!seenCanonical.has(canonical) || term.startsWith(activeFragment)) {
-      seenCanonical.add(key);
-      ranked.push(term);
-    }
+    if (seenCanonical.has(canonical)) continue;
+    seenTerms.add(term);
+    seenCanonical.add(canonical);
+    ranked.push(term);
     if (ranked.length >= 7) break;
   }
 
