@@ -17,8 +17,8 @@ PantryPal helps college students, families, and everyday home cooks answer one p
   - Type single or comma-separated ingredients, pick quick staples, click **Try an example** (cycles non-repeating curated culinary mixes across clicks), or use autocomplete (`#ingredient-listbox`).
   - Set optional **Must Include** and **Must Exclude** rules (`ingredients`, dishes, or broad culinary groups such as `dairy`, `nuts`, `gluten`, `chicken`, `seafood`) with duplicate/conflict checking and `localStorage` persistence.
   - Filter instantly for **Top-9 Allergen-Free** (`32` verified recipes), **Dairy-Free**, **Gluten-Free**, **Nut-Free**, **Egg-Free**, and **Soy-Free** options, alongside **Vegetarian**, **Vegan**, and **Exact matches only**.
-- **Interactive Serving Scaler ("Feed" Controls):**
-  - Set target headcount globally (`Feed: Recipe default` or `1–12` people) or per recipe inside the recipe dialog (`-` / `+` stepper up to `16` servings), dynamically scaling quantities with readable cooking fractions (`public/js/servings.js`) and carrying scaled amounts to the Grocery List.
+- **Interactive Serving Scaler ("Person/Servings Count"):**
+  - Set target headcount right inside the search bar (`Person/Servings Count`: `Recipe default` or `1–12` people) or per recipe inside the recipe dialog (`-` / `+` stepper up to `16` servings), dynamically scaling quantities with readable cooking fractions (`public/js/servings.js`) and carrying scaled amounts to the Grocery List.
 - **Categorized Grocery List Generator:**
   - One-click **+ Add Missing** (or **+ Add Ingredients** when browsing directly) merges items into the persistent grocery list without duplicates, grouping items into *Produce*, *Dairy and eggs*, *Grains and bakery*, *Proteins*, *Pantry*, and *Other*.
   - Supports manual item entry with duplicate/blank validation, purchase checkoff progress tracking, **Clear purchased**, and confirmation-guarded **Clear list**.

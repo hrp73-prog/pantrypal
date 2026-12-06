@@ -136,13 +136,30 @@
           </div>
         </form>
 
-        <div class="suggestions-wrap">
-          <span class="suggestions-label">Explore:</span>
-          <div class="suggestions-list">
-            <button type="button" class="suggestion-btn" id="quick-allergen-free-btn">Top-9 Allergen-Free</button>
-            <button type="button" class="suggestion-btn quick-dish-btn" data-recipe-query="Paneer Tikka Masala">Paneer Tikka Masala</button>
-            <button type="button" class="suggestion-btn quick-dish-btn" data-recipe-query="Pad Thai">Pad Thai</button>
-            <button type="button" class="suggestion-btn quick-dish-btn" data-recipe-query="Margherita">Margherita Pizza</button>
+        <div class="lookup-footer">
+          <div class="suggestions-wrap">
+            <span class="suggestions-label">Explore:</span>
+            <div class="suggestions-list">
+              <button type="button" class="suggestion-btn" id="quick-allergen-free-btn">Top-9 Allergen-Free</button>
+              <button type="button" class="suggestion-btn quick-dish-btn" data-recipe-query="Paneer Tikka Masala">Paneer Tikka Masala</button>
+              <button type="button" class="suggestion-btn quick-dish-btn" data-recipe-query="Pad Thai">Pad Thai</button>
+              <button type="button" class="suggestion-btn quick-dish-btn" data-recipe-query="Margherita">Margherita Pizza</button>
+            </div>
+          </div>
+
+          <div class="servings-control">
+            <label for="target-servings-select">Person/Servings Count:</label>
+            <select id="target-servings-select" aria-label="Person/Servings Count">
+              <option value="default">Recipe default</option>
+              <option value="1">1 person</option>
+              <option value="2">2 people</option>
+              <option value="3">3 people</option>
+              <option value="4">4 people</option>
+              <option value="6">6 people</option>
+              <option value="8">8 people</option>
+              <option value="10">10 people</option>
+              <option value="12">12 people</option>
+            </select>
           </div>
         </div>
       </section>
@@ -261,20 +278,6 @@
               <p id="match-status" class="muted-copy" role="status" aria-live="polite">
                 Add ingredients above and select Find Recipes, or search recipes directly by name.
               </p>
-            </div>
-            <div class="servings-control">
-              <label for="target-servings-select">Feed:</label>
-              <select id="target-servings-select" aria-label="Number of people to cook for">
-                <option value="default">Recipe default</option>
-                <option value="1">1 person</option>
-                <option value="2">2 people</option>
-                <option value="3">3 people</option>
-                <option value="4">4 people</option>
-                <option value="6">6 people</option>
-                <option value="8">8 people</option>
-                <option value="10">10 people</option>
-                <option value="12">12 people</option>
-              </select>
             </div>
           </div>
 
