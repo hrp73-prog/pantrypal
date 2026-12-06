@@ -4,7 +4,7 @@
 **Developer Identity:** `hrp73`  
 **Production URL:** <https://pantrypal-hrp73.vercel.app/>  
 **GitHub Repository:** <https://github.com/hrp73-prog/pantrypal>  
-**Latest App Commit Verified Before Docs Push:** `19ad5bd82972c5cc8cd4c7cc47513455ce2ffb4d` (`dpl_5qnBGErGXw7zi8XVgJCBPdx9ZmRs` READY)  
+**Latest App Commit Verified Before Docs Push:** `e096e0848885a5e1abcf8acd48f30bc0dcdf56eb` (`dpl_7XQYv5RMAPDxkvHhXHAme4cjLopK` READY)  
 **Execution Date:** `2026-12-06`
 
 ---
@@ -20,7 +20,7 @@ Executed via Node's built-in test runner (`node --test tests/*.test.js`):
 | Test Suite File | Cases Covered | Latest Run Result |
 |---|---|---|
 | `tests/api.test.js` | `/api/health`, `/api/recipes/match` valid & invalid (empty/malformed/oversize/non-JSON -> `400`/`413`/`415`), `/api/recipes/:id` (`200`/`404`), `/api/ingredients` | Pass (`5 / 5`) |
-| `tests/features.test.js` | `GET /api/recipes` search/allergen/rule filters, `recipeSummaries`/`allergens` catalog metadata, `POST /api/recipes/match` rule enforcement & bad allergen rejection, food-group matching, extended `storage.js` round-trip | Pass (`5 / 5`) |
+| `tests/features.test.js` | `GET /api/recipes` search/allergen/rule filters, `recipeSummaries`/`allergens` catalog metadata, `POST /api/recipes/match` rule enforcement & bad allergen rejection, food-group matching, extended `storage.js` round-trip (incl. `theme`) | Pass (`5 / 5`) |
 | `tests/matching.test.js` | Whitespace/casing/alias/duplicate normalization, optional ingredient scoring exclusion, zero-overlap empty result, deterministic sort ranking | Pass (`4 / 4`) |
 | `tests/recipes.test.js` | `90–150` unique recipes (`117`), `5+` non-abbreviated cooking steps per recipe, Top-9 `allergens` consistency (`32` allergen-free), Paneer Tikka Masala presence, HTTPS `imageUrl` uniqueness, category coverage | Pass (`1 / 1`) |
 | `tests/servings.test.js` | Integer/decimal/mixed-fraction/range quantity parsing and fraction-friendly cooking serving scaling (`scaleQuantityText`) | Pass (`2 / 2`) |
@@ -72,6 +72,7 @@ All live browser and HTTP checks below were executed directly against the unauth
 | **T39** | Varied Random `"Try an example"` Mixes | Click `#try-example-btn` twice consecutively | Each click selects a different curated pantry mix instead of repeating the same items | First click loaded Street Taco Fiesta (`chicken`, `black bean`, `avocado`, `lime`, `onion`, `cilantro`); second click loaded Cozy Lentil & Tomato Stew (`lentil`, `tomato`, `carrot`, `onion`, `garlic`, `cumin`) | **PASS** |
 | **T40** | Global & Per-Recipe Servings Scaler + Grocery Sync | Set `#target-servings-select` to `6 people`; open `Paneer Tikka Masala` modal and increment servings `4 -> 6 -> 8`; click **Add Missing** | Card metadata and modal ingredient quantities scale proportionally and carry over to Grocery List | Paneer scaled `300 g` (`4 servings`) -> `450 g` (`6 servings`) -> `600 g` (`8 servings`); Grocery List recorded `"Paneer cheese, cubed (450 g)"` across reloads | **PASS** |
 | **T41** | Complete Non-Abbreviated Recipe Steps & Mobile Upgrade Layout (`375x812`) | Open `Paneer Tikka Masala` detail dialog and count steps; reload & resize to `375x812` | Every catalog dish contains full `5–7` instructions; phone layout keeps zero overflow | Verified `7` full cooking steps on `Paneer Tikka Masala`, `0` console errors, `0` failed requests, persisted state on reload, clean vertical stacking at `375px` width | **PASS** |
+| **T42** | Dark Mode & Top-Right Toggle Across Viewports | Toggle `#theme-toggle-btn` on desktop (`1440x900`), tablet (`768x1024`), and mobile (`375x812`), test cards + modal + reload persistence | Top-right button toggles `light`/`dark`, stays single-row on desktop/tablet (`<=768`), stays visible top-right on phone (`375`), and persists across reload | Verified `data-theme="dark"` & `aria-pressed="true"` persisted across reload, `0` console/page/HTTP errors, single-row `768px` header (`y=13, h=42`), clean mobile `44px` top-right toggle (`375px`), and dark cards/modal/rail | **PASS** |
 
 ---
 

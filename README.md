@@ -24,8 +24,10 @@ PantryPal helps college students, families, and everyday home cooks answer one p
   - Supports manual item entry with duplicate/blank validation, purchase checkoff progress tracking, **Clear purchased**, and confirmation-guarded **Clear list**.
 - **Complete Recipe Details Dialog & Responsive Mobile Sheet:**
   - Every recipe includes accurate **`5–7` step** non-abbreviated cooking instructions, allergen summaries, scaled ingredient breakdowns, focus trapping, `Escape` dismissal, and checkable steps.
+- **Dark Mode & Top-Right Theme Toggle:**
+  - Toggle between warm editorial **Light** and charcoal-forest **Dark** themes from the persistent top-right header control (`#theme-toggle-btn`), backed by system preference detection (`prefers-color-scheme`), pre-paint initialization (`public/js/theme-init.js`), and `localStorage` persistence.
 - **Browser Storage Persistence (`localStorage`):**
-  - Saves pantry ingredients, Must Include / Must Exclude rules, allergen exclusions, serving count, grocery checklist, favorite recipe IDs, filters, and step checkoffs under versioned key `pantrypal:v1` (`public/js/storage.js`) with corruption and quota recovery.
+  - Saves theme preference, pantry ingredients, Must Include / Must Exclude rules, allergen exclusions, serving count, grocery checklist, favorite recipe IDs, filters, and step checkoffs under versioned key `pantrypal:v1` (`public/js/storage.js`) with corruption and quota recovery.
 
 ---
 
@@ -68,6 +70,7 @@ pantrypal/
 │       ├── app.js                   # UI state management, autocomplete, rules, mixes, servings, views
 │       ├── servings.js              # Quantity parser & fraction-aware cooking scaler (1-16 servings)
 │       ├── storage.js               # Resilient localStorage persistence & schema sanitization
+│       ├── theme-init.js            # Zero-flash pre-paint Light/Dark theme loader
 │       └── ui.js                    # Safe DOM builders & inline SVG icon components
 └── tests/                           # Automated unit and HTTP API integration tests (node:test)
 ```
@@ -188,6 +191,6 @@ Example Response (`200 OK`):
 ## Documentation & Credits
 
 - [`AGENTS.md`](AGENTS.md) — Proposal scope, architecture rules, and engineering guidelines
-- [`TESTING.md`](TESTING.md) — Automated and live production test log (`T01–T41`)
+- [`TESTING.md`](TESTING.md) — Automated and live production test log (`T01–T42`)
 - [`REFERENCES.md`](REFERENCES.md) — Libraries, typography, photography attribution, and technical documentation
 - **Author:** `hrp73`
