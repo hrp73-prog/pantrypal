@@ -78,6 +78,53 @@
         </div>
       </div>
 
+      <section class="workbench-card recipe-lookup-card" aria-labelledby="recipe-lookup-heading">
+        <div class="workbench-head">
+          <div>
+            <h2 id="recipe-lookup-heading">Find a Specific Recipe</h2>
+            <p class="muted-copy">Search our catalog directly by dish name (e.g. Paneer Tikka Masala) or filter allergen-free meals.</p>
+          </div>
+          <div class="workbench-actions">
+            <button type="button" class="btn btn-secondary" id="browse-all-btn">Browse All</button>
+            <button type="button" class="btn btn-ghost" id="clear-recipe-search-btn" hidden>Reset Lookup</button>
+          </div>
+        </div>
+
+        <form id="recipe-lookup-form" class="pantry-form" novalidate>
+          <label class="sr-only" for="recipe-search-input">Search recipes by name</label>
+          <div class="combobox-wrap">
+            <div class="input-row">
+              <div class="input-field-wrap">
+                <input
+                  id="recipe-search-input"
+                  type="search"
+                  role="combobox"
+                  aria-autocomplete="list"
+                  aria-expanded="false"
+                  aria-controls="recipe-listbox"
+                  aria-activedescendant=""
+                  maxlength="80"
+                  autocomplete="off"
+                  placeholder="Type a recipe name (e.g. Paneer Tikka Masala, Pad Thai, Gumbo)..."
+                >
+                <ul id="recipe-listbox" class="autocomplete-list" role="listbox" aria-label="Recipe name suggestions" hidden></ul>
+              </div>
+              <button type="submit" class="btn btn-primary" id="recipe-search-btn">Search Recipe</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="suggestions-wrap">
+          <span class="suggestions-label">Explore:</span>
+          <div class="suggestions-list">
+            <button type="button" class="suggestion-btn" id="quick-allergen-free-btn">Top-9 Allergen-Free</button>
+            <button type="button" class="suggestion-btn quick-dish-btn" data-recipe-query="Paneer Tikka Masala">Paneer Tikka Masala</button>
+            <button type="button" class="suggestion-btn quick-dish-btn" data-recipe-query="Pad Thai">Pad Thai</button>
+            <button type="button" class="suggestion-btn quick-dish-btn" data-recipe-query="Margherita">Margherita Pizza</button>
+          </div>
+        </div>
+      </section>
+
       <section class="workbench-card" aria-labelledby="pantry-heading">
         <div class="workbench-head">
           <div>
@@ -125,6 +172,63 @@
           <span class="suggestions-label">Quick add:</span>
           <div id="ingredient-suggestions" class="suggestions-list"></div>
         </div>
+
+        <div class="rules-section">
+          <div class="rules-header">
+            <span class="suggestions-label">Meal Rules (optional)</span>
+            <span class="muted-copy rules-hint">Require or exclude ingredients &amp; food groups (e.g. dairy, nuts, gluten, chicken).</span>
+          </div>
+
+          <div class="rules-grid">
+            <div class="rule-column">
+              <label class="field-label rule-label-include" for="must-include-input">Must Include</label>
+              <div class="input-row">
+                <div class="input-field-wrap">
+                  <input
+                    id="must-include-input"
+                    type="text"
+                    role="combobox"
+                    aria-autocomplete="list"
+                    aria-expanded="false"
+                    aria-controls="must-include-listbox"
+                    aria-activedescendant=""
+                    maxlength="60"
+                    autocomplete="off"
+                    placeholder="e.g. garlic, chicken, paneer"
+                  >
+                  <ul id="must-include-listbox" class="autocomplete-list" role="listbox" aria-label="Must include suggestions" hidden></ul>
+                </div>
+                <button type="button" class="btn btn-secondary" id="add-include-btn">Include</button>
+              </div>
+              <div id="must-include-chips" class="chips-wrap" aria-live="polite"></div>
+            </div>
+
+            <div class="rule-column">
+              <label class="field-label rule-label-exclude" for="must-exclude-input">Must Exclude</label>
+              <div class="input-row">
+                <div class="input-field-wrap">
+                  <input
+                    id="must-exclude-input"
+                    type="text"
+                    role="combobox"
+                    aria-autocomplete="list"
+                    aria-expanded="false"
+                    aria-controls="must-exclude-listbox"
+                    aria-activedescendant=""
+                    maxlength="60"
+                    autocomplete="off"
+                    placeholder="e.g. dairy, peanuts, gluten, cilantro"
+                  >
+                  <ul id="must-exclude-listbox" class="autocomplete-list" role="listbox" aria-label="Must exclude suggestions" hidden></ul>
+                </div>
+                <button type="button" class="btn btn-secondary" id="add-exclude-btn">Exclude</button>
+              </div>
+              <div id="must-exclude-chips" class="chips-wrap" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <p id="rules-error" class="inline-error" role="alert" hidden></p>
+        </div>
       </section>
 
       <div class="discover-workspace">
@@ -133,8 +237,22 @@
             <div>
               <h2 id="results-heading">Matching Recipes</h2>
               <p id="match-status" class="muted-copy" role="status" aria-live="polite">
-                Add ingredients above and select Find Recipes to query the server.
+                Add ingredients above and select Find Recipes, or search recipes directly by name.
               </p>
+            </div>
+            <div class="servings-control">
+              <label for="target-servings-select">Feed:</label>
+              <select id="target-servings-select" aria-label="Number of people to cook for">
+                <option value="default">Recipe default</option>
+                <option value="1">1 person</option>
+                <option value="2">2 people</option>
+                <option value="3">3 people</option>
+                <option value="4">4 people</option>
+                <option value="6">6 people</option>
+                <option value="8">8 people</option>
+                <option value="10">10 people</option>
+                <option value="12">12 people</option>
+              </select>
             </div>
           </div>
 
@@ -184,6 +302,12 @@
                 <button type="button" class="toggle-pill" id="toggle-vegetarian" aria-pressed="false">Vegetarian</button>
                 <button type="button" class="toggle-pill" id="toggle-vegan" aria-pressed="false">Vegan</button>
                 <button type="button" class="toggle-pill" id="toggle-exact" aria-pressed="false">Exact matches only</button>
+                <button type="button" class="toggle-pill" id="toggle-allergen-free" aria-pressed="false">Allergen-Free (Top 9)</button>
+                <button type="button" class="toggle-pill" id="toggle-dairy-free" data-allergen="dairy" aria-pressed="false">Dairy-Free</button>
+                <button type="button" class="toggle-pill" id="toggle-gluten-free" data-allergen="gluten" aria-pressed="false">Gluten-Free</button>
+                <button type="button" class="toggle-pill" id="toggle-nut-free" data-allergen="peanuts,tree-nuts" aria-pressed="false">Nut-Free</button>
+                <button type="button" class="toggle-pill" id="toggle-egg-free" data-allergen="eggs" aria-pressed="false">Egg-Free</button>
+                <button type="button" class="toggle-pill" id="toggle-soy-free" data-allergen="soy" aria-pressed="false">Soy-Free</button>
               </div>
               <div class="filter-active-meta" id="filter-active-meta" hidden>
                 <span id="filter-active-count"></span>

@@ -660,6 +660,73 @@ a:focus-visible {
   background: rgba(22, 56, 43, 0.22);
 }
 
+.chip-include {
+  background: var(--exact-bg);
+  color: var(--exact-fg);
+  border: 1px solid #C7D7C2;
+}
+
+.chip-exclude {
+  background: var(--error-bg);
+  color: var(--error-fg);
+  border: 1px solid var(--error-border);
+}
+
+.chip-exclude .chip-remove {
+  background: rgba(163, 40, 29, 0.14);
+  color: var(--error-fg);
+}
+
+.chip-exclude .chip-remove:hover {
+  background: rgba(163, 40, 29, 0.24);
+}
+
+.recipe-lookup-card {
+  gap: 14px;
+}
+
+.rules-section {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 16px;
+  display: grid;
+  gap: 12px;
+}
+
+.rules-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.rules-hint {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.rules-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.rule-column {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  min-width: 0;
+}
+
+.rule-label-include {
+  color: var(--exact-fg);
+  margin-bottom: 0;
+}
+
+.rule-label-exclude {
+  color: var(--error-fg);
+  margin-bottom: 0;
+}
+
 .suggestions-wrap {
   display: flex;
   flex-wrap: wrap;
@@ -721,8 +788,30 @@ a:focus-visible {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  align-items: baseline;
-  gap: 10px;
+  align-items: center;
+  gap: 12px;
+}
+
+.servings-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.servings-control label {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.servings-control select {
+  width: auto;
+  min-width: 155px;
+  min-height: 40px;
+  padding: 6px 12px;
+  font-size: 0.9rem;
 }
 
 /* Filters Toolbar */
@@ -917,6 +1006,20 @@ a:focus-visible {
 
 .fav-btn.is-popping {
   animation: heart-pop 240ms var(--ease-standard);
+}
+
+.allergen-free-flag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(22, 56, 43, 0.92);
+  color: #FFFFFF;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
 }
 
 @keyframes heart-pop {
@@ -1404,6 +1507,77 @@ a:focus-visible {
   gap: 10px;
 }
 
+.detail-servings-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+.detail-servings-copy {
+  display: grid;
+  gap: 2px;
+}
+
+.detail-servings-copy strong {
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.detail-servings-copy span {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.servings-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stepper-btn {
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: #FFFFFF;
+  color: var(--text-primary);
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-grid;
+  place-items: center;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.stepper-btn:hover:not(:disabled) {
+  background: var(--bg-sage-soft);
+  border-color: var(--brand-primary);
+}
+
+.stepper-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.stepper-value {
+  min-width: 78px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.detail-ingredient-row.is-neutral {
+  background: #FFFFFF;
+  border-color: var(--border-subtle);
+}
+
 .detail-section h3 {
   margin: 0 0 10px;
   font-family: "Fraunces", Georgia, serif;
@@ -1649,6 +1823,24 @@ a:focus-visible {
 
   .filter-row {
     grid-template-columns: 1fr;
+  }
+
+  .rules-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .results-head {
+    align-items: stretch;
+  }
+
+  .servings-control {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .servings-control select {
+    flex: 1;
+    min-height: 44px;
   }
 
   .card-actions {
