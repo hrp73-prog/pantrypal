@@ -1,27 +1,40 @@
 'use strict';
 
 const express = require('express');
-const fs = require('fs');
 const path = require('path');
 
 const {
+  ALLERGEN_LABELS,
   CATEGORY_BY_INGREDIENT,
   DEFAULT_SUGGESTIONS,
   INGREDIENT_ALIASES,
   extractIngredientVocabulary,
+  getRecipeAllergens,
   normalizeIngredient,
 } = require('./lib/ingredients');
-const { formatRecipeDetail, matchRecipes } = require('./lib/matching');
-const { MAX_BODY_BYTES, validateMatchRequest } = require('./lib/validation');
+const { browseRecipes, formatRecipeDetail, matchRecipes } = require('./lib/matching');
+const { loadAllRecipes } = require('./lib/recipes-loader');
+const { MAX_BODY_BYTES, parseCommaQueryList, validateMatchRequest } = require('./lib/validation');
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 const PUBLIC_DIR = path.join(__dirname, 'public');
-const RECIPES_PATH = path.join(__dirname, 'data', 'recipes.json');
 
-const recipes = JSON.parse(fs.readFileSync(RECIPES_PATH, 'utf8'));
+const recipes = loadAllRecipes(path.join(__dirname, 'data'));
 const recipesById = new Map(recipes.map((recipe) => [recipe.id, recipe]));
 const ingredientVocabulary = extractIngredientVocabulary(recipes);
+const recipeSummaries = recipes
+  .map((recipe) => ({
+    id: recipe.id,
+    name: recipe.name,
+    cuisine: recipe.cuisine,
+    mealType: recipe.mealType,
+    totalTimeMinutes: (recipe.prepTimeMinutes || 0) + (recipe.cookTimeMinutes || 0),
+    servings: recipe.servings,
+    dietaryTags: Array.isArray(recipe.dietaryTags) ? recipe.dietaryTags : [],
+    allergens: getRecipeAllergens(recipe),
+  }))
+  .sort((a, b) => a.name.localeCompare(b.name));
 
 app.disable('x-powered-by');
 
@@ -52,7 +65,31 @@ app.get('/api/ingredients', (req, res) => {
     vocabulary: ingredientVocabulary,
     aliases: INGREDIENT_ALIASES,
     categories: CATEGORY_BY_INGREDIENT,
+    allergens: ALLERGEN_LABELS,
+    recipeSummaries,
   });
+});
+
+app.get('/api/recipes', (req, res) => {
+  const q = typeof req.query.q === 'string' ? req.query.q.slice(0, 80) : '';
+  const pantryIngredients = parseCommaQueryList(req.query.ingredients).map((item) =>
+    normalizeIngredient(item)
+  );
+  const mustInclude = parseCommaQueryList(req.query.mustInclude);
+  const mustExclude = parseCommaQueryList(req.query.mustExclude);
+  const excludeAllergens = parseCommaQueryList(req.query.excludeAllergens, 15).map((item) =>
+    item.toLowerCase()
+  );
+
+  const catalog = browseRecipes(recipes, {
+    q,
+    pantryIngredients,
+    mustInclude,
+    mustExclude,
+    excludeAllergens,
+  });
+
+  return res.status(200).json(catalog);
 });
 
 app.get('/api/recipes/:id', (req, res) => {
@@ -66,15 +103,9 @@ app.get('/api/recipes/:id', (req, res) => {
     });
   }
 
-  let rawPantry = [];
-  if (typeof req.query.ingredients === 'string' && req.query.ingredients.trim().length > 0) {
-    rawPantry = req.query.ingredients
-      .split(',')
-      .map((item) => item.trim())
-      .filter(Boolean)
-      .slice(0, 50)
-      .map((item) => normalizeIngredient(item));
-  }
+  const rawPantry = parseCommaQueryList(req.query.ingredients).map((item) =>
+    normalizeIngredient(item)
+  );
 
   return res.status(200).json({
     recipe: formatRecipeDetail(recipe, rawPantry),
@@ -107,7 +138,11 @@ app.post(
       });
     }
 
-    const result = matchRecipes(validation.ingredients, recipes);
+    const result = matchRecipes(validation.ingredients, recipes, {
+      mustInclude: validation.mustInclude,
+      mustExclude: validation.mustExclude,
+      excludeAllergens: validation.excludeAllergens,
+    });
     return res.status(200).json(result);
   }
 );
