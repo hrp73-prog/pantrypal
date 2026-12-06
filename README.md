@@ -11,19 +11,21 @@ PantryPal helps college students, families, and everyday home cooks answer one p
 
 ## Key Features
 
-- **Ingredient Input & Canonical Matching (`POST /api/recipes/match`):**
-  - Type single or comma-separated ingredients, pick quick staples, or use keyboard-accessible autocomplete (`#ingredient-listbox`).
-  - Automatic lowercase/whitespace normalization, alias resolution (e.g., `tomatoes` / `roma tomato` -> `tomato`, `garbanzo beans` -> `chickpea`, `scallions` -> `green onion`), and duplicate removal.
-  - Ranked server results showing match percentage rings, exact matches (`100% — You have everything`), partial matches, and missing required ingredients (optional garnishes never penalize match scores).
+- **Direct Recipe Search & Name Autocomplete (`GET /api/recipes`):**
+  - Search directly by dish name (e.g., *Paneer Tikka Masala*, *Pad Thai*, *Margherita Pizza*) or browse the full **`117`-recipe** catalog even before entering pantry items, backed by instant keyboard-accessible recipe suggestions (`#recipe-listbox`).
+- **Ingredient Input, Meal Rules & Canonical Matching (`POST /api/recipes/match`):**
+  - Type single or comma-separated ingredients, pick quick staples, click **Try an example** (cycles non-repeating curated culinary mixes across clicks), or use autocomplete (`#ingredient-listbox`).
+  - Set optional **Must Include** and **Must Exclude** rules (`ingredients`, dishes, or broad culinary groups such as `dairy`, `nuts`, `gluten`, `chicken`, `seafood`) with duplicate/conflict checking and `localStorage` persistence.
+  - Filter instantly for **Top-9 Allergen-Free** (`32` verified recipes), **Dairy-Free**, **Gluten-Free**, **Nut-Free**, **Egg-Free**, and **Soy-Free** options, alongside **Vegetarian**, **Vegan**, and **Exact matches only**.
+- **Interactive Serving Scaler ("Feed" Controls):**
+  - Set target headcount globally (`Feed: Recipe default` or `1–12` people) or per recipe inside the recipe dialog (`-` / `+` stepper up to `16` servings), dynamically scaling quantities with readable cooking fractions (`public/js/servings.js`) and carrying scaled amounts to the Grocery List.
 - **Categorized Grocery List Generator:**
-  - One-click **+ Add Missing** merges missing ingredients from any recipe into the persistent grocery list without creating duplicate entries, grouping items into *Produce*, *Dairy and eggs*, *Grains and bakery*, *Proteins*, *Pantry*, and *Other*.
+  - One-click **+ Add Missing** (or **+ Add Ingredients** when browsing directly) merges items into the persistent grocery list without duplicates, grouping items into *Produce*, *Dairy and eggs*, *Grains and bakery*, *Proteins*, *Pantry*, and *Other*.
   - Supports manual item entry with duplicate/blank validation, purchase checkoff progress tracking, **Clear purchased**, and confirmation-guarded **Clear list**.
-- **Recipe Details Dialog & Responsive Mobile Sheet:**
-  - Accessible modal (`#recipe-dialog`) with focus trapping, `Escape` dismissal, available vs. missing ingredient badges, cook/prep times, and checkable step-by-step cooking instructions.
-- **Live Search, Dietary Filters, Sorting & Favorites:**
-  - Search by recipe title; filter by meal type, cuisine, max prep/cook time, **Vegetarian**, **Vegan**, or **Exact matches only**; sort by best match, quickest time, or fewest missing items; save favorites synced dynamically against your current pantry.
+- **Complete Recipe Details Dialog & Responsive Mobile Sheet:**
+  - Every recipe includes accurate **`5–7` step** non-abbreviated cooking instructions, allergen summaries, scaled ingredient breakdowns, focus trapping, `Escape` dismissal, and checkable steps.
 - **Browser Storage Persistence (`localStorage`):**
-  - Saves pantry ingredients, grocery checklist & purchase states, favorite recipe IDs, filter/sort preferences, and step checkoffs under versioned key `pantrypal:v1` (`public/js/storage.js`) with graceful corruption and quota recovery.
+  - Saves pantry ingredients, Must Include / Must Exclude rules, allergen exclusions, serving count, grocery checklist, favorite recipe IDs, filters, and step checkoffs under versioned key `pantrypal:v1` (`public/js/storage.js`) with corruption and quota recovery.
 
 ---
 
@@ -31,8 +33,8 @@ PantryPal helps college students, families, and everyday home cooks answer one p
 
 - **Frontend:** HTML5, CSS3 (custom design tokens, responsive desktop workspace + mobile bottom navigation), Vanilla ES Modules (`public/`) — zero frontend frameworks or bundlers
 - **Backend:** Node.js (`>=20.0.0`), Express v5 (`server.js`), modular CommonJS helpers (`lib/`)
-- **Data & Persistence:** Server-side read-only JSON catalog (`data/recipes.json`, `55` recipes) + client `window.localStorage` (`pantrypal:v1`)
-- **Testing & CI:** Built-in `node:test` runner (`npm test`, `16` tests) + GitHub Actions (`.github/workflows/tests.yml`)
+- **Data & Persistence:** Server-side read-only JSON catalogs (`data/recipes.json`, `data/recipes-world.json`, `data/recipes-allergen-free.json` — `117` total recipes) + client `window.localStorage` (`pantrypal:v1`)
+- **Testing & CI:** Built-in `node:test` runner (`npm test`, `23` tests) + GitHub Actions (`.github/workflows/tests.yml`)
 - **Hosting:** Single Vercel Hobby project (`pantrypal-hrp73`) serving `public/` static assets alongside the Express serverless function (`server.js`)
 
 ---
@@ -41,29 +43,33 @@ PantryPal helps college students, families, and everyday home cooks answer one p
 
 ```text
 pantrypal/
-├── server.js               # Express v5 app, security headers, API routes & Vercel export
-├── package.json            # Runtime dependencies (express) and npm scripts
-├── .env.example            # Safe local PORT template
-├── .github/workflows/      # GitHub Actions CI workflow (npm ci && npm test)
-├── AGENTS.md               # Academic proposal summary & project rules
-├── TESTING.md              # Automated + 30+ live deployed-site verification results
-├── REFERENCES.md           # Third-party libraries, imagery, fonts, and web references
+├── server.js                        # Express v5 app, security headers, API routes & Vercel export
+├── package.json                     # Runtime dependencies (express) and npm scripts
+├── .env.example                     # Safe local PORT template
+├── .github/workflows/               # GitHub Actions CI workflow (npm ci && npm test)
+├── AGENTS.md                        # Academic proposal summary & project rules
+├── TESTING.md                       # Automated + live deployed-site verification log
+├── REFERENCES.md                    # Third-party libraries, imagery, fonts, and web references
 ├── data/
-│   └── recipes.json        # Curated 55-recipe server collection
+│   ├── recipes.json                 # Core 55 curated server recipes (5-7 steps, allergen tags)
+│   ├── recipes-world.json           # 42 additional world recipes (including Paneer Tikka Masala)
+│   └── recipes-allergen-free.json   # 20 additional dedicated Top-9 Allergen-Free recipes
 ├── lib/
-│   ├── ingredients.js      # Canonical aliases, normalization, and grocery categorization
-│   ├── matching.js         # Scoring, missing ingredient extraction, deterministic ranking
-│   └── validation.js       # Authoritative server request body & limit checks
+│   ├── ingredients.js               # Aliases, normalization, allergen map & rule group expansions
+│   ├── matching.js                  # Scoring, rule filters, direct catalog browse & ranking
+│   ├── recipes-loader.js            # Combines static JSON recipe catalogs from data/
+│   └── validation.js                # Authoritative server request body & query checks
 ├── public/
-│   ├── index.html          # Semantic SPA views (Discover, Pantry, Grocery, Favorites) + modals
-│   ├── favicon.svg         # Brand SVG icon
-│   ├── css/styles.css      # Editorial theme, responsive breakpoints (320px-1440px), motion
+│   ├── index.html                   # Semantic SPA views (Discover, Pantry, Grocery, Favorites) + modals
+│   ├── favicon.svg                  # Brand SVG icon
+│   ├── css/styles.css               # Editorial theme, responsive breakpoints (320px-1440px), motion
 │   └── js/
-│       ├── api.js          # Same-origin fetch wrappers & structured ApiError handling
-│       ├── app.js          # UI state management, views, dialogs, filters, DOM updates
-│       ├── storage.js      # Resilient localStorage persistence & schema sanitization
-│       └── ui.js           # Safe DOM builders & inline SVG icon components
-└── tests/                  # Automated unit and HTTP API integration tests (node:test)
+│       ├── api.js                   # Same-origin fetch wrappers & structured ApiError handling
+│       ├── app.js                   # UI state management, autocomplete, rules, mixes, servings, views
+│       ├── servings.js              # Quantity parser & fraction-aware cooking scaler (1-16 servings)
+│       ├── storage.js               # Resilient localStorage persistence & schema sanitization
+│       └── ui.js                    # Safe DOM builders & inline SVG icon components
+└── tests/                           # Automated unit and HTTP API integration tests (node:test)
 ```
 
 ---
@@ -89,7 +95,7 @@ Optional scripts:
 
 ```bash
 npm run dev    # Start local server with Node --watch mode on server.js
-npm test       # Run all 16 automated unit and API tests via node:test
+npm test       # Run all 23 automated unit and API tests via node:test
 ```
 
 Environment variables: see [`.env.example`](.env.example) (`PORT=3000` optional for local runs; no API keys or secrets required).
@@ -109,14 +115,18 @@ Returns server readiness and active recipe catalog count.
   "ok": true,
   "service": "pantrypal",
   "author": "hrp73",
-  "recipeCount": 55,
-  "timestamp": "2026-11-28T06:21:17.145Z"
+  "recipeCount": 117,
+  "timestamp": "2026-12-06T06:15:58.999Z"
 }
 ```
 
 ### `GET /api/ingredients`
 
-Returns curated starter `suggestions` (12 items), full sorted `vocabulary`, canonical `aliases` dictionary, and grocery `categories` map used by autocomplete and grocery grouping.
+Returns curated starter `suggestions` (12 items), full sorted `vocabulary`, canonical `aliases` dictionary, grocery `categories` map, `allergens` labels, and lightweight sorted `recipeSummaries` metadata for instant client recipe-name autocomplete.
+
+### `GET /api/recipes?q=&ingredients=&mustInclude=&mustExclude=&excludeAllergens=`
+
+Searches or browses the full `117`-recipe catalog directly by dish name, cuisine, meal type, description, or ingredient, optionally scoring against pantry `ingredients` and enforcing `mustInclude`, `mustExclude`, and `excludeAllergens` filters.
 
 ### `GET /api/recipes/:id?ingredients=pasta,garlic`
 
@@ -124,7 +134,7 @@ Returns full details for a single recipe (`{ "recipe": { ... } }`) scored agains
 
 ### `POST /api/recipes/match`
 
-Matches entered pantry ingredients against the server dataset.
+Matches entered pantry ingredients against the server dataset while optionally applying `mustInclude`, `mustExclude`, and `excludeAllergens` rules.
 
 - **Headers:** `Content-Type: application/json` (`415` returned otherwise)
 - **Request Body Limits (`lib/validation.js`):**
@@ -178,6 +188,6 @@ Example Response (`200 OK`):
 ## Documentation & Credits
 
 - [`AGENTS.md`](AGENTS.md) — Proposal scope, architecture rules, and engineering guidelines
-- [`TESTING.md`](TESTING.md) — Automated and live production test log (`T01–T35`)
+- [`TESTING.md`](TESTING.md) — Automated and live production test log (`T01–T41`)
 - [`REFERENCES.md`](REFERENCES.md) — Libraries, typography, photography attribution, and technical documentation
 - **Author:** `hrp73`

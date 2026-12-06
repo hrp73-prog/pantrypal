@@ -4,8 +4,8 @@
 **Developer Identity:** `hrp73`  
 **Production URL:** <https://pantrypal-hrp73.vercel.app/>  
 **GitHub Repository:** <https://github.com/hrp73-prog/pantrypal>  
-**Latest App Commit Verified Before Docs Push:** `5507cc3d9871d4eed94576f353201566dce0310d`  
-**Execution Date:** `2026-11-28`
+**Latest App Commit Verified Before Docs Push:** `19ad5bd82972c5cc8cd4c7cc47513455ce2ffb4d` (`dpl_5qnBGErGXw7zi8XVgJCBPdx9ZmRs` READY)  
+**Execution Date:** `2026-12-06`
 
 ---
 
@@ -13,15 +13,17 @@
 
 Executed via Node's built-in test runner (`node --test tests/*.test.js`):
 
-- **Total tests:** `16 / 16` passing (`0` failed, `0` skipped)
+- **Total tests:** `23 / 23` passing (`0` failed, `0` skipped)
 - **Dependency security check (`npm audit --omit=dev`):** `0` vulnerabilities (`express ^5.1.0`)
-- **Static recipe asset availability check:** `56 / 56` HTTPS recipe & hero photo URLs returned `HTTP 200` concurrently
+- **Static recipe asset availability check:** `118 / 118` HTTPS recipe & hero photo URLs returned `HTTP 200` concurrently (`117` catalog dishes + `1` hero banner photo)
 
 | Test Suite File | Cases Covered | Latest Run Result |
 |---|---|---|
 | `tests/api.test.js` | `/api/health`, `/api/recipes/match` valid & invalid (empty/malformed/oversize/non-JSON -> `400`/`413`/`415`), `/api/recipes/:id` (`200`/`404`), `/api/ingredients` | Pass (`5 / 5`) |
+| `tests/features.test.js` | `GET /api/recipes` search/allergen/rule filters, `recipeSummaries`/`allergens` catalog metadata, `POST /api/recipes/match` rule enforcement & bad allergen rejection, food-group matching, extended `storage.js` round-trip | Pass (`5 / 5`) |
 | `tests/matching.test.js` | Whitespace/casing/alias/duplicate normalization, optional ingredient scoring exclusion, zero-overlap empty result, deterministic sort ranking | Pass (`4 / 4`) |
-| `tests/recipes.test.js` | `40–60` unique recipes (`55`), unique IDs, valid dietary/time fields, distinct HTTPS `imageUrl` values, category vocabulary coverage | Pass (`1 / 1`) |
+| `tests/recipes.test.js` | `90–150` unique recipes (`117`), `5+` non-abbreviated cooking steps per recipe, Top-9 `allergens` consistency (`32` allergen-free), Paneer Tikka Masala presence, HTTPS `imageUrl` uniqueness, category coverage | Pass (`1 / 1`) |
+| `tests/servings.test.js` | Integer/decimal/mixed-fraction/range quantity parsing and fraction-friendly cooking serving scaling (`scaleQuantityText`) | Pass (`2 / 2`) |
 | `tests/storage.test.js` | `pantrypal:v1` round-trip persistence, corrupt JSON recovery warning, non-object/array JSON recovery, `QuotaExceededError` handling, unavailable `localStorage` fallback, sanitization & dedupe | Pass (`1` comprehensive scenario group covering 6 behaviors) |
 | `tests/validation.test.js` | Valid ingredients array, missing body / array body / missing property, empty array, blank/non-string/nested/control characters, max 50 items & max 60 chars | Pass (`5 / 5`) |
 
@@ -63,7 +65,13 @@ All live browser and HTTP checks below were executed directly against the unauth
 | **T28** | Phone Favorites Tab (`375x812`) | Open **Favorites** mobile tab | Saved recipes display cleanly in single-column phone layout | Rendered saved recipes (`Tomato Basil Penne`, `Creamy Spinach Pasta`) without overflow | **PASS** |
 | **T29** | Phone Recipe Detail Bottom Sheet (`375x812`) | Tap **View Recipe** on mobile and scroll through cooking steps | Opens bottom-sheet modal (`375px` wide), scrolls smoothly, closes via `44x44` `×` | Bottom sheet scrolled through Step 5 and closed cleanly via close button | **PASS** |
 | **T30** | Desktop/Tablet Breakpoints & Dialog Keys | Inspect `1440x900`, `1024x768`, `768x1024`; open modal & press `Escape`; check centered toast | Single-line nav at `768px`, crisp filter grid, unobstructive toast | Retested after CSS polish (`5507cc3d`): tablet nav single-line (`752<=768`), 2-row filter bar aligned, toast bottom-center (`520..920px`) clear of grocery rail | **PASS** |
-| **T34** | Vercel Auto-Redeploy on Push to `main` | Push `TESTING.md` / `README.md` / polish commits to `hrp73-prog/pantrypal` (`main`) | Vercel automatically builds and marks production deployment `READY` for the pushed commit SHA | Verified `dpl_DN5DigojYhbHeBkkQbAMcybWgtyC` (`a62c919`) and `dpl_DKdnpsgx9Y1e27qpQkk6iKJ2Jb5j` (`5507cc3`) -> `READY`; re-verified after docs commit | **PASS** |
+| **T34** | Vercel Auto-Redeploy on Push to `main` | Push updates to `hrp73-prog/pantrypal` (`main`) | Vercel automatically builds and marks production deployment `READY` for pushed commit SHA | Verified `dpl_5qnBGErGXw7zi8XVgJCBPdx9ZmRs` (`19ad5bd8`) -> `READY`; re-verified after docs commit | **PASS** |
+| **T36** | Direct Recipe Search & Autocomplete | Type `"paneer"` in `#recipe-search-input`; select `"Paneer Tikka Masala"` in `#recipe-listbox`; test `GET /api/recipes?q=paneer` | Shows matching typeahead list from catalog; selecting loads dish card immediately | Desktop (`1440x900`) showed `"Paneer Tikka Masala"` & `"Matar Paneer & Spinach Skillet"`, selected card cleanly, `117 curated server recipes` & `Browse All (117)` live | **PASS** |
+| **T37** | Must Include & Must Exclude Rules + Conflict Guard | Add `Must Include: garlic`, `Must Exclude: tomato`; try adding `"garlic"` to Must Exclude | Both rules apply to results (`4` dishes); conflicting rule triggers `#rules-error` | Observed `.chip-include` / `.chip-exclude` pills, updated matches (`[must include: garlic; excluding: tomato]`), conflict error shown cleanly; API rule query passed | **PASS** |
+| **T38** | Expanded Catalog & Allergen-Free Options | Click **Top-9 Allergen-Free** (`#quick-allergen-free-btn`); test `GET /api/recipes?excludeAllergens=...` | Returns all Top-9 Allergen-Free dishes with explicit allergen badges | Returned all `32` Top-9 Allergen-Free dishes out of `117` catalog entries with zero allergens present | **PASS** |
+| **T39** | Varied Random `"Try an example"` Mixes | Click `#try-example-btn` twice consecutively | Each click selects a different curated pantry mix instead of repeating the same items | First click loaded Street Taco Fiesta (`chicken`, `black bean`, `avocado`, `lime`, `onion`, `cilantro`); second click loaded Cozy Lentil & Tomato Stew (`lentil`, `tomato`, `carrot`, `onion`, `garlic`, `cumin`) | **PASS** |
+| **T40** | Global & Per-Recipe Servings Scaler + Grocery Sync | Set `#target-servings-select` to `6 people`; open `Paneer Tikka Masala` modal and increment servings `4 -> 6 -> 8`; click **Add Missing** | Card metadata and modal ingredient quantities scale proportionally and carry over to Grocery List | Paneer scaled `300 g` (`4 servings`) -> `450 g` (`6 servings`) -> `600 g` (`8 servings`); Grocery List recorded `"Paneer cheese, cubed (450 g)"` across reloads | **PASS** |
+| **T41** | Complete Non-Abbreviated Recipe Steps & Mobile Upgrade Layout (`375x812`) | Open `Paneer Tikka Masala` detail dialog and count steps; reload & resize to `375x812` | Every catalog dish contains full `5–7` instructions; phone layout keeps zero overflow | Verified `7` full cooking steps on `Paneer Tikka Masala`, `0` console errors, `0` failed requests, persisted state on reload, clean vertical stacking at `375px` width | **PASS** |
 
 ---
 
