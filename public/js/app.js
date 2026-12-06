@@ -143,6 +143,10 @@ const els = {
     mobileFavorites: document.getElementById('mobile-count-favorites'),
   },
   catalogCountLabel: document.getElementById('catalog-count-label'),
+  heroMedia: document.getElementById('hero-media'),
+  heroImgPrimary: document.getElementById('hero-img-primary'),
+  heroImgSecondary: document.getElementById('hero-img-secondary'),
+  heroDishPill: document.getElementById('hero-dish-pill'),
   storageWarning: document.getElementById('storage-warning'),
   recipeLookupForm: document.getElementById('recipe-lookup-form'),
   recipeSearchInput: document.getElementById('recipe-search-input'),
@@ -479,6 +483,151 @@ function updateBadges() {
 
   els.clearPantryBtn.disabled = pantryCount === 0;
   els.pantryViewClearBtn.disabled = pantryCount === 0;
+}
+
+/* ==================== HERO PHOTO CAROUSEL ==================== */
+
+function shuffleSlides(items) {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+const heroCarousel = {
+  slides: [],
+  cursor: 0,
+  activeSlot: 0,
+  timerId: null,
+  isPaused: false,
+  isAdvancing: false,
+};
+
+function updateHeroDishPill(slide) {
+  if (!els.heroDishPill || !slide || !slide.name) return;
+  els.heroDishPill.textContent = slide.name;
+  els.heroDishPill.dataset.recipeQuery = slide.name;
+  els.heroDishPill.setAttribute('aria-label', `View featured recipe: ${slide.name}`);
+  els.heroDishPill.hidden = false;
+}
+
+function advanceHeroSlide() {
+  if (
+    heroCarousel.isAdvancing ||
+    heroCarousel.isPaused ||
+    heroCarousel.slides.length < 2 ||
+    document.hidden ||
+    !els.heroMedia ||
+    els.heroMedia.offsetParent === null
+  ) {
+    return;
+  }
+
+  heroCarousel.isAdvancing = true;
+  heroCarousel.cursor += 1;
+
+  if (heroCarousel.cursor >= heroCarousel.slides.length) {
+    const lastShownUrl = heroCarousel.slides[heroCarousel.slides.length - 1]?.imageUrl;
+    const reshuffled = shuffleSlides(heroCarousel.slides);
+    if (reshuffled.length > 1 && reshuffled[0].imageUrl === lastShownUrl) {
+      [reshuffled[0], reshuffled[1]] = [reshuffled[1], reshuffled[0]];
+    }
+    heroCarousel.slides = reshuffled;
+    heroCarousel.cursor = 0;
+  }
+
+  const nextSlide = heroCarousel.slides[heroCarousel.cursor];
+  if (!nextSlide || !nextSlide.imageUrl) {
+    heroCarousel.isAdvancing = false;
+    return;
+  }
+
+  const incomingEl = heroCarousel.activeSlot === 0 ? els.heroImgSecondary : els.heroImgPrimary;
+  const outgoingEl = heroCarousel.activeSlot === 0 ? els.heroImgPrimary : els.heroImgSecondary;
+  if (!incomingEl || !outgoingEl) {
+    heroCarousel.isAdvancing = false;
+    return;
+  }
+
+  const commitSwap = () => {
+    incomingEl.src = nextSlide.imageUrl;
+    incomingEl.alt = nextSlide.imageAlt || nextSlide.name;
+    incomingEl.setAttribute('aria-hidden', 'false');
+    incomingEl.classList.add('is-active');
+
+    outgoingEl.classList.remove('is-active');
+    outgoingEl.setAttribute('aria-hidden', 'true');
+
+    heroCarousel.activeSlot = heroCarousel.activeSlot === 0 ? 1 : 0;
+    updateHeroDishPill(nextSlide);
+    try {
+      if (window.sessionStorage) {
+        window.sessionStorage.setItem('pantrypal:lastHero', nextSlide.imageUrl);
+      }
+    } catch {
+      // Ignore sessionStorage restrictions.
+    }
+    heroCarousel.isAdvancing = false;
+  };
+
+  let settled = false;
+  const finishAdvance = (ok) => {
+    if (settled) return;
+    settled = true;
+    if (ok) {
+      commitSwap();
+    } else {
+      heroCarousel.isAdvancing = false;
+    }
+  };
+
+  const preloader = new Image();
+  preloader.onload = () => finishAdvance(true);
+  preloader.onerror = () => finishAdvance(false);
+  preloader.src = nextSlide.imageUrl;
+  if (preloader.complete && preloader.naturalWidth > 0) {
+    finishAdvance(true);
+  }
+}
+
+function startHeroSlideshow(summaries) {
+  if (!els.heroMedia || !els.heroImgPrimary || !els.heroImgSecondary) return;
+  const pool = (Array.isArray(summaries) ? summaries : [])
+    .filter((s) => s && typeof s.imageUrl === 'string' && s.imageUrl.startsWith('https://'))
+    .map((s) => ({
+      name: s.name,
+      imageUrl: s.imageUrl,
+      imageAlt: s.imageAlt || s.name,
+    }));
+
+  if (pool.length < 2) return;
+
+  try {
+    if (window.sessionStorage) {
+      window.sessionStorage.setItem('pantrypal:heroPool', JSON.stringify(pool));
+    }
+  } catch {
+    // Ignore storage quota issues.
+  }
+
+  const currentSrc = els.heroImgPrimary.getAttribute('src') || '';
+  const currentMatch = pool.find((item) => item.imageUrl === currentSrc);
+  const remaining = shuffleSlides(pool.filter((item) => item.imageUrl !== currentSrc));
+
+  heroCarousel.slides = currentMatch ? [currentMatch, ...remaining] : remaining;
+  heroCarousel.cursor = 0;
+  heroCarousel.activeSlot = 0;
+
+  if (currentMatch) {
+    updateHeroDishPill(currentMatch);
+  }
+
+  if (heroCarousel.timerId) {
+    clearInterval(heroCarousel.timerId);
+  }
+  heroCarousel.timerId = setInterval(advanceHeroSlide, 4800);
 }
 
 /* ==================== VIEW NAVIGATION ==================== */
@@ -2177,6 +2326,30 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
   });
 
+  if (els.heroDishPill) {
+    els.heroDishPill.addEventListener('click', () => {
+      const q = els.heroDishPill.dataset.recipeQuery || '';
+      if (!q) return;
+      els.recipeSearchInput.value = q;
+      runBrowse({ q });
+    });
+  }
+
+  if (els.heroMedia) {
+    els.heroMedia.addEventListener('mouseenter', () => {
+      heroCarousel.isPaused = true;
+    });
+    els.heroMedia.addEventListener('mouseleave', () => {
+      heroCarousel.isPaused = false;
+    });
+    els.heroMedia.addEventListener('focusin', () => {
+      heroCarousel.isPaused = true;
+    });
+    els.heroMedia.addEventListener('focusout', () => {
+      heroCarousel.isPaused = false;
+    });
+  }
+
   // Pantry input & combobox autocomplete
   createAutocompleteController({
     inputEl: els.input,
@@ -2475,7 +2648,10 @@ document.addEventListener('DOMContentLoaded', async () => {
       if (catalog.aliases) state.aliases = catalog.aliases;
       if (catalog.categories) state.categories = catalog.categories;
       if (catalog.allergens) state.allergensMap = catalog.allergens;
-      if (Array.isArray(catalog.recipeSummaries)) state.recipeSummaries = catalog.recipeSummaries;
+      if (Array.isArray(catalog.recipeSummaries)) {
+        state.recipeSummaries = catalog.recipeSummaries;
+        startHeroSlideshow(catalog.recipeSummaries);
+      }
       renderPantryEverywhere();
     }
     if (healthRes && Number.isInteger(healthRes.recipeCount)) {
