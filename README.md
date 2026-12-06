@@ -191,6 +191,6 @@ Example Response (`200 OK`):
 ## Documentation & Credits
 
 - [`AGENTS.md`](AGENTS.md) — Proposal scope, architecture rules, and engineering guidelines
-- [`TESTING.md`](TESTING.md) — Automated and live production test log (`T01–T42`)
+- [`TESTING.md`](TESTING.md) — Automated and live production test log (`T01–T43`)
 - [`REFERENCES.md`](REFERENCES.md) — Libraries, typography, photography attribution, and technical documentation
 - **Author:** `hrp73`

@@ -4,7 +4,7 @@
 **Developer Identity:** `hrp73`  
 **Production URL:** <https://pantrypal-hrp73.vercel.app/>  
 **GitHub Repository:** <https://github.com/hrp73-prog/pantrypal>  
-**Latest App Commit Verified Before Docs Push:** `e096e0848885a5e1abcf8acd48f30bc0dcdf56eb` (`dpl_7XQYv5RMAPDxkvHhXHAme4cjLopK` READY)  
+**Latest App Commit Verified Before Docs Push:** `84ca0331d39f6740a9a254d29b8e250b7c08d3d3` (`dpl_BQev9fNeGjYuDqtTUyaHQeksUpFQ` READY)  
 **Execution Date:** `2026-12-06`
 
 ---
@@ -73,6 +73,7 @@ All live browser and HTTP checks below were executed directly against the unauth
 | **T40** | Global & Per-Recipe Servings Scaler + Grocery Sync | Set `#target-servings-select` to `6 people`; open `Paneer Tikka Masala` modal and increment servings `4 -> 6 -> 8`; click **Add Missing** | Card metadata and modal ingredient quantities scale proportionally and carry over to Grocery List | Paneer scaled `300 g` (`4 servings`) -> `450 g` (`6 servings`) -> `600 g` (`8 servings`); Grocery List recorded `"Paneer cheese, cubed (450 g)"` across reloads | **PASS** |
 | **T41** | Complete Non-Abbreviated Recipe Steps & Mobile Upgrade Layout (`375x812`) | Open `Paneer Tikka Masala` detail dialog and count steps; reload & resize to `375x812` | Every catalog dish contains full `5–7` instructions; phone layout keeps zero overflow | Verified `7` full cooking steps on `Paneer Tikka Masala`, `0` console errors, `0` failed requests, persisted state on reload, clean vertical stacking at `375px` width | **PASS** |
 | **T42** | Dark Mode & Top-Right Toggle Across Viewports | Toggle `#theme-toggle-btn` on desktop (`1440x900`), tablet (`768x1024`), and mobile (`375x812`), test cards + modal + reload persistence | Top-right button toggles `light`/`dark`, stays single-row on desktop/tablet (`<=768`), stays visible top-right on phone (`375`), and persists across reload | Verified `data-theme="dark"` & `aria-pressed="true"` persisted across reload, `0` console/page/HTTP errors, single-row `768px` header (`y=13, h=42`), clean mobile `44px` top-right toggle (`375px`), and dark cards/modal/rail | **PASS** |
+| **T43** | Relocated `Person/Servings Count` Near Search Area | Inspect `#target-servings-select` inside `.recipe-lookup-card .lookup-footer` on `1440x900` & `375x812`; select `8 people`, search `Paneer Tikka Masala`, open modal | Control sits inside search card footer (`Person/Servings Count:`), absent from `.results-head`, and scales dish/modal quantities cleanly | Verified `.results-head .servings-control` count `0`, `.lookup-footer` inline row on `1440px`, clean `44px` mobile alignment (`375px`), and `Paneer` scaled `300 g -> 600 g` (`8 servings`); `0` console/HTTP errors | **PASS** |
 
 ---
 
