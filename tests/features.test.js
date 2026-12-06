@@ -65,7 +65,10 @@ test('GET /api/ingredients returns recipeSummaries and allergens metadata', asyn
     const data = await res.json();
     assert.ok(Array.isArray(data.recipeSummaries));
     assert.ok(data.recipeSummaries.length >= 90);
-    assert.ok(data.recipeSummaries.some((s) => s.id === 'paneer-tikka-masala'));
+    const paneerSummary = data.recipeSummaries.find((s) => s.id === 'paneer-tikka-masala');
+    assert.ok(paneerSummary);
+    assert.ok(typeof paneerSummary.imageUrl === 'string' && paneerSummary.imageUrl.startsWith('https://'));
+    assert.ok(typeof paneerSummary.imageAlt === 'string' && paneerSummary.imageAlt.length > 0);
     assert.equal(data.allergens.dairy, 'Dairy-Free');
   } finally {
     await new Promise((resolve) => server.close(resolve));

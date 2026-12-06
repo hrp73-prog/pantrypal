@@ -33,6 +33,8 @@ const recipeSummaries = recipes
     servings: recipe.servings,
     dietaryTags: Array.isArray(recipe.dietaryTags) ? recipe.dietaryTags : [],
     allergens: getRecipeAllergens(recipe),
+    imageUrl: recipe.imageUrl,
+    imageAlt: recipe.imageAlt || recipe.name,
   }))
   .sort((a, b) => a.name.localeCompare(b.name));
 

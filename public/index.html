@@ -91,13 +91,29 @@
             <span class="hero-stat">No account needed</span>
           </div>
         </div>
-        <div class="hero-media">
+        <div class="hero-media" id="hero-media">
           <img
-            src="https://www.themealdb.com/images/media/meals/rqtxvr1511792990.jpg"
-            alt="Summer vegetable soup garnished with basil, garlic, and olive oil beside toasted bread"
+            id="hero-img-primary"
+            class="hero-slide is-active"
+            src="https://www.themealdb.com/images/media/meals/wspuvp1511303478.jpg"
+            alt="Spinach and creamy cheese pasta baked in tomato and garlic sauce"
             loading="eager"
           >
+          <img
+            id="hero-img-secondary"
+            class="hero-slide"
+            alt=""
+            aria-hidden="true"
+          >
+          <button
+            type="button"
+            class="hero-dish-pill"
+            id="hero-dish-pill"
+            aria-label="View featured recipe"
+            hidden
+          ></button>
         </div>
+        <script src="/js/hero-init.js"></script>
       </div>
 
       <section class="workbench-card recipe-lookup-card" aria-labelledby="recipe-lookup-heading">
