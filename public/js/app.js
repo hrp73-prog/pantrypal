@@ -2328,7 +2328,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     runMatch();
   });
 
-  // Global servings control ("Feed: X people")
+  // Global servings control ("Person/Servings Count")
   els.targetServingsSelect.addEventListener('change', () => {
     const val = els.targetServingsSelect.value;
     state.targetServings = val === 'default' ? null : Number(val);
