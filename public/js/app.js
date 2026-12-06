@@ -83,6 +83,7 @@ const STAPLE_GROUPS = [
 
 const state = {
   activeView: 'discover',
+  themePreference: null,
   pantry: [],
   mustInclude: [],
   mustExclude: [],
@@ -130,6 +131,9 @@ const els = {
     favorites: document.getElementById('view-favorites'),
   },
   navButtons: document.querySelectorAll('[data-view-target]'),
+  themeMeta: document.getElementById('meta-theme-color'),
+  themeToggleBtn: document.getElementById('theme-toggle-btn'),
+  themeToggleLabel: document.getElementById('theme-toggle-label'),
   navCounts: {
     pantry: document.getElementById('nav-count-pantry'),
     grocery: document.getElementById('nav-count-grocery'),
@@ -338,6 +342,45 @@ function syncAllergenFilterButtons() {
   }
 }
 
+function getSystemPreferredTheme() {
+  if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  return 'light';
+}
+
+function getEffectiveTheme() {
+  if (state.themePreference === 'dark' || state.themePreference === 'light') {
+    return state.themePreference;
+  }
+  return document.documentElement.dataset.theme === 'dark' ? 'dark' : getSystemPreferredTheme();
+}
+
+function applyTheme(theme, persist = false) {
+  const normalized = theme === 'dark' ? 'dark' : 'light';
+  const isDark = normalized === 'dark';
+  document.documentElement.dataset.theme = normalized;
+
+  if (els.themeMeta) {
+    els.themeMeta.setAttribute('content', isDark ? '#111613' : '#214C3B');
+  }
+
+  if (els.themeToggleBtn) {
+    const nextActionLabel = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+    els.themeToggleBtn.setAttribute('aria-pressed', String(isDark));
+    els.themeToggleBtn.setAttribute('aria-label', nextActionLabel);
+    els.themeToggleBtn.setAttribute('title', nextActionLabel);
+  }
+
+  if (els.themeToggleLabel) {
+    els.themeToggleLabel.textContent = isDark ? 'Light' : 'Dark';
+  }
+
+  if (persist) {
+    persistState();
+  }
+}
+
 function persistState() {
   const checkedSteps = {};
   state.checkedStepsByRecipe.forEach((stepSet, recipeId) => {
@@ -347,6 +390,7 @@ function persistState() {
   });
 
   const res = saveAppState({
+    theme: state.themePreference,
     pantry: state.pantry,
     mustInclude: state.mustInclude,
     mustExclude: state.mustExclude,
@@ -375,6 +419,9 @@ function hydrateStateFromStorage() {
     showStorageWarning(loaded.warning);
   }
   const saved = loaded.state;
+  state.themePreference =
+    saved.theme === 'dark' || saved.theme === 'light' ? saved.theme : null;
+  applyTheme(state.themePreference || getSystemPreferredTheme(), false);
   state.pantry = Array.isArray(saved.pantry) ? saved.pantry : [];
   state.mustInclude = Array.isArray(saved.mustInclude) ? saved.mustInclude : [];
   state.mustExclude = Array.isArray(saved.mustExclude) ? saved.mustExclude : [];
@@ -2042,6 +2089,25 @@ function handleFilterUpdate() {
 
 document.addEventListener('DOMContentLoaded', async () => {
   hydrateStateFromStorage();
+
+  if (els.themeToggleBtn) {
+    els.themeToggleBtn.addEventListener('click', () => {
+      const nextTheme = getEffectiveTheme() === 'dark' ? 'light' : 'dark';
+      state.themePreference = nextTheme;
+      applyTheme(nextTheme, true);
+    });
+  }
+
+  if (typeof window.matchMedia === 'function') {
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    if (typeof mediaQuery.addEventListener === 'function') {
+      mediaQuery.addEventListener('change', (event) => {
+        if (state.themePreference === null) {
+          applyTheme(event.matches ? 'dark' : 'light', false);
+        }
+      });
+    }
+  }
 
   // Navigation listeners (top tabs, mobile bottom tabs, CTA links)
   els.navButtons.forEach((btn) => {
