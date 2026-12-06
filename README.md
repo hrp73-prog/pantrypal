@@ -11,6 +11,8 @@ PantryPal helps college students, families, and everyday home cooks answer one p
 
 ## Key Features
 
+- **Cycling Recipe Hero Showcase (`public/js/hero-init.js` & `public/js/app.js`):**
+  - Cycles smoothly through all **`117` curated recipe photos** via a double-buffered crossfade carousel (`4.8s` cadence), starts on a randomized dish photo before first paint on every page refresh, pauses on hover or keyboard focus, and lets users jump straight into a dish by clicking its `#hero-dish-pill` badge.
 - **Direct Recipe Search & Name Autocomplete (`GET /api/recipes`):**
   - Search directly by dish name (e.g., *Paneer Tikka Masala*, *Pad Thai*, *Margherita Pizza*) or browse the full **`117`-recipe** catalog even before entering pantry items, backed by instant keyboard-accessible recipe suggestions (`#recipe-listbox`).
 - **Ingredient Input, Meal Rules & Canonical Matching (`POST /api/recipes/match`):**
@@ -67,7 +69,8 @@ pantrypal/
 │   ├── css/styles.css               # Editorial theme, responsive breakpoints (320px-1440px), motion
 │   └── js/
 │       ├── api.js                   # Same-origin fetch wrappers & structured ApiError handling
-│       ├── app.js                   # UI state management, autocomplete, rules, mixes, servings, views
+│       ├── app.js                   # UI state management, hero carousel, autocomplete, rules, mixes, servings
+│       ├── hero-init.js             # Zero-flash randomized pre-paint hero photo selector
 │       ├── servings.js              # Quantity parser & fraction-aware cooking scaler (1-16 servings)
 │       ├── storage.js               # Resilient localStorage persistence & schema sanitization
 │       ├── theme-init.js            # Zero-flash pre-paint Light/Dark theme loader
@@ -191,6 +194,6 @@ Example Response (`200 OK`):
 ## Documentation & Credits
 
 - [`AGENTS.md`](AGENTS.md) — Proposal scope, architecture rules, and engineering guidelines
-- [`TESTING.md`](TESTING.md) — Automated and live production test log (`T01–T43`)
+- [`TESTING.md`](TESTING.md) — Automated and live production test log (`T01–T44`)
 - [`REFERENCES.md`](REFERENCES.md) — Libraries, typography, photography attribution, and technical documentation
 - **Author:** `hrp73`

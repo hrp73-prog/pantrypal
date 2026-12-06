@@ -4,7 +4,7 @@
 **Developer Identity:** `hrp73`  
 **Production URL:** <https://pantrypal-hrp73.vercel.app/>  
 **GitHub Repository:** <https://github.com/hrp73-prog/pantrypal>  
-**Latest App Commit Verified Before Docs Push:** `84ca0331d39f6740a9a254d29b8e250b7c08d3d3` (`dpl_BQev9fNeGjYuDqtTUyaHQeksUpFQ` READY)  
+**Latest App Commit Verified Before Docs Push:** `dbf1f2eec29e1cc613f3d833ada5f666c7cb63be` (`dpl_FGr4UVD27fJ4xJjKiUXTA1iCG7nr` READY)  
 **Execution Date:** `2026-12-06`
 
 ---
@@ -20,7 +20,7 @@ Executed via Node's built-in test runner (`node --test tests/*.test.js`):
 | Test Suite File | Cases Covered | Latest Run Result |
 |---|---|---|
 | `tests/api.test.js` | `/api/health`, `/api/recipes/match` valid & invalid (empty/malformed/oversize/non-JSON -> `400`/`413`/`415`), `/api/recipes/:id` (`200`/`404`), `/api/ingredients` | Pass (`5 / 5`) |
-| `tests/features.test.js` | `GET /api/recipes` search/allergen/rule filters, `recipeSummaries`/`allergens` catalog metadata, `POST /api/recipes/match` rule enforcement & bad allergen rejection, food-group matching, extended `storage.js` round-trip (incl. `theme`) | Pass (`5 / 5`) |
+| `tests/features.test.js` | `GET /api/recipes` search/allergen/rule filters, `recipeSummaries` (`imageUrl`/`imageAlt`) & `allergens` catalog metadata, `POST /api/recipes/match` rule enforcement & bad allergen rejection, food-group matching, extended `storage.js` round-trip (incl. `theme`) | Pass (`5 / 5`) |
 | `tests/matching.test.js` | Whitespace/casing/alias/duplicate normalization, optional ingredient scoring exclusion, zero-overlap empty result, deterministic sort ranking | Pass (`4 / 4`) |
 | `tests/recipes.test.js` | `90–150` unique recipes (`117`), `5+` non-abbreviated cooking steps per recipe, Top-9 `allergens` consistency (`32` allergen-free), Paneer Tikka Masala presence, HTTPS `imageUrl` uniqueness, category coverage | Pass (`1 / 1`) |
 | `tests/servings.test.js` | Integer/decimal/mixed-fraction/range quantity parsing and fraction-friendly cooking serving scaling (`scaleQuantityText`) | Pass (`2 / 2`) |
@@ -74,6 +74,7 @@ All live browser and HTTP checks below were executed directly against the unauth
 | **T41** | Complete Non-Abbreviated Recipe Steps & Mobile Upgrade Layout (`375x812`) | Open `Paneer Tikka Masala` detail dialog and count steps; reload & resize to `375x812` | Every catalog dish contains full `5–7` instructions; phone layout keeps zero overflow | Verified `7` full cooking steps on `Paneer Tikka Masala`, `0` console errors, `0` failed requests, persisted state on reload, clean vertical stacking at `375px` width | **PASS** |
 | **T42** | Dark Mode & Top-Right Toggle Across Viewports | Toggle `#theme-toggle-btn` on desktop (`1440x900`), tablet (`768x1024`), and mobile (`375x812`), test cards + modal + reload persistence | Top-right button toggles `light`/`dark`, stays single-row on desktop/tablet (`<=768`), stays visible top-right on phone (`375`), and persists across reload | Verified `data-theme="dark"` & `aria-pressed="true"` persisted across reload, `0` console/page/HTTP errors, single-row `768px` header (`y=13, h=42`), clean mobile `44px` top-right toggle (`375px`), and dark cards/modal/rail | **PASS** |
 | **T43** | Relocated `Person/Servings Count` Near Search Area | Inspect `#target-servings-select` inside `.recipe-lookup-card .lookup-footer` on `1440x900` & `375x812`; select `8 people`, search `Paneer Tikka Masala`, open modal | Control sits inside search card footer (`Person/Servings Count:`), absent from `.results-head`, and scales dish/modal quantities cleanly | Verified `.results-head .servings-control` count `0`, `.lookup-footer` inline row on `1440px`, clean `44px` mobile alignment (`375px`), and `Paneer` scaled `300 g -> 600 g` (`8 servings`); `0` console/HTTP errors | **PASS** |
+| **T44** | Hero Photo Slideshow & Randomized Refresh Start | Load `https://pantrypal-hrp73.vercel.app/` (`1440x900`), perform 2 consecutive reloads, wait `6000ms` untouched for slideshow advance, and click `#hero-dish-pill` | Pre-paint initializer starts on a different recipe photo across refreshes, carousel cycles cleanly across all `117` catalog dishes, and clicking `#hero-dish-pill` searches that recipe | Verified `230px` hero height, distinct starting photos across reloads (`minfsc1763766806` / `4k8nzy1763583384` / `wvpsxx1468256321`), double-buffered slot swap `#hero-img-primary` <-> `#hero-img-secondary` after wait, and `#hero-dish-pill` click searched `"Fluffy Banana Oat Pancakes"` (`1` card); `0` console/HTTP errors | **PASS** |
 
 ---
 
