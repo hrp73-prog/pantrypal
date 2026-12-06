@@ -33,8 +33,15 @@ async function parseJsonSafely(response) {
 }
 
 /**
- * Fetch curated ingredient suggestions and autocomplete vocabulary.
- * @returns {Promise<{ suggestions: string[], vocabulary: string[] }>}
+ * Fetch curated ingredient suggestions, vocabulary, allergens, and recipe summaries.
+ * @returns {Promise<{
+ *   suggestions: string[],
+ *   vocabulary: string[],
+ *   aliases: Record<string, string>,
+ *   categories: Record<string, string>,
+ *   allergens?: Record<string, string>,
+ *   recipeSummaries?: Array<object>
+ * }>}
  */
 export async function fetchIngredientsCatalog() {
   const response = await fetch('/api/ingredients', {
@@ -52,19 +59,35 @@ export async function fetchIngredientsCatalog() {
 }
 
 /**
- * Send pantry ingredients to POST /api/recipes/match and return server-scored results.
+ * Send pantry ingredients and optional must-include/exclude/allergen rules to POST /api/recipes/match.
  * @param {string[]} ingredients
- * @param {{ signal?: AbortSignal }} [options]
+ * @param {{
+ *   mustInclude?: string[],
+ *   mustExclude?: string[],
+ *   excludeAllergens?: string[],
+ *   signal?: AbortSignal
+ * }} [options]
  * @returns {Promise<{ ingredients: string[], count: number, exactCount: number, recipes: any[] }>}
  */
 export async function matchRecipesOnServer(ingredients, options = {}) {
+  const body = { ingredients };
+  if (Array.isArray(options.mustInclude) && options.mustInclude.length > 0) {
+    body.mustInclude = options.mustInclude;
+  }
+  if (Array.isArray(options.mustExclude) && options.mustExclude.length > 0) {
+    body.mustExclude = options.mustExclude;
+  }
+  if (Array.isArray(options.excludeAllergens) && options.excludeAllergens.length > 0) {
+    body.excludeAllergens = options.excludeAllergens;
+  }
+
   const response = await fetch('/api/recipes/match', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
       Accept: 'application/json',
     },
-    body: JSON.stringify({ ingredients }),
+    body: JSON.stringify(body),
     signal: options.signal,
   });
 
@@ -77,6 +100,53 @@ export async function matchRecipesOnServer(ingredients, options = {}) {
     throw new ApiError(message, response.status, code);
   }
 
+  return payload;
+}
+
+/**
+ * Browse or search all recipes directly by recipe name/query with optional pantry scoring & rules.
+ * @param {{
+ *   q?: string,
+ *   ingredients?: string[],
+ *   mustInclude?: string[],
+ *   mustExclude?: string[],
+ *   excludeAllergens?: string[],
+ *   signal?: AbortSignal
+ * }} [options]
+ * @returns {Promise<{ query: string, count: number, totalCatalogCount: number, recipes: any[] }>}
+ */
+export async function browseRecipesOnServer(options = {}) {
+  const params = new URLSearchParams();
+  if (options.q && String(options.q).trim()) {
+    params.set('q', String(options.q).trim());
+  }
+  if (Array.isArray(options.ingredients) && options.ingredients.length > 0) {
+    params.set('ingredients', options.ingredients.join(','));
+  }
+  if (Array.isArray(options.mustInclude) && options.mustInclude.length > 0) {
+    params.set('mustInclude', options.mustInclude.join(','));
+  }
+  if (Array.isArray(options.mustExclude) && options.mustExclude.length > 0) {
+    params.set('mustExclude', options.mustExclude.join(','));
+  }
+  if (Array.isArray(options.excludeAllergens) && options.excludeAllergens.length > 0) {
+    params.set('excludeAllergens', options.excludeAllergens.join(','));
+  }
+
+  const qs = params.toString();
+  const response = await fetch(`/api/recipes${qs ? `?${qs}` : ''}`, {
+    headers: { Accept: 'application/json' },
+    signal: options.signal,
+  });
+
+  const payload = await parseJsonSafely(response);
+  if (!response.ok) {
+    throw new ApiError(
+      payload?.error?.message || 'Could not browse recipes from the server.',
+      response.status,
+      payload?.error?.code || 'BROWSE_ERROR'
+    );
+  }
   return payload;
 }
 

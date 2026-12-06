@@ -5,8 +5,9 @@ export const STORAGE_VERSION = 1;
 
 const MAX_PANTRY_ITEMS = 50;
 const MAX_GROCERY_ITEMS = 200;
-const MAX_FAVORITE_IDS = 120;
+const MAX_FAVORITE_IDS = 150;
 const MAX_TEXT_LENGTH = 60;
+const MAX_SERVINGS_OVERRIDE = 16;
 
 const VALID_SORT_MODES = new Set(['best-match', 'quickest', 'fewest-missing']);
 const VALID_CATEGORIES = new Set([
@@ -17,6 +18,17 @@ const VALID_CATEGORIES = new Set([
   'Pantry',
   'Other',
 ]);
+const VALID_ALLERGENS = new Set([
+  'dairy',
+  'eggs',
+  'gluten',
+  'peanuts',
+  'tree-nuts',
+  'soy',
+  'fish',
+  'shellfish',
+  'sesame',
+]);
 
 /**
  * Return a fresh default persisted state object.
@@ -26,6 +38,10 @@ export function getDefaultStoredState() {
   return {
     version: STORAGE_VERSION,
     pantry: [],
+    mustInclude: [],
+    mustExclude: [],
+    excludeAllergens: [],
+    targetServings: null,
     grocery: [],
     favoriteIds: [],
     filters: {
@@ -33,6 +49,7 @@ export function getDefaultStoredState() {
       vegetarianOnly: false,
       veganOnly: false,
       exactOnly: false,
+      allergenFreeOnly: false,
     },
     checkedSteps: {},
   };
@@ -43,6 +60,22 @@ function cleanString(raw, maxLen = MAX_TEXT_LENGTH) {
   const collapsed = raw.trim().replace(/\s+/g, ' ');
   if (!collapsed || collapsed.length > maxLen) return '';
   return collapsed;
+}
+
+function sanitizeUniqueList(rawList, maxItems = MAX_PANTRY_ITEMS) {
+  const seen = new Set();
+  const out = [];
+  if (!Array.isArray(rawList)) return out;
+  for (const item of rawList) {
+    const cleaned = cleanString(item, MAX_TEXT_LENGTH);
+    if (!cleaned) continue;
+    const key = cleaned.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(cleaned);
+    if (out.length >= maxItems) break;
+  }
+  return out;
 }
 
 function getBrowserStorage(storageOverride) {
@@ -91,20 +124,27 @@ export function sanitizeStoredState(raw) {
     return defaults;
   }
 
-  // Pantry ingredients: unique non-empty strings up to 50 items
-  const pantrySeen = new Set();
-  const pantry = [];
-  if (Array.isArray(raw.pantry)) {
-    for (const item of raw.pantry) {
-      const cleaned = cleanString(item, MAX_TEXT_LENGTH);
-      if (!cleaned) continue;
-      const key = cleaned.toLowerCase();
-      if (pantrySeen.has(key)) continue;
-      pantrySeen.add(key);
-      pantry.push(cleaned);
-      if (pantry.length >= MAX_PANTRY_ITEMS) break;
+  const pantry = sanitizeUniqueList(raw.pantry, MAX_PANTRY_ITEMS);
+  const mustInclude = sanitizeUniqueList(raw.mustInclude, MAX_PANTRY_ITEMS);
+  const mustExclude = sanitizeUniqueList(raw.mustExclude, MAX_PANTRY_ITEMS);
+
+  const excludeAllergens = [];
+  if (Array.isArray(raw.excludeAllergens)) {
+    const seenAllergen = new Set();
+    for (const item of raw.excludeAllergens) {
+      const lowered = cleanString(item, 30).toLowerCase();
+      if (!lowered || !VALID_ALLERGENS.has(lowered) || seenAllergen.has(lowered)) continue;
+      seenAllergen.add(lowered);
+      excludeAllergens.push(lowered);
     }
   }
+
+  const targetServings =
+    Number.isInteger(raw.targetServings) &&
+    raw.targetServings >= 1 &&
+    raw.targetServings <= MAX_SERVINGS_OVERRIDE
+      ? raw.targetServings
+      : null;
 
   // Grocery items: sanitized checklist entries deduplicated by canonicalName
   const grocerySeen = new Set();
@@ -112,7 +152,7 @@ export function sanitizeStoredState(raw) {
   if (Array.isArray(raw.grocery)) {
     for (const entry of raw.grocery) {
       if (!entry || typeof entry !== 'object' || Array.isArray(entry)) continue;
-      const label = cleanString(entry.label, MAX_TEXT_LENGTH);
+      const label = cleanString(entry.label, 80);
       const canonicalName = cleanString(
         typeof entry.canonicalName === 'string' ? entry.canonicalName.toLowerCase() : label.toLowerCase(),
         MAX_TEXT_LENGTH
@@ -161,6 +201,7 @@ export function sanitizeStoredState(raw) {
     vegetarianOnly: Boolean(rawFilters.vegetarianOnly),
     veganOnly: Boolean(rawFilters.veganOnly),
     exactOnly: Boolean(rawFilters.exactOnly),
+    allergenFreeOnly: Boolean(rawFilters.allergenFreeOnly),
   };
 
   // Optional checked recipe cooking steps map
@@ -183,6 +224,10 @@ export function sanitizeStoredState(raw) {
   return {
     version: STORAGE_VERSION,
     pantry,
+    mustInclude,
+    mustExclude,
+    excludeAllergens,
+    targetServings,
     grocery,
     favoriteIds,
     filters,
@@ -279,28 +324,23 @@ export function loadAppState(storageOverride) {
  * Save sanitized PantryPal state to localStorage cleanly.
  * @param {object} nextState
  * @param {Storage | null} [storageOverride]
- * @returns {{ ok: boolean, available: boolean, errorCode?: string, errorMessage?: string }}
+ * @returns {{ ok: boolean, available: boolean, errorCode?: string }}
  */
 export function saveAppState(nextState, storageOverride) {
   const storage = getBrowserStorage(storageOverride);
   if (!isStorageAvailable(storage)) {
-    return {
-      ok: false,
-      available: false,
-      errorCode: 'STORAGE_UNAVAILABLE',
-    };
+    return { ok: false, available: false };
   }
 
-  const cleanPayload = sanitizeStoredState(nextState);
+  const sanitized = sanitizeStoredState(nextState);
   try {
-    storage.setItem(STORAGE_KEY, JSON.stringify(cleanPayload));
+    storage.setItem(STORAGE_KEY, JSON.stringify(sanitized));
     return { ok: true, available: true };
   } catch (err) {
     return {
       ok: false,
       available: true,
-      errorCode: err && err.name ? err.name : 'STORAGE_WRITE_FAILED',
-      errorMessage: err && err.message ? err.message : 'Failed to write to localStorage.',
+      errorCode: err?.name || 'STORAGE_WRITE_ERROR',
     };
   }
 }

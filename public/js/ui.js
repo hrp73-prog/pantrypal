@@ -197,9 +197,10 @@ export function renderLoadingSkeletons(container, count = 6) {
  *   isFavorite: boolean,
  *   allMissingInGrocery: boolean,
  *   showMatchMeta?: boolean,
+ *   targetServings?: number | null,
  *   onToggleFavorite: (recipe: object, buttonEl: HTMLElement) => void,
  *   onOpenDetails: (recipe: object, triggerEl: HTMLElement) => void,
- *   onAddMissing: (recipe: object) => void
+ *   onAddMissing: (recipe: object, servingsCount?: number) => void
  * }} handlers
  * @returns {HTMLElement}
  */
@@ -209,6 +210,13 @@ export function buildRecipeCard(recipe, handlers) {
   card.dataset.recipeId = recipe.id;
 
   const media = createRecipePhotoFrame(recipe.imageUrl, recipe.imageAlt || recipe.name, recipe.name);
+
+  if (Array.isArray(recipe.allergens) && recipe.allergens.length === 0) {
+    const afPill = document.createElement('span');
+    afPill.className = 'allergen-free-flag';
+    afPill.textContent = 'Top-9 Allergen-Free';
+    media.appendChild(afPill);
+  }
 
   const favBtn = document.createElement('button');
   favBtn.type = 'button';
@@ -243,10 +251,21 @@ export function buildRecipeCard(recipe, handlers) {
   title.className = 'recipe-title';
   title.textContent = recipe.name;
 
-  const servingsLabel = recipe.servings === 1 ? '1 serving' : `${recipe.servings} servings`;
+  const effectiveServings =
+    Number.isInteger(handlers.targetServings) && handlers.targetServings >= 1
+      ? handlers.targetServings
+      : recipe.servings;
+  const servingsLabel =
+    effectiveServings !== recipe.servings
+      ? `${effectiveServings} servings (scaled from ${recipe.servings})`
+      : recipe.servings === 1
+        ? '1 serving'
+        : `${recipe.servings} servings`;
+
+  const stepCount = Array.isArray(recipe.instructions) ? recipe.instructions.length : 0;
   const meta = document.createElement('p');
   meta.className = 'recipe-meta';
-  meta.textContent = `${recipe.cuisine} · ${recipe.mealType} · ${recipe.totalTimeMinutes} min · ${servingsLabel}`;
+  meta.textContent = `${recipe.cuisine} · ${recipe.mealType} · ${recipe.totalTimeMinutes} min · ${servingsLabel} · ${stepCount} steps`;
 
   const desc = document.createElement('p');
   desc.className = 'recipe-desc';
@@ -254,51 +273,57 @@ export function buildRecipeCard(recipe, handlers) {
 
   const missingLine = document.createElement('p');
   missingLine.className = `recipe-missing ${recipe.isExactMatch ? 'is-ready' : ''}`;
-  if (recipe.isExactMatch) {
+  if (handlers.showMatchMeta === false) {
+    const reqCount = Array.isArray(recipe.requiredIngredients) ? recipe.requiredIngredients.length : 0;
+    const allergenNote =
+      Array.isArray(recipe.allergens) && recipe.allergens.length > 0
+        ? `Contains: ${recipe.allergens.join(', ')}`
+        : 'Allergen-Free (Top 9)';
+    missingLine.className = `recipe-missing ${recipe.allergens?.length === 0 ? 'is-ready' : ''}`;
+    missingLine.textContent = `${reqCount} key ingredients · ${allergenNote}`;
+  } else if (recipe.isExactMatch) {
     missingLine.appendChild(createCheckIcon(14));
     const span = document.createElement('span');
     span.textContent = 'All required ingredients are in your pantry.';
     missingLine.appendChild(span);
-  } else if (handlers.showMatchMeta !== false) {
-    const missingNames = recipe.missingIngredients || [];
-    const preview = missingNames.slice(0, 3).join(', ');
-    const extra = missingNames.length > 3 ? ` +${missingNames.length - 3} more` : '';
-    missingLine.textContent = `Missing: ${preview}${extra}`;
   } else {
-    missingLine.textContent = `${recipe.requiredIngredients.length} required ingredients`;
+    const preview = recipe.missingIngredients.slice(0, 3).join(', ');
+    const more = recipe.missingIngredients.length > 3 ? ` +${recipe.missingIngredients.length - 3} more` : '';
+    missingLine.textContent = `Missing: ${preview}${more}`;
   }
 
   const actions = document.createElement('div');
   actions.className = 'card-actions';
 
-  const viewBtn = document.createElement('button');
-  viewBtn.type = 'button';
-  viewBtn.className = 'btn btn-secondary btn-card';
-  viewBtn.textContent = 'View Recipe';
-  viewBtn.addEventListener('click', () => handlers.onOpenDetails(recipe, viewBtn));
+  const detailsBtn = document.createElement('button');
+  detailsBtn.type = 'button';
+  detailsBtn.className = 'btn btn-secondary btn-card';
+  detailsBtn.textContent = 'View Recipe';
+  detailsBtn.addEventListener('click', () => handlers.onOpenDetails(recipe, detailsBtn));
 
   const addMissingBtn = document.createElement('button');
   addMissingBtn.type = 'button';
   addMissingBtn.className = 'btn btn-primary btn-card';
-
-  if (recipe.isExactMatch) {
+  if (handlers.showMatchMeta === false) {
+    addMissingBtn.textContent = '+ Add Ingredients';
+    addMissingBtn.addEventListener('click', () =>
+      handlers.onAddMissing(recipe, effectiveServings, true)
+    );
+  } else if (recipe.missingIngredients.length === 0) {
     addMissingBtn.textContent = 'Ready to Cook';
     addMissingBtn.disabled = true;
   } else if (handlers.allMissingInGrocery) {
-    addMissingBtn.appendChild(createCheckIcon(14));
-    const span = document.createElement('span');
-    span.textContent = 'In Grocery List';
-    addMissingBtn.appendChild(span);
+    addMissingBtn.textContent = 'In Grocery List';
     addMissingBtn.disabled = true;
   } else {
     addMissingBtn.appendChild(createPlusIcon(14));
-    const span = document.createElement('span');
-    span.textContent = 'Add Missing';
-    addMissingBtn.appendChild(span);
-    addMissingBtn.addEventListener('click', () => handlers.onAddMissing(recipe));
+    const labelSpan = document.createElement('span');
+    labelSpan.textContent = 'Add Missing';
+    addMissingBtn.appendChild(labelSpan);
+    addMissingBtn.addEventListener('click', () => handlers.onAddMissing(recipe, effectiveServings, false));
   }
 
-  actions.append(viewBtn, addMissingBtn);
+  actions.append(detailsBtn, addMissingBtn);
   body.append(title, meta, desc, missingLine, actions);
   card.append(media, body);
   return card;
