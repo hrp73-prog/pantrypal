@@ -135,6 +135,7 @@ test('storage module persists mustInclude, mustExclude, excludeAllergens, target
 
   const saved = saveAppState(
     {
+      theme: 'dark',
       pantry: ['Paneer', 'Tomatoes'],
       mustInclude: ['garlic'],
       mustExclude: ['peanuts'],
@@ -157,9 +158,14 @@ test('storage module persists mustInclude, mustExclude, excludeAllergens, target
   assert.ok(mem.has(STORAGE_KEY));
 
   const loaded = loadAppState(mockStorage);
+  assert.equal(loaded.state.theme, 'dark');
   assert.deepEqual(loaded.state.mustInclude, ['garlic']);
   assert.deepEqual(loaded.state.mustExclude, ['peanuts']);
   assert.deepEqual(loaded.state.excludeAllergens, ['peanuts', 'dairy']);
   assert.equal(loaded.state.targetServings, 6);
   assert.equal(loaded.state.filters.allergenFreeOnly, false);
+
+  saveAppState({ theme: 'invalid-theme', pantry: [] }, mockStorage);
+  const sanitizedThemeLoad = loadAppState(mockStorage);
+  assert.equal(sanitizedThemeLoad.state.theme, null);
 });

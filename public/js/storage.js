@@ -10,6 +10,7 @@ const MAX_TEXT_LENGTH = 60;
 const MAX_SERVINGS_OVERRIDE = 16;
 
 const VALID_SORT_MODES = new Set(['best-match', 'quickest', 'fewest-missing']);
+const VALID_THEMES = new Set(['light', 'dark']);
 const VALID_CATEGORIES = new Set([
   'Produce',
   'Dairy and eggs',
@@ -37,6 +38,7 @@ const VALID_ALLERGENS = new Set([
 export function getDefaultStoredState() {
   return {
     version: STORAGE_VERSION,
+    theme: null,
     pantry: [],
     mustInclude: [],
     mustExclude: [],
@@ -123,6 +125,9 @@ export function sanitizeStoredState(raw) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
     return defaults;
   }
+
+  const rawTheme = cleanString(raw.theme, 16).toLowerCase();
+  const theme = VALID_THEMES.has(rawTheme) ? rawTheme : null;
 
   const pantry = sanitizeUniqueList(raw.pantry, MAX_PANTRY_ITEMS);
   const mustInclude = sanitizeUniqueList(raw.mustInclude, MAX_PANTRY_ITEMS);
@@ -223,6 +228,7 @@ export function sanitizeStoredState(raw) {
 
   return {
     version: STORAGE_VERSION,
+    theme,
     pantry,
     mustInclude,
     mustExclude,

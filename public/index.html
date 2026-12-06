@@ -4,10 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="author" content="hrp73">
-  <meta name="theme-color" content="#214C3B">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#214C3B" id="meta-theme-color">
   <meta name="description" content="PantryPal helps you discover recipes with ingredients you already have at home and organize missing items into a clean grocery list.">
   <title>PantryPal — Smart Recipe &amp; Grocery Planner</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script src="/js/theme-init.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -33,23 +35,43 @@
         </span>
       </a>
 
-      <nav class="desktop-nav" aria-label="Primary navigation">
-        <button type="button" class="nav-tab is-active" data-view-target="discover" aria-current="page">
-          <span>Discover</span>
+      <div class="header-actions">
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          <button type="button" class="nav-tab is-active" data-view-target="discover" aria-current="page">
+            <span>Discover</span>
+          </button>
+          <button type="button" class="nav-tab" data-view-target="pantry">
+            <span>My Pantry</span>
+            <span class="nav-count" id="nav-count-pantry">0</span>
+          </button>
+          <button type="button" class="nav-tab" data-view-target="grocery">
+            <span>Grocery List</span>
+            <span class="nav-count" id="nav-count-grocery">0</span>
+          </button>
+          <button type="button" class="nav-tab" data-view-target="favorites">
+            <span>Favorites</span>
+            <span class="nav-count" id="nav-count-favorites">0</span>
+          </button>
+        </nav>
+
+        <button
+          type="button"
+          class="theme-toggle-btn"
+          id="theme-toggle-btn"
+          aria-pressed="false"
+          aria-label="Switch to dark mode"
+          title="Switch to dark mode"
+        >
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.2 14.5A8.5 8.5 0 0 1 9.5 3.8a8.5 8.5 0 1 0 10.7 10.7Z"/>
+          </svg>
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <span class="theme-toggle-label" id="theme-toggle-label">Dark</span>
         </button>
-        <button type="button" class="nav-tab" data-view-target="pantry">
-          <span>My Pantry</span>
-          <span class="nav-count" id="nav-count-pantry">0</span>
-        </button>
-        <button type="button" class="nav-tab" data-view-target="grocery">
-          <span>Grocery List</span>
-          <span class="nav-count" id="nav-count-grocery">0</span>
-        </button>
-        <button type="button" class="nav-tab" data-view-target="favorites">
-          <span>Favorites</span>
-          <span class="nav-count" id="nav-count-favorites">0</span>
-        </button>
-      </nav>
+      </div>
     </div>
   </header>
 
